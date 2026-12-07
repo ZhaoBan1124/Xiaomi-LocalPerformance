@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="xiaomi-scroll.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="theme.css"><title>本地性能调度</title></head>
+<body>
+<section id="performance" class="page battery-performance-container--2U8EW">
+ <h1>电池与性能</h1>
+ <div class="hero">
+  <div class="battery"><div id="battery-fill"></div><div class="battery-content"><strong id="battery-title">正在读取电池</strong><div id="battery-detail"></div></div></div>
+  <div class="performance-container"><div id="modes"></div><div id="mode-description"></div></div>
+ </div>
+ <div id="settings-scroll" class="bottom-box--2EfeQ">
+  <div class="card"><div><h2>电池健康度 <small id="battery-original-status"></small></h2><p>完整充电容量 / 设计容量</p></div><span id="health" class="health">正在读取</span></div>
+  <div class="card"><div><h2>养护充电</h2><p id="charging-description">此模式下电池将不会被充满，以延长电池寿命。</p></div><input class="switch" id="charging" aria-label="养护充电" type="checkbox" data-action="charging"></div>
+  <div class="card" id="threshold-card" hidden><div><h2>电池电量达到设定值时将会停止充电</h2><p>维持较低的电量值将增加电池使用寿命， 但同样会影响你的续航</p></div><div class="limit"><button id="limit-button" aria-haspopup="listbox" aria-expanded="false">80%（推荐）<span>⌄</span></button><div id="limit-menu" popover="manual" role="listbox" hidden><button data-action="threshold" data-value="1">80%（推荐）</button><button data-action="threshold" data-value="5">70%</button><button data-action="threshold" data-value="6">60%</button><button data-action="threshold" data-value="7">50%</button><button data-action="threshold" data-value="8">40%</button></div></div></div>
+  <div class="card" id="turbo-card" hidden><div><h2 id="turbo-title">AI智能调度</h2><p id="turbo-description">根据使用场景智能调度硬件算力资源，提升性能与续航体验</p></div><input class="switch" id="turbo" aria-label="AI智能调度" type="checkbox" data-action="turbo"></div>
+  <div class="card" id="brightness-card" hidden><div><h2>AI屏幕亮度调节</h2><p>根据屏幕显示内容，使用AI模型智能调节亮度</p></div><input class="switch" id="brightness" aria-label="AI屏幕亮度调节" type="checkbox" data-action="brightness"></div>
+  <div class="card"><div><h2>开机后台运行</h2><p>登录 Windows 后在后台运行，可从系统托盘打开窗口。</p></div><input class="switch" id="startup" aria-label="开机后台运行" type="checkbox" data-action="startup"></div>
+  <div class="card appearance-card"><div><h2>外观</h2><p>选择浅色、深色或跟随系统，自动保存。</p></div><div class="appearance-options" role="group" aria-label="外观模式"><button data-action="theme" data-value="0" aria-pressed="false">浅色</button><button data-action="theme" data-value="1" aria-pressed="false">深色</button><button data-action="theme" data-value="2" aria-pressed="false">跟随系统</button></div></div><div class="card"><div><h2>Insert 快捷切档</h2><p>按 Insert 循环切换当前可用性能档位，开启后替代插入键功能。</p><p id="shortcut-status"></p></div><input class="switch" id="insert-hotkey" aria-label="Insert 快捷切档" type="checkbox" data-action="insert-hotkey"></div><footer><div class="connection"></div><div class="feedback"></div><button class="about" data-action="about">组件与运行说明</button></footer>
+ </div>
+</section>
+<section id="fan" class="page battery-performance-container--2U8EW" hidden><h1>风扇</h1><div class="bottom-box--2EfeQ"><div class="card"><div><h2>当前散热控制</h2><p>保留原性能档位的散热策略与硬件保护。</p></div><span class="health">由原性能策略管理</span></div><div class="card fan-info"><h2>独立调速尚未确认</h2><p>尚未确认本机独立控制风扇的接口，也未获得原算法的温度—最低安全转速表。为保留原散热保护，当前不开放写入风扇转速。</p><div class="fan-options"><button disabled>关闭自定义调速</button><button disabled>温控曲线</button><button disabled>手动转速</button></div><p>“关闭”指不接管风扇，风扇仍由固件自动控制。当前不显示估算转速或虚构曲线。</p></div><footer><div class="connection"></div><div class="feedback"></div><button class="about" data-action="about">组件与运行说明</button></footer></div></section>
+<dialog id="native-prompt"><h2 id="prompt-title"></h2><p id="prompt-message"></p><div class="prompt-buttons"><button id="prompt-cancel" data-action="cancel-native-prompt">取消</button><button id="prompt-primary" data-action="confirm-native-prompt">确定</button></div><button id="prompt-insist" data-action="confirm-native-prompt" hidden>坚持使用</button></dialog>
+<script src="modes.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,12 @@
+:root{color-scheme:light;--page:#f7f8fc;--surface:#ffffff;--text:#333333;--secondary:#666666;--muted:#9399a5;--icon:#b3b3b3;--accent:#4d7cfe;--subtle-border:rgba(0,0,0,.05);--border:#dde2ea;--control-border:#d2d9e5;--control-bg:#f0f2f7;--hover:#f0f4fd;--selection:#edf2ff;--switch-off:#e4e5e8;--disabled-bg:#f2f5fb;--disabled-text:#858e9e;--success:#4c9863;--error:#d35050;--backdrop:rgba(0,0,0,.35);--shadow:rgba(24,38,74,.12);--scroll-thumb:rgba(0,0,0,.15);}
+:root[data-theme="dark"]{color-scheme:dark;--page:#151920;--surface:#242c38;--text:#e8edf6;--secondary:#c0cbdb;--muted:#a5b1c3;--icon:#acb8cb;--accent:#9ab9ff;--subtle-border:#3b4759;--border:#414d60;--control-border:#61738d;--control-bg:#303c4e;--hover:#33435b;--selection:#354b6c;--switch-off:#526178;--disabled-bg:#303a4b;--disabled-text:#a0adc1;--success:#91d5a9;--error:#ff9c9c;--backdrop:rgba(0,0,0,.6);--shadow:rgba(0,0,0,.4);--scroll-thumb:#63748d;}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#151920;--surface:#242c38;--text:#e8edf6;--secondary:#c0cbdb;--muted:#a5b1c3;--icon:#acb8cb;--accent:#9ab9ff;--subtle-border:#3b4759;--border:#414d60;--control-border:#61738d;--control-bg:#303c4e;--hover:#33435b;--selection:#354b6c;--switch-off:#526178;--disabled-bg:#303a4b;--disabled-text:#a0adc1;--success:#91d5a9;--error:#ff9c9c;--backdrop:rgba(0,0,0,.6);--shadow:rgba(0,0,0,.4);--scroll-thumb:#63748d;}}
+::-webkit-scrollbar-thumb{background-color:var(--scroll-thumb)}::-webkit-scrollbar-thumb:hover{background-color:var(--icon)}
+:root[data-theme="dark"] .mode.active,:root[data-theme="dark"] .battery-content{color:#101820}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .mode.active,:root:not([data-theme="light"]) .battery-content{color:#101820}}
+
+:root[data-theme="dark"] button:disabled,:root[data-theme="dark"] input:disabled{opacity:.68}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button:disabled,:root:not([data-theme="light"]) input:disabled{opacity:.68}}
+
+:root[data-theme="dark"] #prompt-primary{background:#3762c7;color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #prompt-primary{background:#3762c7;color:#fff}}

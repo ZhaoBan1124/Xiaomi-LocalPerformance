@@ -1,0 +1,21 @@
+/build/
+/packages/
+/dist/
+/artifacts/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.log
+*.dmp
+*.tmp
+.vs/
+.vscode/
+# Local state and evidence never belong in the public repository.
+appearance.json
+hotkeys.json
+last-confirmed-state.json
+installation-*.json
+startup-backup/
+backups/

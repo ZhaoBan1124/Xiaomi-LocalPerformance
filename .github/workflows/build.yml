@@ -1,0 +1,29 @@
+name: Windows build and policy checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build Windows x64 application
+        shell: powershell
+        run: .\build.ps1
+      - name: Run hardware-free policy checks
+        shell: powershell
+        run: .\test.ps1
+      - name: Package redistributable application
+        shell: powershell
+        run: .\package.ps1 -SkipBuild
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: LocalPerformance-windows-x64
+          path: dist/*.zip*
+          if-no-files-found: error
