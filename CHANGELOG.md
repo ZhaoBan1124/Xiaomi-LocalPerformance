@@ -1,20 +1,27 @@
-# 版本记录
+[English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
+
+# Changelog
+
+## Documentation update — 2026-12-07
+
+- Add matching English and Simplified Chinese documentation, linked language buttons and the existing app icon in both README headers.
+- Add bilingual release notes, usage instructions and validation documents; keep the V1.1.1 application and hardware logic unchanged.
 
 ## 1.1.1 — 2026-12-07
 
-- 修复狂暴模式拔电后原生界面资源加载失败的问题。
-- 初始化匹配原组件内嵌的界面资源，补充完整哈希和入口校验。
-- 保留切档提示，移除本进程中重复的右下角拔电通知。
-- 保留既有设置、Insert 选择及升级备份。
+- Fix native UI resource loading after unplugging in Turbo mode.
+- Initialize embedded UI resources from the matching original component, with full hash and entry checks.
+- Preserve mode OSD and suppress this process's duplicate lower-right power-disconnection notice.
+- Preserve existing settings, Insert choice and upgrade backups.
 
 ## 1.1.0 — 2026-12-06
 
-- 接入原生 Fn+K 固件事件，循环当前可用性能档位。
-- 在性能页底部增加 Insert 快捷切档开关，支持持久化与解除按键注册。
-- 增加 `--cycle-mode` 命令入口，保持后台和单实例行为。
-- 删除额外的自定义切档弹窗，沿用原厂 OSD。
+- Receive native Fn+K firmware events to cycle currently available modes.
+- Add a persistent Insert switching option at the bottom of the performance page, with hotkey registration and release.
+- Add `--cycle-mode`, preserving background and single-instance behavior.
+- Remove the extra custom mode popup and use the native OSD.
 
 ## 1.0.0 — 2026-12-06
 
-- 统一性能、AI、充电、健康信息、主题、托盘与后台运行。
-- 对原组件状态与控制结果进行读回确认。
+- Bring performance, AI, charging, health, themes, tray and background operation into one app.
+- Confirm native component state and control results by readback.

@@ -1,7 +1,10 @@
-# 第三方组件与来源
+[English](THIRD_PARTY_NOTICES.md) · [简体中文](THIRD_PARTY_NOTICES.zh-CN.md)
 
-- Microsoft.Web.WebView2 SDK 1.0.4370.26：从 NuGet 固定版本恢复，许可与通知见 `licenses/WebView2-LICENSE.txt`、`licenses/WebView2-NOTICE.txt`。发布包保留对应文件。
-- 界面档位名称、说明、主色和仪表图标参考本机小米电脑管家；相关资源与规则来源在代码中保留说明。本仓库不声称拥有原厂品牌或组件。
-- 原厂设备控制 DLL、本地模型、固件与内嵌通知资源不随仓库或发布包提供。运行时读取用户已经安装且版本匹配的原组件。
+# Third-party components and provenance
 
-本仓库尚未指定统一的项目开源许可证；公开仓库不改变第三方组件各自的许可。
+- Microsoft.Web.WebView2 SDK **1.0.4370.26** is restored from a pinned NuGet version. See `licenses/WebView2-LICENSE.txt` and `licenses/WebView2-NOTICE.txt`; release archives retain both files.
+- Mode names, descriptions, primary colors and gauge icons reference the locally installed Xiaomi PC Manager. Source comments retain provenance of relevant resources and rules. This project does not claim ownership of vendor brands or components.
+- Vendor device-control DLLs, local models, firmware and embedded notification resources are not redistributed in this repository or release archives. Runtime uses the existing, version-matched installation.
+- `assets/App.png` is extracted from this application's existing `App.ico` without changing the image. Language buttons are local documentation assets. Header arrangement references common project layouts such as LibrePods and NextChat; their logos, banners and application assets are not included.
+
+No single project-wide open-source license has been selected. Public availability does not change the licenses governing third-party components. Upstream license and notice files are retained verbatim.

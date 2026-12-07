@@ -1,120 +1,138 @@
-# Xiaomi-LocalPerformance · 本地性能调度
+<div align="center">
+  <img src="assets/App.png" width="112" height="112" alt="Xiaomi-LocalPerformance app icon" />
+  <h1>Xiaomi-LocalPerformance</h1>
+  <p>Native performance modes, local AI controls, display brightness and battery care in one Windows app.</p>
+  <p>
+    <a href="README.md"><img src="assets/language-en.svg" height="32" alt="English" /></a>
+    <a href="README.zh-CN.md"><img src="assets/language-zh-CN.svg" height="32" alt="简体中文" /></a>
+  </p>
+  <p>
+    <a href="https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases/latest">Download</a> ·
+    <a href="https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/actions/workflows/build.yml">Build status</a> ·
+    <a href="https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/issues">Report an issue</a>
+  </p>
+</div>
 
-Windows 桌面控制应用，统一管理原生性能档位、AI 智能调度、AI 屏幕亮度与养护充电。当前版本 **V1.1.1**。
+---
 
-项目的目标是把日常需要的电池与性能控制集中到一个轻量本地应用中，支持在不启动小米电脑管家主界面的情况下使用已有设备能力。应用负责界面、状态同步与输入；具体硬件控制、机型能力判断和 AI 推理由匹配的原厂组件完成。
 
-这是个人维护的第三方项目，与小米官方无隶属关系。仓库公开源码，原厂设备组件仍需由本机已有安装提供。
+**Current version: V1.1.1.** A Windows desktop app that brings native performance modes, AI scheduling, AI screen brightness and battery care into one local interface.
 
-> 已在 REDMI Book Pro 16 2025 / TM2409 验证，适配小米电脑管家设备组件 **5.8.1.140**。其他机型与组件版本尚未完成验收。本项目复用本机原厂服务和模型，不包含原厂 DLL、模型或固件。
+The project lets you use existing device capabilities without launching the Xiaomi PC Manager main interface. This app handles the UI, input and state synchronization; matching vendor components handle hardware control, capability detection and AI inference.
 
-## 主要功能
+This is an independently maintained third-party project, unaffiliated with Xiaomi. Source is public; the required vendor components must already be installed locally. The language buttons switch project documentation; the current application interface remains in Chinese.
 
-- 接电及离电分别读取原组件的可用档位，切换后读回确认。
-- 原生 Fn+K 后台切档；性能页底部提供可选的 Insert 快捷切档开关。
-- 复用原有本地 AI 调度和 AI 亮度模型，保留其运行条件与亮度偏好处理。
-- 养护充电及 80%、70%、60%、50%、40% 上限；电池健康等级及容量比例。
-- 浅色、深色、跟随系统；设置持久化、状态通知与补充刷新。
-- 托盘显示/隐藏、单实例、登录后后台运行，首次后台启动不创建 WebView。
-- 保留原厂切档 OSD，去掉重复的右下角拔电通知。
+> Validated on **REDMI Book Pro 16 2025 / TM2409**, with Xiaomi PC Manager device component **5.8.1.140**. Other models and component versions have not been accepted for release. Vendor DLLs, models and firmware are not included.
 
-独立风扇调速尚未开放，风扇继续由原厂散热策略管理。
+## Highlights
 
-## 功能详情
+- Read available modes separately for AC and battery operation, and confirm changes by reading the device state back.
+- Native **Fn+K** background switching and an optional **Insert** switch at the bottom of the performance page.
+- Reuse the vendor's local AI scheduling and brightness models, including their operating conditions and brightness preference handling.
+- Battery care with supported 80%, 70%, 60%, 50% and 40% charge limits, health grade and capacity ratio.
+- Light, dark and system themes; persistent preferences; event-driven updates with periodic refresh.
+- Tray show/hide, a single instance and background startup after sign-in; no WebView is created on an initial background launch.
+- Keep the native mode OSD while suppressing the duplicate lower-right power-disconnection notice.
 
-| 功能 | 当前实现 |
+Independent fan control is not available. Cooling remains under the vendor's thermal policy.
+
+## Features in detail
+
+| Feature | Current behavior |
 |---|---|
-| 性能模式 | 使用原组件返回的能力、供电条件和可用档位，设置后读回确认；保留原生狂暴模式限制与拔电回退 |
-| 快捷切档 | 监听原生 Fn+K 固件事件；可选 Insert 直接调用同一切档动作，每次都重新获取可用模式 |
-| AI 智能调度 | 对接原厂调度开关及状态；按机型显示对应功能名称与说明 |
-| AI 屏幕亮度 | 对接原厂本地模型及开关，保留光照、显示场景、暂停和用户亮度偏好规则 |
-| 养护充电 | 读取支持情况，切换保护状态；设备支持时提供 80%、70%、60%、50%、40% 上限 |
-| 电池状态 | 展示电量、供电、充电与可用时长等原组件返回信息；健康度同时显示容量比例和原组件健康等级 |
-| 状态同步 | 启动、显示窗口、供电变化及原组件通知时更新；配合低频补充读取，无需手动刷新 |
-| 界面 | 性能页、深色 / 浅色 / 跟随系统、主题一致的菜单和提示、WebView2 滚动、原厂档位文案与配色 |
-| 后台运行 | 关闭窗口后保留托盘；左键显示 / 隐藏，右键打开菜单；支持登录后后台启动与单实例 |
-| 设置保留 | 外观及 Insert 选择本地保存；性能、充电与 AI 状态从原组件重新读取，不把缓存当作设备实况 |
-| 原厂提示 | 保留档位切换 OSD，初始化原组件所需界面资源，只过滤本应用中重复的右下角拔电通知 |
+| Performance modes | Uses vendor-reported capabilities, power conditions and modes; verifies writes and preserves native Turbo restrictions and unplug fallback |
+| Mode shortcuts | Receives native Fn+K firmware events; optional Insert calls the same action and obtains the available list again for every switch |
+| AI scheduling | Connects to the vendor switch and status, with the function name and description selected for the device model |
+| AI brightness | Uses the vendor's local model and switch; preserves light, display-scene, pause and user-preference rules |
+| Battery care | Reads support before enabling protection; offers 80%, 70%, 60%, 50% and 40% limits where supported |
+| Battery information | Displays vendor-reported charge, power source, charging and runtime information, plus capacity ratio and native health grade |
+| State synchronization | Refreshes on startup, window display, power changes and vendor notifications, with low-frequency supplemental reads |
+| Interface | Performance page, consistent themed menus and prompts, WebView2 scrolling, and vendor mode text and colors |
+| Background operation | Closing the window keeps the tray active; left-click toggles visibility, right-click opens the menu; supports sign-in startup and a single instance |
+| Saved preferences | Saves theme and Insert choice locally; rereads performance, charging and AI states instead of treating cached values as live device state |
+| Native prompts | Initializes the vendor UI resources, keeps mode OSD and filters only this app's duplicate lower-right power-disconnection notice |
 
-## 下载与使用
+## Download and installation
 
-1. 确认使用下方已验证的机型与设备组件版本，并已安装 Microsoft Edge WebView2 Runtime。
-2. 在 [Releases](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases) 下载 `LocalPerformance-1.1.1-windows-x64.zip` 和可选的 `.sha256` 校验文件。
-3. 将压缩包**完整解压**到本地目录，再运行 `安装或更新.cmd`，不要直接在压缩包中运行。
-4. 安装器先校验文件，再备份已有程序、安装新版本、检查原组件初始化、创建桌面快捷方式并启用后台启动。
-5. 通过桌面快捷方式或托盘打开窗口；需要完全退出时使用托盘菜单中的退出功能。
+1. Confirm that your model and device component match the validated configuration below, and install Microsoft Edge WebView2 Runtime if needed.
+2. Download `LocalPerformance-1.1.1-windows-x64-bilingual.zip` from [Releases](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases), optionally with its `.sha256` file.
+3. **Extract the entire archive** to a local folder. Run `安装或更新.cmd` (Install or update); do not launch it inside the archive.
+4. The installer checks file hashes, backs up an existing installation, copies the new files, verifies vendor initialization, creates a desktop shortcut and enables background startup.
+5. Open the window from the shortcut or tray. Use **退出应用** (Exit application) in the tray menu to quit completely.
 
-必须保留匹配的原厂设备组件、MiService、MiDeviceService 和原有模型。可以在 Windows 启动应用设置中关闭原电脑管家**主界面**的开机运行；不要为此停用所需设备服务。
+Keep the matching vendor device components, **MiService**, **MiDeviceService** and existing models. You may disable startup of the Xiaomi PC Manager **main interface** in Windows startup settings; keep the required device services enabled.
 
-安装位置：`%LOCALAPPDATA%\Programs\LocalPerformance`。用户设置与日志：`%LOCALAPPDATA%\LocalPerformance`。Insert 默认关闭，已有选择在升级时保留。
+Application: `%LOCALAPPDATA%\Programs\LocalPerformance`. Settings and logs: `%LOCALAPPDATA%\LocalPerformance`. Insert is disabled by default; upgrades preserve an existing choice.
 
-更新会保留用户设置和旧程序备份，安装器不会卸载原厂组件，也不会自动调整原电脑管家的启动项。请避免同时由两套界面反复设置同一功能。
+Updates preserve preferences and old program backups. The installer does not uninstall vendor components or change Xiaomi PC Manager's startup entry. Avoid repeatedly controlling the same feature from two interfaces at once.
 
-## 兼容性与依赖
+## Compatibility and dependencies
 
-| 项目 | 已验证 / 当前要求 |
+| Item | Validated configuration / requirement |
 |---|---|
-| 电脑 | REDMI Book Pro 16 2025，机型标识 TM2409 |
-| 系统 | Windows 11 x64；运行环境需要 .NET Framework 4.8 与 WebView2 Runtime |
-| 原组件 | 小米电脑管家设备组件 / SvrCModule **5.8.1.140**，完整性固定校验见 [架构说明](docs/ARCHITECTURE.md) |
-| 后台依赖 | MiService、MiDeviceService、原有 AI 模型及其匹配资源 |
-| 狂暴模式 | 由原组件确认额定供电条件；TM2409 上已用原装 140W 适配器验证 |
-| 尚未验证 | 其他型号、其他原组件版本，以及长期热压力场景 |
+| Computer | REDMI Book Pro 16 2025, model identifier TM2409 |
+| System | Windows 11 x64, .NET Framework 4.8 and WebView2 Runtime |
+| Vendor component | Xiaomi PC Manager device component / SvrCModule **5.8.1.140**; pinned integrity details are in [Architecture](docs/ARCHITECTURE.md) |
+| Background dependencies | MiService, MiDeviceService, existing AI models and matching resources |
+| Turbo mode | Native confirmation of rated-power conditions; tested on TM2409 with the original 140W adapter |
+| Not validated | Other models, other component versions and extended thermal stress scenarios |
 
-可以关闭原电脑管家主界面的自动启动，但当前版本尚不能在删除所有原厂服务和模型后独立提供这些硬件功能。组件升级可能导致版本校验拒绝加载，需重新适配后使用。
+The main vendor interface does not need to auto-start, but removing all vendor services and models prevents these hardware features from working. Component upgrades may fail the version check until a new adaptation is validated.
 
-## 档位与快捷键
+## Modes and shortcuts
 
-| 原组件判定 | TM2409 上的循环顺序 |
+English mode names below describe the Chinese labels shown by the current application.
+
+| Native condition | Cycle order on TM2409 |
 |---|---|
-| 接电且额定供电满足 | 静谧 → 智能 → 狂暴 → 静谧 |
-| 离电，或额定供电未满足 | 省电 → 智能 → 极速 → 省电 |
+| AC connected and rated-power requirements met | Quiet (静谧) → Smart (智能) → Turbo (狂暴) → Quiet |
+| Battery, or rated-power requirements not met | Power saving (省电) → Smart (智能) → Fast (极速) → Power saving |
 
-每次触发都会重新核对实际档位与可用列表；“已接电”本身不保证狂暴可用。Fn 键通过固件事件接入，Insert 开关直接调用相同切档动作，无需模拟 Fn。
+Each trigger checks the actual mode and available list again. Being plugged in alone does not guarantee Turbo availability. Fn is handled through firmware events; Insert directly invokes the same action without simulating the Fn key.
 
-在本次 TM2409 实测中，小米原厂 120W 适配器会显示慢速充电，狂暴条件仍可能不满足；原装 140W 下可进入接电档位组。实际结果以设备接口返回为准，应用不会仅根据“已接电”或适配器品牌放开狂暴模式。
+In the TM2409 tests, an original Xiaomi 120W adapter reported slow charging and could still fail the Turbo condition; the original 140W adapter enabled the AC mode group. Device interface results remain authoritative, rather than adapter branding or AC presence alone.
 
-静谧为橙色、智能为绿色、狂暴为紫色、极速为蓝色，文案及图标按当前适配版本的原电脑管家呈现。狂暴模式拔电或重启后的退出行为由原策略决定，不会为了恢复上次界面选择而强行重新开启。
+Quiet is orange, Smart green, Turbo purple and Fast blue. Text and icons follow the supported vendor version. Native rules determine Turbo exit after unplugging or restarting; restoring a previous UI selection does not force it back on.
 
-启用 Insert 后，单独按 Insert 用于切档，会占用该键原有的插入功能；可在性能页最下方关闭。原管家主程序同会话运行时，Fn+K 交由原程序处理，避免重复切档。
+Enabling Insert reserves the standalone key for switching and replaces its normal insert function. Disable the option at the bottom of the performance page to release it. If the vendor main program is running in the same session, it handles Fn+K to avoid duplicate switching.
 
-`LocalPerformance.exe --cycle-mode` 可供外部快捷键工具调用：已有实例切一次；没有实例则后台启动并切一次。`--background` 只在后台启动。
+`LocalPerformance.exe --cycle-mode` can be invoked by external shortcut tools: an existing instance switches once, or a new instance starts in the background and switches once. `--background` starts without opening the window.
 
-## AI 功能如何工作
+## How the AI features work
 
-**当前版本复用原厂本地模型与原厂执行流程。** 应用没有用自建的定时亮度公式替换它，也没有另建云端 AI 接口。模型和执行进程由已有原厂安装提供，仓库不分发模型文件。
+**The current version reuses the vendor's local models and execution flow.** It does not substitute a custom timed brightness formula or add a separate cloud AI endpoint. Models and execution processes come from the existing vendor installation; model files are not redistributed.
 
-AI 调度与 AI 亮度都是“允许策略运行”的开关，不代表开启后必须立刻出现可见变化：
+AI scheduling and brightness switches allow the native policy to run. They do not guarantee an immediate visible change:
 
-- 性能调度会受机型、供电和原组件支持条件影响，按原厂返回的状态显示。
-- AI 亮度会结合屏幕内容、环境光、场景和既有亮度偏好决定是否推理或调节。
-- 环境光不足、显示场景不满足，或用户 / 系统改变亮度时，原策略可能暂停并记忆偏好。
-- Windows 自动亮度、内容自适应亮度及其他显示工具也可能影响最终亮度，单看开关无法判断是否进行了模型推理。
+- Scheduling depends on the model, power source and vendor support conditions; the app displays native state.
+- Brightness decisions depend on screen content, ambient light, the display scene and existing preferences.
+- Insufficient light, an unsupported scene, or user/system brightness changes may pause the policy and update remembered preferences.
+- Windows automatic brightness, content-adaptive brightness and other display tools can affect the final result. An enabled switch alone does not prove that inference ran.
 
-因此，“已开启”与“正在推理”“已经写入亮度”是不同状态。应用不修改原厂光照阈值、不清空偏好记忆，也不强行覆盖系统亮度。原厂服务自身是否另有更新或联网行为不等同于模型必须云端推理；本项目没有对其全部网络行为作保证。
+Enabled, actively inferring and having applied a brightness value are different states. This app does not lower vendor light thresholds, clear preference history or force an override of system brightness. Separate update or network activity by vendor services does not establish a need for cloud inference; this project makes no blanket claim about every network behavior of those services.
 
-## 后台开销与本地数据
+## Background overhead and local data
 
-首次以后台方式启动时不创建 WebView；打开窗口后才加载本地页面。隐藏窗口会尝试挂起 WebView 并降低其内存使用目标。快捷键采用固件事件 / Windows 注册，不持续扫描键盘。
+An initial background launch creates no WebView. Opening the window loads the local page; hiding it attempts to suspend WebView and lower its memory usage target. Shortcuts use firmware events / Windows registration without continuous keyboard scanning.
 
-状态以事件通知为主，窗口显示时每 15 秒补充读取，隐藏时每 60 秒补充读取；电池容量信息采用更低频更新。具体 CPU 与内存占用取决于 WebView2 和原厂组件，项目不承诺固定资源数值。
+Event notifications drive state updates. Supplemental reads run every 15 seconds while visible and every 60 seconds while hidden; battery capacity reads are less frequent. Actual CPU and memory use depends on WebView2 and vendor components; no fixed usage figure is promised.
 
-应用页面映射到本地资源，禁止外部导航与页面网络请求。设置、日志及 WebView 数据留在当前用户的本地数据目录；它们不会随源码或发布压缩包上传。
+Pages are mapped to local resources; external navigation and page network requests are blocked. Preferences, logs and WebView data stay in the current user's local data folder and are excluded from source and release archives.
 
-## 常见情况
+## Troubleshooting
 
-| 情况 | 检查方向 |
+| Situation | What to check |
 |---|---|
-| 已接电但没有狂暴模式 | 查看原组件是否确认额定供电，检查适配器与线材；不要绕过原生条件 |
-| AI 亮度开关打开但没有变化 | 检查光照、显示场景、手动亮度变化及系统自动亮度；不应通过降低原厂阈值强制生效 |
-| 启动提示组件不匹配 | 检查本机组件是否为适配版本，保留错误信息以便后续适配；不要替换或修改系统 DLL |
-| Fn+K 没有响应 | 确认本应用正在后台运行、设备事件可用，以及是否同时运行原电脑管家主程序；可选用 Insert 或命令切档 |
-| 关闭窗口后仍有托盘图标 | 这是设计行为；从托盘菜单退出即可完全关闭本应用 |
-| 想要手动调风扇 | 当前不提供风扇写入，继续保留原厂散热保护与调速策略 |
+| Plugged in, but no Turbo mode | Check native rated-power eligibility, adapter and cable; preserve native restrictions |
+| AI brightness enabled, but no visible change | Check lighting, display scene, manual changes and Windows brightness features; do not lower vendor thresholds to force activation |
+| Component mismatch at startup | Confirm the supported component version and retain the error details for adaptation; do not replace or modify system DLLs |
+| Fn+K does not respond | Confirm this app is running, firmware events are available and whether the vendor main program is also active; optional Insert or the command can switch modes |
+| Tray remains after closing the window | Expected behavior; exit through the tray menu to shut down completely |
+| Manual fan adjustment wanted | Fan writes are not provided; vendor cooling control and thermal protections remain in charge |
 
-## 从源码构建
+## Build from source
 
-需要 Windows x64、.NET Framework 4.8，以及 Visual Studio 2022 / Build Tools 的 C++ 桌面工具与 Windows SDK。本机构建不要求安装 .NET SDK。
+Requires Windows x64, .NET Framework 4.8 and Visual Studio 2022 / Build Tools with Desktop development with C++ and a Windows SDK. A separate .NET SDK is not required.
 
 ```powershell
 .\build.ps1
@@ -122,37 +140,37 @@ AI 调度与 AI 亮度都是“允许策略运行”的开关，不代表开启�
 .\package.ps1
 ```
 
-脚本使用 `vswhere` 自动查找 Visual Studio，也可显式指定：
+The scripts discover Visual Studio through `vswhere`. An explicit location is also supported:
 
 ```powershell
 .\build.ps1 -VisualStudioPath 'C:\Program Files\Microsoft Visual Studio\2022\BuildTools'
 ```
 
-首次构建从 NuGet 恢复固定版本的 WebView2 SDK，并校验下载包 SHA-256。构建输出在 `build/`，发布压缩包在 `dist/`。详情见 [构建说明](docs/BUILD.md)。
+The first build restores a pinned WebView2 SDK from NuGet and verifies its SHA-256. Build output goes to `build/`, release archives to `dist/`. See [Build instructions](docs/BUILD.md).
 
-## 源码结构
+## Source layout
 
-| 路径 | 内容 |
+| Path | Purpose |
 |---|---|
-| `src/LocalPerformance.cs` | 组件调用、控制器、单实例与进程间通信 |
-| `src/NativeBridge.cpp` | 原生接口桥接、固定版本校验和原厂提示资源初始化 |
-| `src/OriginalDetection.cs` | 与当前适配版本对应的机型和档位判断 |
-| `src/Hotkeys.cs` | Fn+K 固件事件与 Insert 快捷键 |
-| `src/UserInterface.cs` / `BrowserPanel.cs` | WPF 外壳、托盘、后台生命周期与 WebView2 |
-| `ui/` | 本地界面、主题、模式卡片与滚动样式 |
-| `tests/` | 不接触硬件的快捷键和档位规则检查 |
-| `packaging/` | 安装器与随包文档 |
-| `.github/workflows/` | Windows 编译、检查和打包流程 |
+| `src/LocalPerformance.cs` | Component calls, controller, single instance and inter-process communication |
+| `src/NativeBridge.cpp` | Native bridge, version checks and vendor prompt resource initialization |
+| `src/OriginalDetection.cs` | Model and mode detection for the supported vendor version |
+| `src/Hotkeys.cs` | Fn+K firmware events and Insert shortcut |
+| `src/UserInterface.cs` / `BrowserPanel.cs` | WPF shell, tray, background lifecycle and WebView2 |
+| `ui/` | Local interface, themes, mode cards and scrolling styles |
+| `tests/` | Hardware-free shortcut and mode-policy checks |
+| `packaging/` | Installer and bundled bilingual documentation |
+| `.github/workflows/` | Windows build, checks and packaging |
 
-## 实现与验证
+## Implementation and validation
 
-- [架构与原厂依赖](docs/ARCHITECTURE.md)
-- [版本记录](CHANGELOG.md)
-- [验收范围](docs/VALIDATION.md)
-- [第三方组件说明](THIRD_PARTY_NOTICES.md)
+- [Architecture and vendor dependencies](docs/ARCHITECTURE.md)
+- [Changelog](CHANGELOG.md)
+- [Validation scope](docs/VALIDATION.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-CI 只执行编译和不接触硬件的规则检查；不会在云端尝试设置性能、充电或亮度。真实供电切换与原生界面行为需要在支持的实机验证。
+CI only compiles and runs hardware-free policy checks. It does not try to change performance, charging or brightness on a cloud runner. Physical power transitions and native UI behavior require supported hardware.
 
-仓库不包含个人设置、设备日志、截图、启动项备份、逆向中间数据或小米原厂二进制文件。
+Personal settings, device logs, screenshots, startup backups, intermediate reverse-engineering data and vendor binaries are excluded from the repository.
 
-反馈问题时请附机型、组件版本、应用版本、接电 / 离电情况及可复现步骤；分享日志前先去除个人路径、设备标识和其他私人信息。第三方组件与原厂界面素材的归属见 [第三方说明](THIRD_PARTY_NOTICES.md)。
+When reporting an issue, provide the model, component/app versions, power condition and reproduction steps. Remove personal paths, device identifiers and other private information before sharing logs. See [Third-party notices](THIRD_PARTY_NOTICES.md) for component and vendor UI provenance.

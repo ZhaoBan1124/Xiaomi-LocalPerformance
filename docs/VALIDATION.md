@@ -1,15 +1,17 @@
-# 验收范围
+[English](VALIDATION.md) · [简体中文](VALIDATION.zh-CN.md)
 
-V1.1.1 已在 TM2409 上验证：
+# Validation scope
 
-- 额定供电下静谧/智能/狂暴与离电下省电/智能/极速的设置及原生读回。
-- Fn+K、Insert 输入接入，Insert 开关的保存、注册和释放。
-- 狂暴模式拔电后原生回退；资源初始化修复后正常加载原提示。
-- 去重后保留切档提示，不显示重复的右下角拔电通知。
-- 浅深色、托盘、后台、单实例及设置保留。
+V1.1.1 was validated on TM2409 for:
 
-前续修改至少运行 `test.ps1`。这些检查只验证输入包筛选、模式循环和原检测边界，不执行硬件写入，也不能代替实机验收。
+- Quiet / Smart / Turbo under rated AC power and Power saving / Smart / Fast on battery, including settings and native readback.
+- Fn+K and Insert input, persistence of the Insert choice, registration and release.
+- Native fallback when unplugging in Turbo, with successful prompt loading after the resource-initialization fix.
+- Keeping the mode OSD while removing the duplicate lower-right power-disconnection notice.
+- Light/dark themes, tray, background operation, single instance and retained settings.
 
-开发中的 `--ui-check` 提供受控验收入口。正常运行拒绝该模式专用的事件注入和窗口测试命令。
+At minimum, run `test.ps1` for subsequent changes. Current automated checks cover 28 shortcut checks, 64 mode-policy cases and 9 additional boundaries. They check packet filtering, mode cycles and native detection boundaries without writing to hardware and cannot replace physical acceptance testing.
 
-本记录不包含个人数据或原始设备日志；未承诺所有机型兼容，也未进行长时间热压力验收。
+The development-only `--ui-check` entry point supports controlled verification. Normal operation rejects event injection and window-test commands reserved for that mode.
+
+This record contains no personal data or raw device logs. It does not promise compatibility with every model or claim extended thermal stress testing. Bilingual documentation updates do not change the previously validated hardware logic.

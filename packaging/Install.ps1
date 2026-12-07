@@ -2,7 +2,7 @@
 $packageRoot=$PSScriptRoot
 $installRoot=Join-Path $env:LOCALAPPDATA 'Programs\LocalPerformance'
 $dataRoot=Join-Path $env:LOCALAPPDATA 'LocalPerformance'
-$runtimeNames=@('LocalPerformance.exe','NativeBridge.dll','App.ico','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.Wpf.dll','WebView2Loader.dll','ui','WebView2-LICENSE.txt','WebView2-NOTICE.txt','使用说明.md','最终验收报告.md')
+$runtimeNames=@('LocalPerformance.exe','NativeBridge.dll','App.ico','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.Wpf.dll','WebView2Loader.dll','ui','WebView2-LICENSE.txt','WebView2-NOTICE.txt','使用说明.md','USAGE.en.md','最终验收报告.md','VALIDATION.en.md')
 function Get-AppStatus {
  $currentSid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
  $connection=[IO.Pipes.NamedPipeClientStream]::new('.','LocalPerformance.'+$currentSid,[IO.Pipes.PipeDirection]::InOut)
