@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/App.png" width="112" height="112" alt="Xiaomi-LocalPerformance app icon" />
   <h1>Xiaomi-LocalPerformance</h1>
-  <p>将原生性能档位、AI 调度、屏幕亮度与电池管理集中到一个本地应用。</p>
+  <p>提取并整合小米电脑管家的关键功能，集中到一个本地应用。</p>
   <p>
     <a href="README.md"><img src="assets/language-en.svg" height="32" alt="English" /></a>
     <a href="README.zh-CN.md"><img src="assets/language-zh-CN.svg" height="32" alt="简体中文" /></a>
@@ -17,7 +17,7 @@
 
 Windows 桌面控制应用，统一管理原生性能档位、AI 智能调度、AI 屏幕亮度与养护充电。当前版本 **V1.1.1**。
 
-项目的目标是把日常需要的电池与性能控制集中到一个轻量本地应用中，支持在不启动小米电脑管家主界面的情况下使用已有设备能力。应用负责界面、状态同步与输入；具体硬件控制、机型能力判断和 AI 推理由匹配的原厂组件完成。
+本项目提取并整合小米电脑管家中的关键功能，包括性能档位、AI 智能调度、AI 屏幕亮度调节与养护充电，集中到一个轻量本地应用中，支持在不启动原管家主界面的情况下使用。应用负责界面、状态同步与输入；具体硬件控制、机型能力判断和 AI 推理由匹配的原厂组件完成。
 
 这是个人维护的第三方项目，与小米官方无隶属关系。仓库公开源码，原厂设备组件仍需由本机已有安装提供。
 

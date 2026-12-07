@@ -4,6 +4,8 @@
 
 ## English
 
+This project extracts and consolidates key features from Xiaomi PC Manager—performance modes, AI scheduling, AI brightness and battery care—into one local app, while reusing the installed vendor components.
+
 LocalPerformance V1.1.1 for the validated **REDMI Book Pro 16 2025 / TM2409** and Xiaomi PC Manager device component **5.8.1.140**.
 
 ### Features
@@ -30,6 +32,8 @@ Local compilation, **28 shortcut checks, 64 policy cases and 9 boundaries** pass
 ---
 
 ## 简体中文
+
+本项目提取并整合小米电脑管家中的关键功能，包括性能档位、AI 智能调度、AI 屏幕亮度调节与养护充电，集中到一个本地应用中，底层仍复用本机已安装的原厂组件。
 
 本地性能调度 V1.1.1，适配已验证的 **REDMI Book Pro 16 2025 / TM2409** 与小米电脑管家设备组件 **5.8.1.140**。
 

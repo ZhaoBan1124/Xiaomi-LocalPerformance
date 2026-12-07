@@ -1,10 +1,10 @@
 <div align="center">
   <img src="assets/App.png" width="112" height="112" alt="Xiaomi-LocalPerformance app icon" />
   <h1>Xiaomi-LocalPerformance</h1>
-  <p>Native performance modes, local AI controls, display brightness and battery care in one Windows app.</p>
+  <p>Key Xiaomi PC Manager features, extracted and consolidated into one local Windows app.</p>
   <p>
-    <a href="README.md"><img src="assets/language-en.svg" height="32" alt="English" /></a>
-    <a href="README.zh-CN.md"><img src="assets/language-zh-CN.svg" height="32" alt="简体中文" /></a>
+    <a href="README.md"><img src="assets/language-en-active.svg" height="32" alt="English" /></a>
+    <a href="README.zh-CN.md"><img src="assets/language-zh-CN-inactive.svg" height="32" alt="简体中文" /></a>
   </p>
   <p>
     <a href="https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases/latest">Download</a> ·
@@ -18,7 +18,7 @@
 
 **Current version: V1.1.1.** A Windows desktop app that brings native performance modes, AI scheduling, AI screen brightness and battery care into one local interface.
 
-The project lets you use existing device capabilities without launching the Xiaomi PC Manager main interface. This app handles the UI, input and state synchronization; matching vendor components handle hardware control, capability detection and AI inference.
+This project extracts and consolidates key features from Xiaomi PC Manager—performance modes, AI scheduling, AI brightness and battery care—into a local app, so they can be used without launching the original main interface. This app handles the UI, input and state synchronization; matching vendor components handle hardware control, capability detection and AI inference.
 
 This is an independently maintained third-party project, unaffiliated with Xiaomi. Source is public; the required vendor components must already be installed locally. The language buttons switch project documentation; the current application interface remains in Chinese.
 
