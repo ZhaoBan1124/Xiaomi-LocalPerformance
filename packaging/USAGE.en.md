@@ -1,8 +1,8 @@
-[English](USAGE.en.md) · [简体中文](使用说明.md)
+[English](USAGE.en.md) · [简体中文](USAGE.zh-CN.md)
 
 # LocalPerformance V1.1.1
 
-Extract the entire archive and run `安装或更新.cmd` (Install or update). The installer verifies files, keeps an old-program backup, creates a desktop shortcut and enables background startup after sign-in. Installer messages and the app interface are currently in Chinese.
+Extract the entire archive and run `Install.cmd` (Install or update). The installer verifies files, keeps an old-program backup, creates a desktop shortcut and enables background startup after sign-in. Installer messages and the app interface are currently in Chinese.
 
 Validated on TM2409 with vendor component 5.8.1.140. Keep the matching device components, MiService, MiDeviceService and existing local AI models. Do not remove or disable them to stop the vendor main interface from opening.
 

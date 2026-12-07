@@ -17,9 +17,9 @@ LocalPerformance V1.1.1 for the validated **REDMI Book Pro 16 2025 / TM2409** an
 
 ### Download and install
 
-Use **`LocalPerformance-1.1.1-windows-x64-bilingual.zip`** and its optional `.sha256` file. It includes English and Simplified Chinese usage / validation documents. Extract everything, then run **`安装或更新.cmd`** (Install or update). Settings and old-program backups are retained; the installer creates a shortcut and enables background startup. Application and installer messages remain in Chinese.
+Use **`LocalPerformance-1.1.1-windows-x64.zip`** and its optional `.sha256` file. It includes English and Simplified Chinese usage / validation documents. Extract everything, then run **`Install.cmd`** (Install or update). Settings and old-program backups are retained; the installer creates a shortcut and enables background startup. Application and installer messages remain in Chinese.
 
-The earlier archive is retained as the original upload; the **bilingual** archive is the recommended download. This is a documentation/package update, with the same V1.1.1 application and hardware-control logic.
+A single archive includes both complete README files (`README.md` in English and `README.zh-CN.md` in Simplified Chinese), supporting documents and local header assets. All archive filenames are in English; there are no separate language editions. The V1.1.1 application and hardware-control logic are unchanged.
 
 Keep matching vendor components, MiService, MiDeviceService, models and resources. Vendor DLLs/models and personal settings/logs are excluded. Independent fan control is unavailable; other models and component versions are not yet validated.
 
@@ -46,9 +46,9 @@ Local compilation, **28 shortcut checks, 64 policy cases and 9 boundaries** pass
 
 ### 下载与安装
 
-推荐下载 **`LocalPerformance-1.1.1-windows-x64-bilingual.zip`** 及可选的 `.sha256` 文件，内含中英文使用与验收说明。完整解压后运行 **`安装或更新.cmd`**。安装器保留设置与旧程序备份，创建桌面快捷方式并启用后台启动；应用界面及安装消息仍为中文。
+推荐下载 **`LocalPerformance-1.1.1-windows-x64.zip`** 及可选的 `.sha256` 文件，内含中英文使用与验收说明。完整解压后运行 **`Install.cmd`**。安装器保留设置与旧程序备份，创建桌面快捷方式并启用后台启动；应用界面及安装消息仍为中文。
 
-之前的压缩包作为原始上传保留，新增的 **bilingual 双语包** 为推荐下载。本次仅更新文档和随包说明，程序及硬件控制逻辑仍为同一 V1.1.1。
+只提供一个完整压缩包，内含英文 `README.md`、简体中文 `README.zh-CN.md`、配套文档和本地顶部图标素材；所有文件名均为英文，不再区分语言版安装包。程序及硬件控制逻辑仍为同一 V1.1.1。
 
 需要保留匹配的原设备组件、MiService、MiDeviceService、模型及资源。仓库和压缩包不含原厂 DLL、模型、个人设置或日志。独立风扇调速暂未开放，其他机型与组件版本尚未完成实机验收。
 

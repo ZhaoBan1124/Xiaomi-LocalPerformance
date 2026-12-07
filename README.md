@@ -55,8 +55,8 @@ Independent fan control is not available. Cooling remains under the vendor's the
 ## Download and installation
 
 1. Confirm that your model and device component match the validated configuration below, and install Microsoft Edge WebView2 Runtime if needed.
-2. Download `LocalPerformance-1.1.1-windows-x64-bilingual.zip` from [Releases](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases), optionally with its `.sha256` file.
-3. **Extract the entire archive** to a local folder. Run `安装或更新.cmd` (Install or update); do not launch it inside the archive.
+2. Download `LocalPerformance-1.1.1-windows-x64.zip` from [Releases](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases), optionally with its `.sha256` file.
+3. **Extract the entire archive** to a local folder. Run `Install.cmd` (Install or update); do not launch it inside the archive.
 4. The installer checks file hashes, backs up an existing installation, copies the new files, verifies vendor initialization, creates a desktop shortcut and enables background startup.
 5. Open the window from the shortcut or tray. Use **退出应用** (Exit application) in the tray menu to quit completely.
 

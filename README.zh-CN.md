@@ -54,8 +54,8 @@ Windows 桌面控制应用，统一管理原生性能档位、AI 智能调度、
 ## 下载与使用
 
 1. 确认使用下方已验证的机型与设备组件版本，并已安装 Microsoft Edge WebView2 Runtime。
-2. 在 [Releases](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases) 下载 `LocalPerformance-1.1.1-windows-x64-bilingual.zip` 和可选的 `.sha256` 校验文件。
-3. 将压缩包**完整解压**到本地目录，再运行 `安装或更新.cmd`，不要直接在压缩包中运行。
+2. 在 [Releases](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases) 下载 `LocalPerformance-1.1.1-windows-x64.zip` 和可选的 `.sha256` 校验文件。
+3. 将压缩包**完整解压**到本地目录，再运行 `Install.cmd`，不要直接在压缩包中运行。
 4. 安装器先校验文件，再备份已有程序、安装新版本、检查原组件初始化、创建桌面快捷方式并启用后台启动。
 5. 通过桌面快捷方式或托盘打开窗口；需要完全退出时使用托盘菜单中的退出功能。
 

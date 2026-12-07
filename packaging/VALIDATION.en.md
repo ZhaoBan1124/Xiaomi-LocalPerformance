@@ -1,4 +1,4 @@
-[English](VALIDATION.en.md) · [简体中文](最终验收报告.md)
+[English](VALIDATION.en.md) · [简体中文](VALIDATION.zh-CN.md)
 
 # Validation scope
 
