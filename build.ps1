@@ -27,7 +27,7 @@ Expand-Archive -LiteralPath $archive -DestinationPath $sdk -Force
 if($LASTEXITCODE -ne 0){throw 'Native bridge build failed.'}
 $references=@('System.dll','System.Core.dll','System.Management.dll','System.Xaml.dll','System.Web.Extensions.dll','System.Drawing.dll','System.Windows.Forms.dll','WPF\WindowsBase.dll','WPF\PresentationCore.dll','WPF\PresentationFramework.dll')|ForEach-Object {'/r:'+(Join-Path $framework $_)}
 $references+=@(('/r:'+(Join-Path $sdk 'lib\net462\Microsoft.Web.WebView2.Core.dll')),('/r:'+(Join-Path $sdk 'lib\net462\Microsoft.Web.WebView2.Wpf.dll')))
-& $compiler /nologo /target:winexe /platform:x64 /optimize+ /utf8output ('/out:'+(Join-Path $root 'build\LocalPerformance.exe')) ('/win32icon:'+(Join-Path $root 'assets\App.ico')) @references (Get-ChildItem (Join-Path $root 'src\*.cs')|ForEach-Object FullName)
+& $compiler /nologo /target:winexe /platform:x64 /optimize+ /deterministic /utf8output ('/out:'+(Join-Path $root 'build\LocalPerformance.exe')) ('/win32icon:'+(Join-Path $root 'assets\App.ico')) @references (Get-ChildItem (Join-Path $root 'src\*.cs')|ForEach-Object FullName)
 if($LASTEXITCODE -ne 0){throw 'Managed application build failed.'}
 foreach($file in @('lib\net462\Microsoft.Web.WebView2.Core.dll','lib\net462\Microsoft.Web.WebView2.Wpf.dll','runtimes\win-x64\native\WebView2Loader.dll')){Copy-Item -LiteralPath (Join-Path $sdk $file) -Destination (Join-Path $root 'build') -Force}
 Copy-Item -LiteralPath (Join-Path $root 'assets\App.ico') -Destination (Join-Path $root 'build\App.ico') -Force

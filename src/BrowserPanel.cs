@@ -33,7 +33,7 @@ namespace LocalPerformance {
     };
     core.ProcessFailed+=(s,e)=>{ready=false;loading.Text="界面进程异常，请关闭后重新打开应用。";loading.Visibility=Visibility.Visible;Program.Log("WebView process "+e.ProcessFailedKind);};
     core.Navigate(Origin+"index.html");
-   }catch(Exception ex){loading.Text="界面加载失败："+ex.Message;Program.Log("webview "+ex);}
+   }catch(Exception ex){if(view!=null)view.Visibility=Visibility.Hidden;loading.Visibility=Visibility.Visible;loading.Text="界面加载失败，请检查 Microsoft Edge WebView2 Runtime。"+ex.Message;Program.Log("webview "+ex);}
   }
   public void ApplyAppearance(){Background=MainWindow.B(Appearance.Color("Page"));loading.Foreground=MainWindow.B(Appearance.Color("Muted"));if(view!=null){view.DefaultBackgroundColor=System.Drawing.ColorTranslator.FromHtml(Appearance.Color("Page"));if(view.CoreWebView2!=null)view.CoreWebView2.Profile.PreferredColorScheme=Appearance.Dark?CoreWebView2PreferredColorScheme.Dark:CoreWebView2PreferredColorScheme.Light;}}
   public void Update(Dictionary<string,object> state){latest=Json.Write(new{type="state",state=state});Push(false);}
@@ -58,7 +58,7 @@ namespace LocalPerformance {
    int before=owner.BrowserActionCount;
    string clicked=await view.CoreWebView2.ExecuteScriptAsync("(()=>{const e=document.querySelector("+Json.Write(selector)+");if(!e||e.disabled)return false;if(e.type==='checkbox'&&Number(e.checked)==="+value+")return false;e.click();return true;})()");
    if(clicked!="true")throw new Exception("控件未执行点击："+action);
-   for(int i=0;i<80;i++){await Task.Delay(75);if(owner.BrowserActionCount>before&&owner.ActionIdle)return (field=="insert"?Convert.ToInt32(Program.Shortcuts.State()["insertEnabled"]):Convert.ToInt32(Program.Control.Status()[field]))==value;}
+   for(int i=0;i<80;i++){await Task.Delay(75);if(owner.BrowserActionCount>before&&owner.ActionIdle)return (field=="insert"?Convert.ToInt32(Hotkeys.SavedInsert):Convert.ToInt32(Program.Control.Status()[field]))==value;}
    return false;
   }
   public async Task<string> CheckScrolling(){

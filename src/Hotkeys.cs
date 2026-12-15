@@ -16,7 +16,24 @@ namespace LocalPerformance {
   readonly MainWindow window;readonly IntPtr handle;readonly HwndSource source;
   ManagementEventWatcher watcher;bool disposed,insertEnabled,insertRegistered,fnkReady;string error="",fnkError="",lastSource="";long lastNativeTick;int count;
   static string SettingsPath{get{return Path.Combine(Program.Data,"hotkeys.json");}}
-  public Hotkeys(MainWindow owner){window=owner;handle=new WindowInteropHelper(owner).EnsureHandle();source=HwndSource.FromHwnd(handle);source.AddHook(WindowMessage);try{insertEnabled=Json.Int(Json.Read(File.ReadAllText(SettingsPath,Encoding.UTF8)),"insertEnabled",0)==1;}catch{}}
+  static bool? savedPreference;
+  public static bool SavedInsert {
+   get{
+    if(!savedPreference.HasValue)try{savedPreference=Json.Int(Json.Read(File.ReadAllText(SettingsPath,Encoding.UTF8)),"insertEnabled",0)==1;}catch{savedPreference=false;}
+    return savedPreference.Value;
+   }
+  }
+  public static Dictionary<string,object> InactiveState(){
+   return new Dictionary<string,object>{{"fnKReady",false},{"insertEnabled",SavedInsert},{"insertRegistered",false},{"error","仅保存偏好。原生后端未启动，Fn+K 与 Insert 均未接管。"}};
+  }
+  public static void SavePreference(bool enabled){
+   Directory.CreateDirectory(Program.Data);
+   string temp=SettingsPath+".tmp";
+   File.WriteAllText(temp,Json.Write(new{schema=1,insertEnabled=enabled?1:0}),new UTF8Encoding(false));
+   if(File.Exists(SettingsPath))File.Replace(temp,SettingsPath,null);else File.Move(temp,SettingsPath);
+   savedPreference=enabled;
+  }
+  public Hotkeys(MainWindow owner){window=owner;handle=new WindowInteropHelper(owner).EnsureHandle();source=HwndSource.FromHwnd(handle);source.AddHook(WindowMessage);insertEnabled=SavedInsert;}
   public void Start(){
    try{watcher=new ManagementEventWatcher(new ManagementScope(@"\\.\root\wmi"),new WqlEventQuery("SELECT * FROM HID_EVENT20"));watcher.EventArrived+=NativeEvent;watcher.Start();fnkReady=true;}
    catch(Exception ex){fnkError="Fn+K 事件连接失败："+ex.Message;Program.Log(fnkError);}
@@ -46,7 +63,7 @@ namespace LocalPerformance {
    if(enabled==insertEnabled&&(!enabled||insertRegistered))return;
    bool wasRegistered=insertRegistered;
    if(enabled&&!insertRegistered){RegisterInsert();if(!insertRegistered)throw new Exception(error);}
-   try{Directory.CreateDirectory(Program.Data);string temp=SettingsPath+".tmp";File.WriteAllText(temp,Json.Write(new{schema=1,insertEnabled=enabled?1:0}),new UTF8Encoding(false));if(File.Exists(SettingsPath))File.Replace(temp,SettingsPath,null);else File.Move(temp,SettingsPath);}
+   try{SavePreference(enabled);}
    catch{if(!wasRegistered&&insertRegistered){UnregisterHotKey(handle,InsertId);insertRegistered=false;}throw;}
    if(!enabled&&insertRegistered){UnregisterHotKey(handle,InsertId);insertRegistered=false;}insertEnabled=enabled;error="";
   }

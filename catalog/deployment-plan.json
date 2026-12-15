@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "candidate": "V2_Demo",
+  "approved": false,
+  "mode": "files-only",
+  "automaticServiceRegistration": false,
+  "automaticDriverInstallation": false,
+  "reuseExistingVendorServices": false,
+  "writeVendorRegistry": false,
+  "registryCandidates": [
+    {
+      "hive": "HKLM",
+      "view": "Registry64",
+      "key": "SOFTWARE\\Timi Personal Computing\\Update\\Clients\\XiaomiPCManager",
+      "valueName": "InstallPath",
+      "versionValue": "Version",
+      "expectedVersion": "5.8.1.140",
+      "relativeRoot": "vendor/pcmanager",
+      "evidence": "stock value observed plus literal references; access sequence untraced"
+    },
+    {
+      "hive": "HKLM",
+      "view": "Registry64",
+      "key": "SOFTWARE\\Timi Personal Computing\\Update\\Clients\\MiService",
+      "valueName": "InstallPath",
+      "versionValue": "Version",
+      "expectedVersion": "4.1.1.778",
+      "relativeRoot": "vendor/service",
+      "evidence": "stock value observed plus literal references; access sequence untraced"
+    }
+  ],
+  "serviceCandidates": [
+    {
+      "name": "MiDeviceService",
+      "binary": "vendor/service/MiDeviceService/MiDeviceService.exe",
+      "architecture": "x64",
+      "entryLibrary": "vendor/service/MiDeviceService/MiDeviceServiceEntry.dll",
+      "observedAccount": "LocalSystem",
+      "observedStart": 2,
+      "observedDependencies": [
+        "RPCSS"
+      ],
+      "requiredness": "unknown",
+      "deployable": false
+    },
+    {
+      "name": "MiService",
+      "binary": "vendor/service/MiService.exe",
+      "architecture": "x86",
+      "observedAccount": "LocalSystem",
+      "observedStart": 2,
+      "observedDependencies": [
+        "RPCSS"
+      ],
+      "requiredness": "unknown",
+      "deployable": false
+    }
+  ],
+  "driverCandidates": [
+    {
+      "name": "XiaomiBusEnumerator",
+      "status": "matching stock DriverStore package",
+      "files": [
+        "vendor/pcmanager/Drivers/Bus/XiaomiBusEnumerator.inf",
+        "vendor/pcmanager/Drivers/Bus/XiaomiBusEnumerator.cat",
+        "vendor/pcmanager/Drivers/Bus/XiaomiBusEnumerator.sys"
+      ],
+      "deployable": false
+    },
+    {
+      "name": "XiaomiEcIo",
+      "status": "stock service uses direct image path",
+      "files": [
+        "vendor/pcmanager/Drivers/EcIo/XiaomiEcIo.inf",
+        "vendor/pcmanager/Drivers/EcIo/XiaomiEcIo.cat",
+        "vendor/pcmanager/Drivers/EcIo/XiaomiEcIo.sys"
+      ],
+      "deployable": false
+    },
+    {
+      "name": "xiaomisysmon",
+      "status": "no matching service observed",
+      "files": [
+        "vendor/service/MiDeviceService/driver/xiaomisysmon.inf",
+        "vendor/service/MiDeviceService/driver/xiaomisysmon.cat",
+        "vendor/service/MiDeviceService/driver/xiaomisysmon.sys"
+      ],
+      "deployable": false
+    },
+    {
+      "name": "MiServiceDaemon",
+      "status": "direct image; matching INF/CAT unavailable in selected tree",
+      "files": [
+        "vendor/service/Drivers/MiServiceDaemon.sys"
+      ],
+      "deployable": false
+    }
+  ],
+  "pipeNames": [
+    "E09DF953-5B84-4CB7-A23B-969218E24781",
+    "miperf_helper_share_data"
+  ],
+  "featureFiles": {
+    "modeAndBattery": [
+      "vendor/pcmanager/SvrCModule.dll",
+      "vendor/service/MiDeviceService/MiDeviceServiceEntry.dll"
+    ],
+    "factoryOSD": [
+      "vendor/pcmanager/OSDLauncher.exe",
+      "vendor/pcmanager/OSDUtility.exe",
+      "vendor/pcmanager/OSD_resource.7z"
+    ],
+    "scheduling": [
+      "vendor/service/MiDeviceService/MiScenarioRecognition.exe",
+      "vendor/service/MiDeviceService/MiAISceneRecognition.dll",
+      "vendor/service/MiDeviceService/ScenariRecognition.xml",
+      "vendor/service/MiDeviceService/ScenariRecognition.bin",
+      "vendor/service/MiDeviceService/MiScenarioRecognitioncfg.ini",
+      "vendor/service/MiDeviceService/app_info.data",
+      "vendor/service/MiDeviceService/meeting_apps.json",
+      "vendor/service/MiDeviceService/PerfWndHelper.exe",
+      "vendor/service/MiDeviceService/scene_configuration_parameters.data",
+      "vendor/service/MiDeviceService/public_configuration_parameters.data",
+      "vendor/service/MiDeviceService/sys_perf_tab.data"
+    ],
+    "brightness": [
+      "vendor/service/MiDeviceService/MiAIBrightness.exe",
+      "vendor/service/MiDeviceService/AmbientLightSensor.dll",
+      "vendor/service/MiDeviceService/OpenvinoWrapper.dll",
+      "vendor/service/MiDeviceService/openvino.dll",
+      "vendor/service/MiDeviceService/bright3.xml",
+      "vendor/service/MiDeviceService/bright3.bin"
+    ]
+  },
+  "mutableExclusions": [
+    "userMemory.bin",
+    "cache.json",
+    "private preferences",
+    "AppData, ProgramData and registry backups"
+  ],
+  "blockingReasons": [
+    "Clean Windows guest has not been authorized or tested.",
+    "Global InstallPath reads, service and pipe ownership have no relocation trace.",
+    "A LocalSystem service must never run from this per-user writable payload. No elevated deployment here.",
+    "Driver ownership and binding, initial configuration, per-user state and WebView2 availability on a clean system remain open.",
+    "Model execution, network requirements and hardware behavior untested."
+  ]
+}

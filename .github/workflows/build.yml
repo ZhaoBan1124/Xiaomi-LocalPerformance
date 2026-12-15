@@ -1,7 +1,7 @@
-name: Windows build and policy checks
+name: Demo Windows build and tests
 on:
   push:
-    branches: [main]
+    branches: [Demo]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -19,11 +19,7 @@ jobs:
       - name: Run hardware-free policy checks
         shell: powershell
         run: .\test.ps1
-      - name: Package redistributable application
+      - name: Check the public source build without an OEM runtime
         shell: powershell
-        run: .\package.ps1 -SkipBuild
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: LocalPerformance-windows-x64
-          path: dist/*.zip*
-          if-no-files-found: error
+        run: .\tests\SourceDemo.ps1
+      # No upload steps. The OEM runtime and local installers must stay private.

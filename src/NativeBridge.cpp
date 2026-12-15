@@ -15,7 +15,7 @@
 
 // ABI verified against SvrCModuleClrWrapper.Execute: destructor at slot 0,
 // Execute(const std::string&, int64) at slot 1. This adapter only creates the
-// display, performance, OsTurbo and AI brightness modules (3,18,17,21).
+// core, performance, OsTurbo, AI brightness and display modules (0,18,17,21,3).
 typedef void (__stdcall *Reply)(const char*,const char*,long long);
 static Reply reply=nullptr;
 class Callback {
@@ -116,9 +116,9 @@ extern "C" __declspec(dllexport) int __stdcall BridgeStart(const wchar_t* path,R
     RoInitialize(RO_INIT_SINGLETHREADED);
     if(vendor) return (int)modules.size();
     reply=fn;
-    AddDllDirectory(path);
+    if(!AddDllDirectory(path))return -(int)GetLastError();
     std::wstring dll=std::wstring(path)+L"\\SvrCModule.dll";
-    vendor=LoadLibraryExW(dll.c_str(),nullptr,LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR|LOAD_LIBRARY_SEARCH_DEFAULT_DIRS|LOAD_LIBRARY_SEARCH_USER_DIRS);
+    vendor=LoadLibraryExW(dll.c_str(),nullptr,LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR|LOAD_LIBRARY_SEARCH_SYSTEM32);
     if(!vendor) return -(int)GetLastError();
     auto create=(Create)GetProcAddress(vendor,"?CreateModule@ModuleFactory@sc@@SAPEAVIModule@2@W4ModuleType@2@PEAVIModuleCallback@2@PEAVIConfig@2@@Z");
     destroyModule=(Destroy)GetProcAddress(vendor,"?DestroyModule@ModuleFactory@sc@@SAXPEAVIModule@2@@Z");
@@ -127,7 +127,7 @@ extern "C" __declspec(dllexport) int __stdcall BridgeStart(const wchar_t* path,R
     InitPowerNoticePolicy();
     typedef void (__cdecl *InitLog)(std::wstring&,bool,unsigned,unsigned,unsigned);
     auto initLog=(InitLog)GetProcAddress(vendor,"?InitLog@ModuleFactory@sc@@SAXAEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_NKKK@Z");
-    if(initLog) { wchar_t local[MAX_PATH];GetEnvironmentVariableW(L"LOCALAPPDATA",local,MAX_PATH);std::wstring folder=std::wstring(local)+L"\\LocalPerformance";CreateDirectoryW(folder.c_str(),nullptr);folder+=L"\\logs";CreateDirectoryW(folder.c_str(),nullptr);std::wstring file=folder+L"\\hardware.log";initLog(file,false,1048576,2,8); }
+    if(initLog) { wchar_t local[MAX_PATH];GetEnvironmentVariableW(L"LOCALAPPDATA",local,MAX_PATH);std::wstring folder=std::wstring(local)+L"\\LocalPerformance-V2_Demo";CreateDirectoryW(folder.c_str(),nullptr);folder+=L"\\logs";CreateDirectoryW(folder.c_str(),nullptr);std::wstring file=folder+L"\\hardware.log";initLog(file,false,1048576,2,8); }
     for(int type : {0,18,17,21,3}) {
         try {
             void* m=create(type,&callback,nullptr);

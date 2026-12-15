@@ -19,3 +19,22 @@ last-confirmed-state.json
 installation-*.json
 startup-backup/
 backups/
+
+/runtime/
+/evidence/
+/private/
+# Temporary local captures, installers, model files, driver packages and user profiles
+Host-Observation.json
+*.private.json
+/test-data/
+*.exe
+*.dll
+*.sys
+*.cat
+*.inf
+*.bin
+*.onnx
+*.nupkg
+*.zip
+*.7z
+/runtime.stage-*/

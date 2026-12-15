@@ -1,27 +1,28 @@
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
-# Changelog
+# V2.0.0.1 Demo · 2026-12-15
 
-## Documentation update — 2026-12-07
+- First public source test. Internal build 2.0.2.0 keeps updates ordered and recognizes both earlier local builds.
+- The window, tray, installer, dependency report and version file share a display name. Updates check both the release resource and installation receipt.
+- Isolated tests cannot change login settings. A missing runtime has a specific message. Repeated tests now check the current theme before each transition.
+- This branch excludes vendor binaries, models and machine captures. Native controls remain disabled.
 
-- Add matching English and Simplified Chinese documentation, linked language buttons and the existing app icon in both README headers.
-- Add bilingual release notes, usage instructions and validation documents; keep the V1.1.1 application and hardware logic unchanged.
+## Earlier local build 2.0.1.0 · 2026-12-15
 
-## 1.1.1 — 2026-12-07
+- Recognize V2_Demo 2.0.0.0 receipts and program versions. Upgrade in place, remember custom locations, inspect installations, require an existing install or request a controlled restart of the selected demo.
+- An identical build verifies without writing. A new receipt prevents the 2.0.0 installer from replacing the newer build. Rollback verifies the previous receipt hash, program version and inventory.
+- First installation can import only missing theme and Insert choices from V1.1.1 or 1.2.0-candidate.1. Existing apps and vendor components stay untouched.
+- Native activation remains blocked. No new hardware claims or public release.
 
-- Fix native UI resource loading after unplugging in Turbo mode.
-- Initialize embedded UI resources from the matching original component, with full hash and entry checks.
-- Preserve mode OSD and suppress this process's duplicate lower-right power-disconnection notice.
-- Preserve existing settings, Insert choice and upgrade backups.
+## Earlier local build 2.0.0.0 · 2026-12-15
 
-## 1.1.0 — 2026-12-06
+Local derivative of 1.2.0-candidate.1 at `2802ef2`, keeping the WPF and WebView2 shell from `4325e1c`. V2_Demo uses assembly version 2.0.0.0. No publication.
 
-- Receive native Fn+K firmware events to cycle currently available modes.
-- Add a persistent Insert switching option at the bottom of the performance page, with hotkey registration and release.
-- Add `--cycle-mode`, preserving background and single-instance behavior.
-- Remove the extra custom mode popup and use the native OSD.
+- Folded nine duplicate case pairs in 130 old rows into 121 Windows paths. Preserved provenance, added 23 selected files and kept the original x86 service / x64 device subdirectory relationship.
+- Located both global installation keys. Added passive checks for registered products, services, drivers and named pipes. Pinned the plan and inventory. Unexpected, redirected and mismatched runtime files fail verification.
+- Setup and manual diagnostics now separate 32-bit and 64-bit system imports from unresolved API sets. Checks cover graphics, NPU and media components and delay loads. Background launch skips this extra scan.
+- Match replies by method and request ID, suppress failed readings and invalidate rated power on source changes. The native deployment guard remains closed.
+- Corrected unknown battery presentation and dark title contrast. Background launches defer window creation. Theme and shortcut controls keep their original positions.
+- Validate ownership across installation, recovery and removal. Compare all 296 inputs to independent expectations and test a deliberately incorrect mode. Results distinguish test environments.
 
-## 1.0.0 — 2026-12-06
-
-- Bring performance, AI, charging, health, themes, tray and background operation into one app.
-- Confirm native component state and control results by readback.
+[Test report](docs/CANDIDATE_TEST_REPORT.md)

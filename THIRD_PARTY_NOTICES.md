@@ -1,10 +1,9 @@
 [English](THIRD_PARTY_NOTICES.md) · [简体中文](THIRD_PARTY_NOTICES.zh-CN.md)
 
-# Third-party components and provenance
+# Candidate component notices
 
-- Microsoft.Web.WebView2 SDK **1.0.4370.26** is restored from a pinned NuGet version. See `licenses/WebView2-LICENSE.txt` and `licenses/WebView2-NOTICE.txt`; release archives retain both files.
-- Mode names, descriptions, primary colors and gauge icons reference the locally installed Xiaomi PC Manager. Source comments retain provenance of relevant resources and rules. This project does not claim ownership of vendor brands or components.
-- Vendor device-control DLLs, local models, firmware and embedded notification resources are not redistributed in this repository or release archives. Runtime uses the existing, version-matched installation.
-- `assets/App.png` is extracted from this application's existing `App.ico` without changing the image. Language buttons are local documentation assets. Header arrangement references common project layouts such as LibrePods and NextChat; their logos, banners and application assets are not included.
+This local candidate contains unmodified vendor binaries, model files, configuration candidates and driver candidates copied from the user's existing Xiaomi installation. Provenance and hashes are in runtime/vendor-manifest.json. Public redistribution conditions have not been established. Do not publish the runtime or setup. No project license is applied to vendor components. Driver candidates are not installed.
 
-No single project-wide open-source license has been selected. Public availability does not change the licenses governing third-party components. Upstream license and notice files are retained verbatim.
+WebView2 redistribution files retain the original Microsoft SDK license and notices in licenses/. UI assets and native mode behavior retain their existing provenance. Original log contents, personal brightness memory, accounts, tokens, caches and startup backups are excluded.
+
+The independently written adapter/installer does not establish permission to distribute the vendor payload. This is an investigation candidate, not a supported independent Xiaomi product.

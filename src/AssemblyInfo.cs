@@ -1,6 +1,7 @@
 using System.Reflection;
-[assembly: AssemblyTitle("本地性能调度")]
-[assembly: AssemblyDescription("本机性能模式、AI 调度、屏幕亮度与充电保护")]
-[assembly: AssemblyProduct("本地性能调度")]
-[assembly: AssemblyVersion("1.1.1.0")]
-[assembly: AssemblyFileVersion("1.1.1.0")]
+[assembly: AssemblyTitle("本地性能调度 · " + LocalPerformance.ReleaseIdentity.Display)]
+[assembly: AssemblyDescription("本地演示版，原生功能尚未独立验收")]
+[assembly: AssemblyProduct("Xiaomi-LocalPerformance V2_Demo")]
+[assembly: AssemblyVersion(LocalPerformance.ReleaseIdentity.Build)]
+[assembly: AssemblyFileVersion(LocalPerformance.ReleaseIdentity.Build)]
+[assembly: AssemblyInformationalVersion(LocalPerformance.ReleaseIdentity.Display)]

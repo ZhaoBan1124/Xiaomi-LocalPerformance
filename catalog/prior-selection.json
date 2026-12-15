@@ -1,0 +1,1657 @@
+[
+  {
+    "root": "pcmanager",
+    "path": "SvrCModule.dll",
+    "sha256": "178b026363c186871e36dff7dc28232de621319c03d6be1844732c51cbc1c489",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "libcurl_wrapper.dll",
+    "sha256": "680ac16c69bb78a618dc0e7d7cfc3afce0f806dcc32e020349afaa83eafe2693",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "OneTrackDll.dll",
+    "sha256": "fc231b8f5c3601f01c297faff6d596f4413099b11eea4aa8fec43c1944665992",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/SvrCModule.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "curlpp.dll",
+    "sha256": "a41f2a97f370c79f37bd8001cf77662557327474f6446178daf311b4c7e181d1",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/SvrCModule.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "libcurl.dll",
+    "sha256": "882f0f8bf85cfe3d40fc0f444522dd47f4a33af2200575d57568c8c7e700dc6b",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/curlpp.dll",
+      "PE import of pcmanager/libcurl_wrapper.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "LIBEAY32.dll",
+    "sha256": "63e06de8e21ff0f1ccbb18c8d290f3d8c7bd9b1103ad74074719a7f0014270f6",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SSLEAY32.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/libcurl_wrapper.dll",
+      "PE import of pcmanager/libssh2.dll",
+      "PE import of pcmanager/ssleay32.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "MiSceneClient.dll",
+    "sha256": "69215eb637e5976661a35540f8b19a90ba2284e7960d98e54c5c1f0c8ac2cf62",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/SvrCModule.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "MSVCP140.dll",
+    "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "StorePlugs.dll",
+    "sha256": "69b3af37eb36e10d2691f295a993e891be07cddd30b1a6e8ebda31563a003808",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/SvrCModule.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "Color_Verification.dll",
+    "sha256": "b2525d7013e894fb96bc2a30ebfd5d5d1b76cc208c0cada9fb8fd4fb2dc2d970",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/SvrCModule.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "PrivacyAuthorization.dll",
+    "sha256": "557682d612fd4ae6148891a83c6d2e8b90fc85f4fb5f52bc9fc327bff1036d37",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/SvrCModule.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "MIPrivacyAgreement.dll",
+    "sha256": "c209b3dc78b1b4b29f9c1fb07464f8d80a1ea372daadf47488c2d25ea51abdbc",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/SvrCModule.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "MiMigrateCPlus.dll",
+    "sha256": "dc431139029890fe3999cf865830845330cc638b675981d6372ed272e1819c60",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/SvrCModule.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "DriverManagementPopup.dll",
+    "sha256": "00ebfa5c4422f4bbb10990e39a322daf1b78dcc1c6b2994fc24954d92ce2d848",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/SvrCModule.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "VCRUNTIME140.dll",
+    "sha256": "02c6aa0e6e624411a9f19b0360a7865ab15908e26024510e5c38a9c08362c35a",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "sqlite3_x64.dll",
+    "sha256": "48d237cef7d51ed53507a58a4616198e4f253905a0d6112caf679b7ea7eecf74",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/OneTrackDll.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "VCRUNTIME140_1.dll",
+    "sha256": "7dd9aa02e271c68ca6d5f18d651d23a15d7259715af43326578f7dde27f37637",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "cares.dll",
+    "sha256": "78dd607c57ff138bb5e2e246c721706507e6cb2254cbe192a2e074c8221b629a",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/libcurl.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "SSLEAY32.dll",
+    "sha256": "3e6bbbdc58e2eb99f350251c22c94c14abaf7f0d2eca0110d85da8ceefd9bfc6",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "zlib1.dll",
+    "sha256": "1afbd38bbd616d3b4ae8a46ecd69763a2aa8acc450e157d0f17ae18f396dcac6",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/libssh2.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "libssh2.dll",
+    "sha256": "93952d63506c98eba86a354ddb4a34feb87295ed550aa6a679d6ecc6f9663c5c",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of pcmanager/libcurl.dll",
+      "passive module list: LocalPerformance"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "MiAIBrightness.exe",
+    "sha256": "6fcfd9bb2cd1f18ecd16d9cb3d6f3c31be4840862c8a99ad28246b2cfce817b4",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "feature-chain entry / dynamic-load candidate",
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "OpenvinoWrapper.dll",
+    "sha256": "c37a96764c30ed9d14aa690c87e9667570cf2ed7bc78aafbbe6a5fbf057e33a2",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of device/MiAIBrightness.exe",
+      "PE import of device/MiAISceneRecognition.dll",
+      "feature-chain entry / dynamic-load candidate",
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "AmbientLightSensor.dll",
+    "sha256": "d7cbc77c0cd54f3480402f7ada4a8e6c4616062dbdcb06c0f052348625a716f0",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of device/MiAIBrightness.exe",
+      "feature-chain entry / dynamic-load candidate",
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "opencv_world4100.dll",
+    "sha256": "2747bc551dbcf3f65b13b2a4b583613f781a6f9de9b5c8280eca0254373847d3",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of device/MiAIBrightness.exe",
+      "PE import of device/MiAISceneRecognition.dll",
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "openvino.dll",
+    "sha256": "bc747a13542f3992f72fad62bed1df3bc8b5988ea10c320d4973e4ad4bb22637",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of device/OpenvinoWrapper.dll",
+      "PE import of device/openvino_auto_batch_plugin.dll",
+      "PE import of device/openvino_auto_plugin.dll",
+      "PE import of device/openvino_hetero_plugin.dll",
+      "PE import of device/openvino_intel_cpu_plugin.dll",
+      "PE import of device/openvino_intel_gpu_plugin.dll",
+      "PE import of device/openvino_intel_npu_plugin.dll",
+      "PE import of device/openvino_ir_frontend.dll",
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "LIBEAY32.dll",
+    "sha256": "c750b05b2aeec28fc313b18777eb5c56de3a6ee0b459daab24c32ee798e37e67",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "MSVCP140.dll",
+    "sha256": "b2bc00d48cf8e0a81df9c61af9c9acf3104f9d918a6af7463936cbb18f329532",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "VCRUNTIME140_1.dll",
+    "sha256": "7e947a7ee896ca7f0c93bc64fd59637fdcb826e79682ba8deed36d00b2d8fc17",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "VCRUNTIME140.dll",
+    "sha256": "146327fb1877eb3663b8f54c4284c39009a64957bbfe98b618fb1581a2cb06a4",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "CONCRT140.dll",
+    "sha256": "dabdb0732b2fc14040cedbbfd369d9eb3c7a2e66b38a79892e1c05e6d6a8526d",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "tbb12.dll",
+    "sha256": "e1c528cff40c6cccf67fdd42d8a4f0a1cab03891d68158c584d3b2f01a94f32c",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "PE import of device/openvino.dll",
+      "PE import of device/openvino_auto_plugin.dll",
+      "PE import of device/openvino_intel_cpu_plugin.dll",
+      "PE import of device/openvino_intel_gpu_plugin.dll",
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "tbbmalloc.dll",
+    "sha256": "b0904344bd8d6466d989a9fce21cbe00e519f3836203b62edee4c3739902a8e9",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "openvino_ir_frontend.dll",
+    "sha256": "2ec752212ad039d59de306e937d8c6aae52a0dba63ed43a14cd7a2f18d626699",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "tbbbind_2_5.dll",
+    "sha256": "6e446ddff746e42bd43a7f012b527783867fdb42236a948c10454adc8fe0374f",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "openvino_auto_plugin.dll",
+    "sha256": "63bc1b1fef0953bbf957dcca880dbff3aa90a03332ac2643e78f1e4d87a92faa",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "openvino_auto_batch_plugin.dll",
+    "sha256": "579a314b9a1b80e47f88744aabe26ac6a3ae54ec292f3b06897fc02e99b21540",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "openvino_hetero_plugin.dll",
+    "sha256": "4c061a2c68039fda1741bb862337193af459fe8c423a92e8e32cbcbb0fd1fbd3",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "openvino_intel_npu_plugin.dll",
+    "sha256": "d7307f5b573ce7d7d4151591bb2cefd96af93dc25ddac82d33fd43a15ad5a746",
+    "feature": "native-backend",
+    "observed": true,
+    "reasons": [
+      "OpenVINO device-selection candidate; per-device necessity unverified",
+      "passive module list: MiAIBrightness"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "MiDeviceService.exe",
+    "sha256": "ad9cfc5f0dd268fbe6ce0a18935410ddb14c48470d54b8eb180d907ba1ef55de",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "feature-chain entry / dynamic-load candidate"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "MiDeviceServiceEntry.dll",
+    "sha256": "d8bbebd03993fb8d189a057f81fcc75c1f67b2946d56910b6561ce3c9b49481f",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "feature-chain entry / dynamic-load candidate"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "MiScenarioRecognition.exe",
+    "sha256": "3ab61dba03b2413e6513b0dcbecd1aa88589fbe6885fe4580adcfd4ca6dd033a",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "feature-chain entry / dynamic-load candidate"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "MiAISceneRecognition.dll",
+    "sha256": "3d1efd9c4e5329d5bcdc3fbb1c2d5fe489e0489dd3741cf82b54a427284971dc",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/MiScenarioRecognition.exe",
+      "feature-chain entry / dynamic-load candidate"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "PerfWndHelper.exe",
+    "sha256": "9115a8c832e352b86dcb8a22b24218c8af81b4e23a423bb6eb8b42b7c612cb5b",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "feature-chain entry / dynamic-load candidate"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "IPFWrapper.dll",
+    "sha256": "8ba598782c33e89439ede14721032a5a3d6779320e362c4a73cb57a481534ecb",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/MiScenarioRecognition.exe",
+      "feature-chain entry / dynamic-load candidate"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "MiService.exe",
+    "sha256": "bdcfc96874199cedab1a7e73cb595849d515de2899c7941d261f7263dfeb05eb",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "native service-name reference; clean deployment not verified"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "MiUserLogon.exe",
+    "sha256": "49a3ab08c3dfe5fe93a064b22571cb1c59e7943e1a88d731c78fb74d8d35635d",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "native service-name reference; clean deployment not verified"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "miservice.properties",
+    "sha256": "6fb37d21f166cea8cc3ac4ba236323311e8cafd1896abd04e8423cef8bbb8392",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "native service-name reference; clean deployment not verified"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "bright3.xml",
+    "sha256": "70251b3bd7cd7ce753885468cd09d2c242c305c110ef96248ef5300b7a9f3dd8",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "bright3.bin",
+    "sha256": "8edbe658b502cf67581449ffdc8e2c5ad6ffb1b0cfc314a2bd02fc26a80a8b94",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "ScenariRecognition.xml",
+    "sha256": "d427c21fb6c859e71a69996e98e30e241fc63dbb7f07eb5485b8d056df84f080",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "ScenariRecognition.bin",
+    "sha256": "0f9efcac485447cd763110979c6bf6ed10b519219e1d444faef5330802dfc600",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "MiScenarioRecognitioncfg.ini",
+    "sha256": "03a5419ab09d6d98d4d9a48846c931ef314d55b64bb45ad53210106bae35e228",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "MiSmartSceneConfig.ini",
+    "sha256": "a751a35f71214f3a044a115f86194500a1ad194f3e3c7b33a1b54c8feb90014c",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "plugins.xml",
+    "sha256": "0490a314c7312b769d715cb68c49e11b656cf74cb9c542a0f6b3950b18cd702d",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "performance_info.data",
+    "sha256": "c146af65ca101670d33d32fb9e3ad8e16911586c399a3825a46d610402064093",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "endurance_info.data",
+    "sha256": "90f20093a3db67181a77b4e382508b70ae87f10d5430abcf8ef3bd57fe33e680",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "scene_info.data",
+    "sha256": "d4a6e2c81a3bf6fce434ab16f275232aec9c013ae5034dac8f430177945f8305",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "sys_perf_tab.data",
+    "sha256": "250221e6c6f87b47620432de74c903c780a899095967df9bc5a78fb1f65f30c2",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "sys_perf_amd_tab.data",
+    "sha256": "8199b8b0612185f9538ae84ae84b5760b176f1416402c901e4a3724b9c4b79d9",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "sys_ret_levels_tab.data",
+    "sha256": "82e3da41c18764b140926f6ede8c54b5eec26e7cb6dda59c88f96614bc6a811a",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "public_configuration_parameters.data",
+    "sha256": "4a28bae10a51612092decbd457665c80b7f8b1e27a3428b17bad03371931ca9c",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "scene_configuration_parameters.data",
+    "sha256": "090686b6283d7084ba0f1c632595e5ea3d74c82ae7584627d19d627d2956201e",
+    "feature": "ai-models-and-policy",
+    "observed": false,
+    "reasons": [
+      "model/configuration candidate from native references; not independently traced"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "openvino_intel_cpu_plugin.dll",
+    "sha256": "fe16e33202e211b4c3bed7083a6dbb5eb053c27591e47ae7bb2b640ee0b071ed",
+    "feature": "ai-inference",
+    "observed": false,
+    "reasons": [
+      "OpenVINO device-selection candidate; per-device necessity unverified"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "openvino_intel_gpu_plugin.dll",
+    "sha256": "84798e2ad12cf805e9ff7d7670b80c436529a26fab5da161b075d83dfc5c1777",
+    "feature": "ai-inference",
+    "observed": false,
+    "reasons": [
+      "OpenVINO device-selection candidate; per-device necessity unverified"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "Drivers/MiServiceDaemon.sys",
+    "sha256": "7ae4a4ceb1e55861a16bc2a45c8e9195aed1e827a32d5986e77e0159eb33e54f",
+    "feature": "driver-candidate",
+    "observed": false,
+    "reasons": [
+      "driver candidate only; not approved for registration"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "MiDeviceService/driver/xiaomisysmon.sys",
+    "sha256": "67710a84f5ee7c843041b340365c36ea515465fc507ab9d4c52f4bda2ce6bf3c",
+    "feature": "driver-candidate",
+    "observed": false,
+    "reasons": [
+      "driver candidate only; not approved for registration"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "MiDeviceService/driver/xiaomisysmon.inf",
+    "sha256": "c95a2235fc5459ed93c37c431d5fe8ef9ca2021e386c3075c8710ceef024ff8d",
+    "feature": "driver-candidate",
+    "observed": false,
+    "reasons": [
+      "driver candidate only; not approved for registration"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "MiDeviceService/driver/xiaomisysmon.cat",
+    "sha256": "03f0a6d9f7a14c2df5f9a855100b4b3b0e0de1f10f8f0e3ef944fddf519f9499",
+    "feature": "driver-candidate",
+    "observed": false,
+    "reasons": [
+      "driver candidate only; not approved for registration"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "drivers/EcIo/XiaomiEcIo.cat",
+    "sha256": "6dbc18f4a52ca21fb62b4665dfafbb1f81369b5ba275b2f7798856cf1afb308c",
+    "feature": "driver-candidate",
+    "observed": false,
+    "reasons": [
+      "driver candidate only; exact feature necessity unverified"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "drivers/EcIo/XiaomiEcIo.inf",
+    "sha256": "b04e997f66118b8ce9fd390a84c587f7c73ba0d428a12c2e77f1b4e9ee859a79",
+    "feature": "driver-candidate",
+    "observed": false,
+    "reasons": [
+      "driver candidate only; exact feature necessity unverified"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "drivers/EcIo/XiaomiEcIo.sys",
+    "sha256": "7496253fc61a7e78a4c085ce931189f7cf7409d941e6048717033a9799a4ca99",
+    "feature": "driver-candidate",
+    "observed": false,
+    "reasons": [
+      "driver candidate only; exact feature necessity unverified"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-convert-l1-1-0.dll",
+    "sha256": "14694879f9c3c52fbd7dde96bf5d67b9768b067c80d5567be55b37262e9dbd54",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/MiSceneClient.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/VCRUNTIME140.dll",
+      "PE import of pcmanager/cares.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/libcurl_wrapper.dll",
+      "PE import of pcmanager/libssh2.dll",
+      "PE import of pcmanager/msvcp140.dll",
+      "PE import of pcmanager/vcruntime140.dll",
+      "PE import of pcmanager/zlib1.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-environment-l1-1-0.dll",
+    "sha256": "00f84c438aab40500a2f2df22c7a4ec147a50509c8d0cdac6a83e4269e387478",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/cares.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/msvcp140.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "sha256": "30bcf934cbcc9ed72ff364b6e352a70a9e2afa46eceadea5c47183cb46cfd16e",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/Color_Verification.dll",
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/MiSceneClient.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/libcurl_wrapper.dll",
+      "PE import of pcmanager/msvcp140.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-heap-l1-1-0.dll",
+    "sha256": "6c0e0d22b65329f4948fcf36c8048a54ccccbf6c05b330b2c1a686f3e686eed0",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/Color_Verification.dll",
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/MiMigrateCPlus.dll",
+      "PE import of pcmanager/MiSceneClient.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/StorePlugs.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/VCRUNTIME140.dll",
+      "PE import of pcmanager/VCRUNTIME140_1.dll",
+      "PE import of pcmanager/cares.dll",
+      "PE import of pcmanager/curlpp.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/libcurl_wrapper.dll",
+      "PE import of pcmanager/libssh2.dll",
+      "PE import of pcmanager/msvcp140.dll",
+      "PE import of pcmanager/vcruntime140.dll",
+      "PE import of pcmanager/vcruntime140_1.dll",
+      "PE import of pcmanager/zlib1.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-locale-l1-1-0.dll",
+    "sha256": "c048a3d7ab951dce1d6d3f5f497b50353f640a1787c6c65677a13c55c8e99983",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/msvcp140.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-math-l1-1-0.dll",
+    "sha256": "f7c5d7394643c95fe14c07773a8a206e74a28db125f9b3976f9e1c8c599f2af1",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/Color_Verification.dll",
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/MiSceneClient.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/msvcp140.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-runtime-l1-1-0.dll",
+    "sha256": "315ded39d9e157cec05d83711c09858c23602857c9d8c88beef121c24c43be84",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/Color_Verification.dll",
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/MiMigrateCPlus.dll",
+      "PE import of pcmanager/MiSceneClient.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SSLEAY32.dll",
+      "PE import of pcmanager/StorePlugs.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/VCRUNTIME140.dll",
+      "PE import of pcmanager/VCRUNTIME140_1.dll",
+      "PE import of pcmanager/cares.dll",
+      "PE import of pcmanager/curlpp.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/libcurl_wrapper.dll",
+      "PE import of pcmanager/libssh2.dll",
+      "PE import of pcmanager/msvcp140.dll",
+      "PE import of pcmanager/ssleay32.dll",
+      "PE import of pcmanager/vcruntime140.dll",
+      "PE import of pcmanager/vcruntime140_1.dll",
+      "PE import of pcmanager/zlib1.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-stdio-l1-1-0.dll",
+    "sha256": "3b59a50457f6b6eaa6d35e42722d4562e88bcd716bae113be1271ead0feb7af3",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/Color_Verification.dll",
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/MiSceneClient.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SSLEAY32.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/VCRUNTIME140.dll",
+      "PE import of pcmanager/cares.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/libcurl_wrapper.dll",
+      "PE import of pcmanager/libssh2.dll",
+      "PE import of pcmanager/msvcp140.dll",
+      "PE import of pcmanager/ssleay32.dll",
+      "PE import of pcmanager/vcruntime140.dll",
+      "PE import of pcmanager/zlib1.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-string-l1-1-0.dll",
+    "sha256": "44ddab31c182235ac5405d31c1cba048316cc230698e392a732ac941ec683bad",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/Color_Verification.dll",
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/MiSceneClient.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SSLEAY32.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/VCRUNTIME140.dll",
+      "PE import of pcmanager/VCRUNTIME140_1.dll",
+      "PE import of pcmanager/cares.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/libssh2.dll",
+      "PE import of pcmanager/msvcp140.dll",
+      "PE import of pcmanager/ssleay32.dll",
+      "PE import of pcmanager/vcruntime140.dll",
+      "PE import of pcmanager/vcruntime140_1.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-time-l1-1-0.dll",
+    "sha256": "a409e25a9d3c252cc0a5af9df85d3733e946087b06cd1fb2cf1bf640eb0d49ba",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/MiSceneClient.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SSLEAY32.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/libssh2.dll",
+      "PE import of pcmanager/msvcp140.dll",
+      "PE import of pcmanager/ssleay32.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-utility-l1-1-0.dll",
+    "sha256": "cfb2ee4e426bb00b76163c1a66cf8cfef8d7450cbf9bbce3bc9eb2053f51e0e5",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/cares.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/msvcp140.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "msvcp140.dll",
+    "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/Color_Verification.dll",
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MiMigrateCPlus.dll",
+      "PE import of pcmanager/MiSceneClient.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/StorePlugs.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/curlpp.dll",
+      "PE import of pcmanager/libcurl_wrapper.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "vcruntime140.dll",
+    "sha256": "02c6aa0e6e624411a9f19b0360a7865ab15908e26024510e5c38a9c08362c35a",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/Color_Verification.dll",
+      "PE import of pcmanager/DriverManagementPopup.dll",
+      "PE import of pcmanager/LIBEAY32.dll",
+      "PE import of pcmanager/MIPrivacyAgreement.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/MiMigrateCPlus.dll",
+      "PE import of pcmanager/MiSceneClient.dll",
+      "PE import of pcmanager/PrivacyAuthorization.dll",
+      "PE import of pcmanager/SSLEAY32.dll",
+      "PE import of pcmanager/StorePlugs.dll",
+      "PE import of pcmanager/SvrCModule.dll",
+      "PE import of pcmanager/VCRUNTIME140_1.dll",
+      "PE import of pcmanager/cares.dll",
+      "PE import of pcmanager/curlpp.dll",
+      "PE import of pcmanager/libcurl.dll",
+      "PE import of pcmanager/libcurl_wrapper.dll",
+      "PE import of pcmanager/libssh2.dll",
+      "PE import of pcmanager/msvcp140.dll",
+      "PE import of pcmanager/ssleay32.dll",
+      "PE import of pcmanager/vcruntime140_1.dll",
+      "PE import of pcmanager/zlib1.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "ssleay32.dll",
+    "sha256": "3e6bbbdc58e2eb99f350251c22c94c14abaf7f0d2eca0110d85da8ceefd9bfc6",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/libcurl.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "api-ms-win-crt-conio-l1-1-0.dll",
+    "sha256": "966ddbf59e1d6c2a80b8abbf4a30d37475de097bf13fb72ba78684d65975cd97",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/LIBEAY32.dll"
+    ]
+  },
+  {
+    "root": "pcmanager",
+    "path": "vcruntime140_1.dll",
+    "sha256": "7dd9aa02e271c68ca6d5f18d651d23a15d7259715af43326578f7dde27f37637",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of pcmanager/Color_Verification.dll",
+      "PE import of pcmanager/MSVCP140.dll",
+      "PE import of pcmanager/msvcp140.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "msvcp140.dll",
+    "sha256": "b2bc00d48cf8e0a81df9c61af9c9acf3104f9d918a6af7463936cbb18f329532",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of device/AmbientLightSensor.dll",
+      "PE import of device/CONCRT140.dll",
+      "PE import of device/IPFWrapper.dll",
+      "PE import of device/MiAIBrightness.exe",
+      "PE import of device/MiAISceneRecognition.dll",
+      "PE import of device/MiDeviceServiceEntry.dll",
+      "PE import of device/MiScenarioRecognition.exe",
+      "PE import of device/OpenvinoWrapper.dll",
+      "PE import of device/PerfWndHelper.exe",
+      "PE import of device/PrivacyAuthorization.dll",
+      "PE import of device/concrt140.dll",
+      "PE import of device/curlpp.dll",
+      "PE import of device/libcurl_wrapper.dll",
+      "PE import of device/opencv_world4100.dll",
+      "PE import of device/openvino.dll",
+      "PE import of device/openvino_auto_batch_plugin.dll",
+      "PE import of device/openvino_auto_plugin.dll",
+      "PE import of device/openvino_hetero_plugin.dll",
+      "PE import of device/openvino_intel_cpu_plugin.dll",
+      "PE import of device/openvino_intel_gpu_plugin.dll",
+      "PE import of device/openvino_intel_npu_plugin.dll",
+      "PE import of device/openvino_ir_frontend.dll",
+      "PE import of device/tbb12.dll",
+      "PE import of device/tbbbind_2_5.dll",
+      "PE import of device/tbbmalloc.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "vcruntime140.dll",
+    "sha256": "146327fb1877eb3663b8f54c4284c39009a64957bbfe98b618fb1581a2cb06a4",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of device/AmbientLightSensor.dll",
+      "PE import of device/CONCRT140.dll",
+      "PE import of device/HIDDll.dll",
+      "PE import of device/IPFWrapper.dll",
+      "PE import of device/LIBEAY32.dll",
+      "PE import of device/MSVCP140.dll",
+      "PE import of device/MiAIBrightness.exe",
+      "PE import of device/MiAISceneRecognition.dll",
+      "PE import of device/MiDeviceServiceEntry.dll",
+      "PE import of device/MiScenarioRecognition.exe",
+      "PE import of device/OpenvinoWrapper.dll",
+      "PE import of device/PerfWndHelper.exe",
+      "PE import of device/PrivacyAuthorization.dll",
+      "PE import of device/VCRUNTIME140_1.dll",
+      "PE import of device/cares.dll",
+      "PE import of device/concrt140.dll",
+      "PE import of device/curlpp.dll",
+      "PE import of device/libcurl.dll",
+      "PE import of device/libcurl_wrapper.dll",
+      "PE import of device/libeay32.dll",
+      "PE import of device/libssh2.dll",
+      "PE import of device/msvcp140.dll",
+      "PE import of device/opencv_world4100.dll",
+      "PE import of device/openvino.dll",
+      "PE import of device/openvino_auto_batch_plugin.dll",
+      "PE import of device/openvino_auto_plugin.dll",
+      "PE import of device/openvino_hetero_plugin.dll",
+      "PE import of device/openvino_intel_cpu_plugin.dll",
+      "PE import of device/openvino_intel_gpu_plugin.dll",
+      "PE import of device/openvino_intel_npu_plugin.dll",
+      "PE import of device/openvino_ir_frontend.dll",
+      "PE import of device/ssleay32.dll",
+      "PE import of device/tbb12.dll",
+      "PE import of device/tbbbind_2_5.dll",
+      "PE import of device/tbbmalloc.dll",
+      "PE import of device/vcruntime140_1.dll",
+      "PE import of device/zlib1.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "libeay32.dll",
+    "sha256": "c750b05b2aeec28fc313b18777eb5c56de3a6ee0b459daab24c32ee798e37e67",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of device/MiDeviceServiceEntry.dll",
+      "PE import of device/MiScenarioRecognition.exe",
+      "PE import of device/OpenvinoWrapper.dll",
+      "PE import of device/PrivacyAuthorization.dll",
+      "PE import of device/libcurl.dll",
+      "PE import of device/libcurl_wrapper.dll",
+      "PE import of device/libssh2.dll",
+      "PE import of device/ssleay32.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "vcruntime140_1.dll",
+    "sha256": "7e947a7ee896ca7f0c93bc64fd59637fdcb826e79682ba8deed36d00b2d8fc17",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of device/AmbientLightSensor.dll",
+      "PE import of device/IPFWrapper.dll",
+      "PE import of device/MiAISceneRecognition.dll",
+      "PE import of device/OpenvinoWrapper.dll",
+      "PE import of device/opencv_world4100.dll",
+      "PE import of device/openvino.dll",
+      "PE import of device/openvino_auto_batch_plugin.dll",
+      "PE import of device/openvino_auto_plugin.dll",
+      "PE import of device/openvino_hetero_plugin.dll",
+      "PE import of device/openvino_intel_cpu_plugin.dll",
+      "PE import of device/openvino_intel_gpu_plugin.dll",
+      "PE import of device/openvino_intel_npu_plugin.dll",
+      "PE import of device/openvino_ir_frontend.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "concrt140.dll",
+    "sha256": "dabdb0732b2fc14040cedbbfd369d9eb3c7a2e66b38a79892e1c05e6d6a8526d",
+    "feature": "native-backend",
+    "observed": false,
+    "reasons": [
+      "PE import of device/MSVCP140.dll",
+      "PE import of device/MiDeviceServiceEntry.dll",
+      "PE import of device/msvcp140.dll",
+      "PE import of device/opencv_world4100.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "curlpp.dll",
+    "sha256": "95a6282f41fe0dfac834976a3b90dda1dc8c4d5b5d55cca28a0ea2017cc0638a",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/MiDeviceServiceEntry.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "HIDDll.dll",
+    "sha256": "8f7dcf1e11484d6f437ad11a91eec0e3b55650ee6497f4a985cc047047bb7436",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/MiDeviceServiceEntry.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "libcurl.dll",
+    "sha256": "5d7d160a94d3575110e9ccab1799837bc16040fc571eb9bbef6bee291a241527",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/MiDeviceServiceEntry.dll",
+      "PE import of device/curlpp.dll",
+      "PE import of device/libcurl_wrapper.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "PrivacyAuthorization.dll",
+    "sha256": "c748312ddbe048f6037e1b38dbcd8f319cafe5c1857fe1716ced5e16cfa287c2",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/MiDeviceServiceEntry.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "AIotExService.dll",
+    "sha256": "94b7cfa5300b627104ea3b6b918af92d922c7aec78b1650634faa64ab9d3f2d1",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/MiService.exe"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "FeedbackService.dll",
+    "sha256": "73bdf715642d89e5c1f2a259fbbe386e08358d858df5e300e376ad1c1e745096",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/MiService.exe"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "msvcp140.dll",
+    "sha256": "9c1dc36d319382e1501cdeaae36bad5b820ea84393ef6149e377d2fb2fc361a5",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/AIotExService.dll",
+      "PE import of service/FeedbackService.dll",
+      "PE import of service/GetFocusMode.dll",
+      "PE import of service/MiAccount.dll",
+      "PE import of service/MiService.exe",
+      "PE import of service/MiUserLogon.exe",
+      "PE import of service/PrivacyAuthorization.dll",
+      "PE import of service/UpdateEx.dll",
+      "PE import of service/UpdateSubService.dll",
+      "PE import of service/curlpp.dll",
+      "PE import of service/libcurl_wrapper.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "OneTrackDll.dll",
+    "sha256": "13efd575bcc5f122a16f3e79455bae63aad7d7ca561bfa194be47c2cade906de",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/MiService.exe"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "OneTrackService.dll",
+    "sha256": "fb870547547a79f2cc00227e33587b279aa743c6db00f3054694b3f5099ff058",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/MiService.exe"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "PrivacyAuthorization.dll",
+    "sha256": "fe53a1c67bee6ef8873dbf3d130a8348ff618e9759d9a762d9e9fa034b8b6736",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/MiService.exe",
+      "PE import of service/UpdateSubService.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "SSO_SDK.dll",
+    "sha256": "47e7a5d593bebfdecc5fd2b11c2cc183ab6e5eea3ea6c36af0fef4d730d182a3",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/AIotExService.dll",
+      "PE import of service/MiService.exe",
+      "PE import of service/MiUserLogon.exe",
+      "PE import of service/SSO_cef.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "UpdateSubService.dll",
+    "sha256": "381fab4df9d4fb142cb3380630846bb6eb6952613cc132e40d6276eefa84901f",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/MiService.exe"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "vcruntime140.dll",
+    "sha256": "6823b98c3e922490a2f97f54862d32193900077e49f0360522b19e06e6da24b4",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/AIotExService.dll",
+      "PE import of service/FeedbackService.dll",
+      "PE import of service/GetFocusMode.dll",
+      "PE import of service/MiAccount.dll",
+      "PE import of service/MiService.exe",
+      "PE import of service/MiUserLogon.exe",
+      "PE import of service/PrivacyAuthorization.dll",
+      "PE import of service/SSO_curl.dll",
+      "PE import of service/UpdateEx.dll",
+      "PE import of service/UpdateSubService.dll",
+      "PE import of service/cares.dll",
+      "PE import of service/curlpp.dll",
+      "PE import of service/libcurl.dll",
+      "PE import of service/libcurl_wrapper.dll",
+      "PE import of service/libeay32.dll",
+      "PE import of service/libssh2.dll",
+      "PE import of service/msvcp140.dll",
+      "PE import of service/ssleay32.dll",
+      "PE import of service/zlib1.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "SSO_cef.dll",
+    "sha256": "34cd671401f9ffb9ee5cdf9a8ca8c6bb60ba0dee64be72253376c56c5b267576",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/MiUserLogon.exe"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "cares.dll",
+    "sha256": "a2f663421327be096c48a301ac0c1a0680fcbba12ae91d221c90f6fc44732a89",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/libcurl.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "libssh2.dll",
+    "sha256": "56f428f5244df82566e14229cfeb4c3565295ef48187ca0edd5d1b0dfa9b0cee",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/libcurl.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "ssleay32.dll",
+    "sha256": "4d30b808d2d602d4f3d279bdc5e5a95724ad72dde83a6a9a12b951da9b0dc3ac",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/libcurl.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "zlib1.dll",
+    "sha256": "e8b5bf2469935f2bec7b4d00c4a131bf62d7f1d75ed341e131ab4a559af400dd",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/libcurl.dll",
+      "PE import of device/libssh2.dll"
+    ]
+  },
+  {
+    "root": "device",
+    "path": "libcurl_wrapper.dll",
+    "sha256": "03a652a1c084d520cfac4ddf50a428f9022e1b073a63b2b9d5a6f68f9df826dc",
+    "feature": "performance-and-ai",
+    "observed": false,
+    "reasons": [
+      "PE import of device/PrivacyAuthorization.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "curlpp.dll",
+    "sha256": "af83db4f340a5ec4828a481f62cd8471e412a16a1dff7a796d0735a222e56697",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/AIotExService.dll",
+      "PE import of service/FeedbackService.dll",
+      "PE import of service/UpdateSubService.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "libcurl.dll",
+    "sha256": "f8ebcf16b63312e47e8ee84c3ff66576853d24e67fbe5bca78f1d9d6a1cc7636",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/AIotExService.dll",
+      "PE import of service/FeedbackService.dll",
+      "PE import of service/UpdateSubService.dll",
+      "PE import of service/curlpp.dll",
+      "PE import of service/libcurl_wrapper.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "libeay32.dll",
+    "sha256": "00aced8da0944383b3ae04bb4fc4158534bf3ed0e9ed7ba71f138cf84eda47da",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/AIotExService.dll",
+      "PE import of service/MiAccount.dll",
+      "PE import of service/PrivacyAuthorization.dll",
+      "PE import of service/UpdateSubService.dll",
+      "PE import of service/libcurl.dll",
+      "PE import of service/libcurl_wrapper.dll",
+      "PE import of service/libssh2.dll",
+      "PE import of service/ssleay32.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "MiAccount.dll",
+    "sha256": "ad6c72936ac1b1a208eadc575fdae275b9b6ec53bb6e2a0f056d824086ea3d1e",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/AIotExService.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "sqlite3.dll",
+    "sha256": "30eba3494403936c1ffdb28e6656e5bb0709a0c42539b149696d7547d9e48375",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/OneTrackDll.dll",
+      "PE import of service/OneTrackService.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "libcurl_wrapper.dll",
+    "sha256": "6e1affa6a50a54e772c1b8c4591e7a9692eccb05ff5c33014cccebc506dd4d60",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/MiAccount.dll",
+      "PE import of service/PrivacyAuthorization.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "libcrypto-1_1.dll",
+    "sha256": "a9713f218e6fa5a9349e42220ed5607586cecd8edcaf45d1fafad75e56e86ae4",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/SSO_SDK.dll",
+      "PE import of service/SSO_curl.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "SSO_curl.dll",
+    "sha256": "c23c7a12c8b3c9fb93357b7b860ea329450c3158faf7ba730ed7d980e8ed5754",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/SSO_SDK.dll",
+      "PE import of service/SSO_cef.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "SSO_json.dll",
+    "sha256": "610fe39c50598b03b375f61152d8f676fc8918e1775d7c904e0cb494c4865321",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/SSO_SDK.dll",
+      "PE import of service/SSO_cef.dll",
+      "PE import of service/SSO_curl.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "SSO_log.dll",
+    "sha256": "ae74231891a1dec724db2894bbb9951d8d8b6df1f0401c98bcd9bde1d3c330ed",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/SSO_SDK.dll",
+      "PE import of service/SSO_cef.dll",
+      "PE import of service/SSO_curl.dll",
+      "PE import of service/SSO_json.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "GetFocusMode.dll",
+    "sha256": "e04c4f8837fe72a06568890b0204c61cb1f2e4615180c3f3fb03e999656df086",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/UpdateSubService.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "UpdateEx.dll",
+    "sha256": "22936599c26a61308ea3b7bf1e0e0fc8488586e2b5bebabe1ec6caa2e4e14e68",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/UpdateSubService.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "libcef.dll",
+    "sha256": "5dcf3007380d475a7782977a9049a0067645afdb8f4dd80824ad3039a4214541",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/MiAccount.dll",
+      "PE import of service/SSO_cef.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "cares.dll",
+    "sha256": "61406b74373e0e006966ea4f3db09b3684c6201681414ec707dc6fd70e119b75",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/libcurl.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "libssh2.dll",
+    "sha256": "c201e58d2875a27d159a18e72d05a4726dca96873dc34b6ed589be82a9289269",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/libcurl.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "ssleay32.dll",
+    "sha256": "65c72e03e5828ce7d8cee94a1ed45cc0fb54d1c072c6fb6181ab52cf4369a5c1",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/libcurl.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "zlib1.dll",
+    "sha256": "3071de81944a55c5d789378a69815d0208c8fc4e54d39163aa8bc3b0f1e04602",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/libcurl.dll",
+      "PE import of service/libssh2.dll"
+    ]
+  },
+  {
+    "root": "service",
+    "path": "chrome_elf.dll",
+    "sha256": "f0729438afd7f99d2ad3454e50e2e8bd7337c9c65f08516314e1899b2906fb98",
+    "feature": "service-host",
+    "observed": false,
+    "reasons": [
+      "PE import of service/libcef.dll"
+    ]
+  }
+]
