@@ -39,6 +39,17 @@ class HostImportChecks {
    Check((int)r["uniqueFiles"]==3,"separate x86/x64 and case-insensitive deduplication");
    Check((int)r["matchingHeaderEdges"]==4 &&(int)r["checkedEdges"]==4,"driver directory and both system directories");
    Check((int)r["apiSetEdgesNotChecked"]==1,"API set stays unverified");
+   const string api="windows-api-set";int probes=0;
+   var simulated=new HostImports(sys,wow,name=>{probes++;return name=="api-ms-win-file-test"?true:(bool?)false;});
+   simulated.Add("a","x64","api-ms-win-file-test.dll",reg,api);
+   simulated.Add("b","x86","API-MS-WIN-FILE-TEST.DLL",reg,api);
+   simulated.Add("c","x64","api-ms-win-missing-test.dll",reg,api);
+   var contracts=simulated.Report();
+   Check(probes==2&&(int)contracts["apiSetEdgesPresent"]==2,"contract normalized across imports");
+   Check((int)contracts["apiSetEdgesMissing"]==1&&(string)contracts["apiSetState"]=="missing","missing contract reported separately");
+   Check((string)r["apiSetState"]=="unknown","no resolver never reports success");
+   bool invalidApi=false;try{simulated.Add("d","x64","../api-ms-win-file-test.dll",reg,api);}catch(InvalidDataException){invalidApi=true;}
+   Check(invalidApi&&probes==2,"invalid API-set pathname rejected before probe");
    Check((int)r["delayedEdges"]==1,"delay import distinguished");
    Check((string)r["state"]=="headers-match","all fixture headers readable");
    test.Add("npu","x64","ze_loader.dll",reg,host);

@@ -13,7 +13,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PIN = "4182aa57dc00ab46054e2142382f1f69c281a6126ed1e408ba19bda252cf8364"
+PIN = "945e9e2caf1ca98a0b0723f5dc098e7f9966188609b06bba49e34d732a4031e1"
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -153,7 +153,13 @@ def closure(root, catalog, windows=None):
         if not entry['architecture']:continue
         img=Image((root/src).read_bytes())
         require(img.arch==entry['architecture'],'Source architecture '+src)
-        for kind,dll,items in img.imports():
+        # The catalog has one edge per module, but a PE may split its imports
+        # across multiple descriptors. Retain every thunk, including duplicates.
+        groups={}
+        for kind,dll,thunks in img.imports():
+            key=(kind,dll.casefold())
+            groups.setdefault(key,(dll,[]))[1].extend(thunks)
+        for (kind,_),(dll,items) in groups.items():
             edge=edges.pop((src,kind,dll.lower()))
             if 'target' not in edge:
                 external[edge['resolution']]+=len(items)

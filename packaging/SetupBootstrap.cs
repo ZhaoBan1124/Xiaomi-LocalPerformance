@@ -23,7 +23,7 @@ class SetupBootstrap {
  [STAThread] static int Main(string[] args){
   bool quiet=Array.Exists(args,x=>string.Equals(x,"/quiet",StringComparison.OrdinalIgnoreCase)),noShortcut=false,noStartup=false;
   bool upgradeOnly=false,restart=false,remember=false;
-  string import="ask",check=null;
+  string import="ask",check=null,inspect=null;
   string temp=Path.Combine(Path.GetTempPath(),"Xiaomi-LP-V2_Demo-"+Guid.NewGuid().ToString("N"));
   var created=new Stack<string>();var folders=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
   try{
@@ -34,6 +34,7 @@ class SetupBootstrap {
     if(!flags.Add(flag))throw new ArgumentException("Duplicate setup option.");
     if(flag=="/dir"&&i+1<args.Length)target=args[++i];
     else if(flag=="/check"&&i+1<args.Length){check=args[++i];quiet=true;}
+    else if(flag=="/inspect"&&i+1<args.Length){inspect=args[++i];quiet=true;}
     else if(flag=="/upgrade")upgradeOnly=true;
     else if(flag=="/restart")restart=true;
     else if(flag=="/remember")remember=true;
@@ -42,10 +43,11 @@ class SetupBootstrap {
     else if(flag=="/noimport"||flag=="/importv1"||flag=="/importcandidate"){
      if(import!="ask")throw new ArgumentException("Choose a single settings source.");
      import=flag=="/noimport"?"none":flag=="/importv1"?"v1":"candidate";
-    }else if(flag!="/quiet")throw new ArgumentException("Use /dir <path>, /check <report.json>, /upgrade, /restart, /remember, /importv1, /importcandidate, /noimport, /quiet, /noshortcut, /nostartup.");
+    }else if(flag!="/quiet")throw new ArgumentException("Use /dir <path>, /check <report.json>, /inspect <report.json>, /upgrade, /restart, /remember, /importv1, /importcandidate, /noimport, /quiet, /noshortcut, /nostartup.");
    }
    if(check!=null&&(restart||remember||upgradeOnly||noStartup||noShortcut||import!="ask"))throw new ArgumentException("/check accepts only /dir and /quiet.");
-   foreach(string path in new[]{target,check}){
+   if(inspect!=null&&(flags.Count!=(flags.Contains("/quiet")?2:1)))throw new ArgumentException("/inspect accepts only an output JSON and optional /quiet.");
+   foreach(string path in new[]{target,check,inspect}){
     if(path==null)continue;
     if(path.Length<4||!char.IsLetter(path[0])||path[1]!=':'||(path[2]!='\\'&&path[2]!='/')||path.IndexOfAny(new[]{'"','\r','\n','*','?','<','>','|'})!=-1||path.Substring(2).Contains(":"))
      throw new ArgumentException("Choose a plain absolute local path.");
@@ -53,6 +55,11 @@ class SetupBootstrap {
    }
    if(target!=null)target=Path.GetFullPath(target);
    if(check!=null)check=Path.GetFullPath(check);
+   if(inspect!=null){
+    inspect=Path.GetFullPath(inspect);
+    if(!string.Equals(Path.GetExtension(inspect),".json",StringComparison.OrdinalIgnoreCase)||File.Exists(inspect)||Directory.Exists(inspect))
+     throw new ArgumentException("Choose a new .json file for the offline inspection.");
+   }
    if(Directory.Exists(temp))throw new IOException("Extraction path exists.");
    Directory.CreateDirectory(temp);
    using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("CandidatePayload")){
@@ -62,21 +69,37 @@ class SetupBootstrap {
     }
     stream.Position=0;
     using(var zip=new ZipArchive(stream,ZipArchiveMode.Read)){
+     // The complete compressed payload has already passed its SHA-256 check.
+     // /check only needs installer metadata. /inspect and actual deployment use all files.
+     var checkFiles=new HashSet<string>(new[]{"LocalPerformance.exe","SHA256.json","version.txt","Install-Candidate.ps1","Ownership.ps1","Upgrade.ps1"},StringComparer.OrdinalIgnoreCase);
+     var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
      foreach(var entry in zip.Entries){
       string path=Path.GetFullPath(Path.Combine(temp,entry.FullName.Replace('/',Path.DirectorySeparatorChar)));
       if(!path.StartsWith(temp+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||entry.FullName.Contains(":")||entry.FullName.Contains(".."))throw new Exception("Unsafe archive path.");
       if(entry.Name.Length==0)continue;
+      if(!names.Add(path))throw new InvalidDataException("Duplicate payload file.");
+      if(check!=null&&!checkFiles.Remove(entry.FullName))continue;
       for(var p=new DirectoryInfo(Path.GetDirectoryName(path));p!=null&&p.FullName.Length>temp.Length;p=p.Parent)folders.Add(p.FullName);
       Directory.CreateDirectory(Path.GetDirectoryName(path));
       using(var input=entry.Open())using(var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)){created.Push(path);input.CopyTo(output);}
      }
+     if(check!=null&&checkFiles.Count!=0)throw new InvalidDataException("Missing installation metadata.");
+    }
+   }
+   if(inspect!=null){
+    var probe=new ProcessStartInfo(Path.Combine(temp,"LocalPerformance.exe"),"--deployment-review "+Quote(inspect)){
+     CreateNoWindow=true,UseShellExecute=false,WorkingDirectory=temp};
+    using(var audit=Process.Start(probe)){
+     audit.WaitForExit();
+     if(audit.ExitCode==0&&!File.Exists(inspect))throw new InvalidDataException("Missing offline inspection.");
+     return audit.ExitCode;
     }
    }
    string ps=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows),"System32","WindowsPowerShell","v1.0","powershell.exe");
    string options=(target!=null?" -InstallRoot "+Quote(target):"")+(noShortcut?" -NoShortcut":"")+(noStartup?" -NoStartup":"")
      +(upgradeOnly?" -UpgradeOnly":"")+(restart?" -Restart":"")+(remember?" -Remember":"")+(quiet?"":" -Interactive")
      +(check!=null?" -CheckOnly "+Quote(check):"")+" -ImportSettings "+import;
-   var start=new ProcessStartInfo(ps,"-NoProfile -NonInteractive -STA -ExecutionPolicy Bypass -File "+Quote(Path.Combine(temp,"Install-Candidate.ps1"))+options){
+   var start=new ProcessStartInfo(ps,"-NoProfile -NonInteractive -STA -ExecutionPolicy RemoteSigned -File "+Quote(Path.Combine(temp,"Install-Candidate.ps1"))+options){
      UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true,WorkingDirectory=temp,
      StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8};
    start.EnvironmentVariables.Remove("PSModulePath");

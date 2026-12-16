@@ -1,17 +1,17 @@
 {
   "priorRecords": 130,
   "priorDistinct": 121,
-  "selected": 144,
-  "added": 23,
-  "bytes": 438128368,
-  "localImports": 449,
-  "externalImports": 909,
+  "selected": 145,
+  "added": 24,
+  "bytes": 444420040,
+  "localImports": 451,
+  "externalImports": 919,
   "delayImports": 15,
   "unknownImports": 0,
   "levels": {
     "driver-package-candidate": 10,
-    "historical-stock-only": 4,
-    "static-or-config-candidate": 94,
+    "static-or-config-candidate": 52,
+    "stock-file-user": 47,
     "stock-mapped": 36
   }
 }

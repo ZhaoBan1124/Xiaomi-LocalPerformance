@@ -15,8 +15,8 @@ namespace LocalPerformance {
   public static readonly bool DeploymentValidated=false;
   public const string Version=ReleaseIdentity.Product;
   public static string BuildVersion{get{return typeof(CandidateRuntime).Assembly.GetName().Version.ToString();}}
-  const string CatalogHash="4182AA57DC00AB46054E2142382F1F69C281A6126ED1E408BA19BDA252CF8364";
-  const string PlanHash="FA2D63433F1390057E43048F90E0479B28EBEC2C3C10D14A53E44932A156831E";
+  const string CatalogHash="945E9E2CAF1CA98A0B0723F5DC098E7F9966188609B06BBA49E34D732A4031E1";
+  const string PlanHash="97B46F35328EA5F09F3E9A268991E220CB01FD6AB8CDF9659E4F06B27B2B6E4E";
   public static string Root {get{return Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"runtime");}}
   static readonly StringComparer IgnoreCase=StringComparer.OrdinalIgnoreCase;
   static string Hash(string p){
@@ -65,14 +65,27 @@ namespace LocalPerformance {
     throw new InvalidDataException("Unresolved deployment reference: "+relative);
   }
   static void CheckPlan(Map plan,Dictionary<string,Map> files){
+   ServiceInventory.Validate(plan);
    foreach(string key in new[]{"approved","automaticServiceRegistration","automaticDriverInstallation","reuseExistingVendorServices","writeVendorRegistry"})
     if(!object.Equals(plan[key],false))throw new InvalidDataException("Refusing unapproved operation.");
+   var policy=(Map)plan["diagnosticPolicy"];
+   if(!object.Equals(policy["globalChangePermitted"],false)||!object.Equals(policy["resourceMapping"],"data-file-only")||
+    !object.Equals(policy["unknownData"],"retain-and-report")||!object.Equals(policy["pipeAccess"],"name-only")||
+    !object.Equals(policy["supportedBoard"],"TM2409")||!object.Equals(plan["mode"],"files-only"))
+     throw new InvalidDataException("Unsupported deployment policy.");
+   foreach(Map component in Rows(plan,"conditionalDependencies")){
+    if(!object.Equals(component["activeInDemo"],false))throw new InvalidDataException("Unapproved optional component.");
+    RequireEntry(files,(string)component["file"]);
+   }
    foreach(Map service in Rows(plan,"serviceCandidates")){
+    if(!object.Equals(service["deployable"],false))throw new InvalidDataException("Service activation is not approved.");
     RequireEntry(files,(string)service["binary"],(string)service["architecture"]);
     if(service.ContainsKey("entryLibrary"))RequireEntry(files,(string)service["entryLibrary"],(string)service["architecture"]);
    }
-   foreach(Map driver in Rows(plan,"driverCandidates"))
+   foreach(Map driver in Rows(plan,"driverCandidates")){
+    if(!object.Equals(driver["deployable"],false))throw new InvalidDataException("Driver deployment is not approved.");
     foreach(string file in (IEnumerable)driver["files"])RequireEntry(files,file);
+   }
    foreach(var group in (Map)plan["featureFiles"])
     foreach(string file in (IEnumerable)group.Value)RequireEntry(files,file);
    foreach(Map reg in Rows(plan,"registryCandidates")){
@@ -81,10 +94,13 @@ namespace LocalPerformance {
      throw new InvalidDataException("Deployment root version mismatch.");
    }
   }
+  public static List<Map> ObserveMachineData(){return DeploymentReview.ObserveData();}
   // Observe names only. Do not follow a registry path, open an existing pipe or call a service.
-  public static Map ObserveHost(){
+  public static Map ObserveHost(){return ObserveHost(ServiceInventory.ReadBindings());}
+  static Map ObserveHost(List<Map> bindings){
    var collisions=new List<string>();var unknown=new List<string>();
-   string[] products={"XiaomiPCManager","MiService"};
+   ServiceInventory.AddConflicts(bindings,collisions,unknown);
+   string[] products={"XiaomiPCManager","MiService","MiDeviceService"};
    foreach(RegistryView view in new[]{RegistryView.Registry64,RegistryView.Registry32}){
     try{using(var h=RegistryKey.OpenBaseKey(RegistryHive.LocalMachine,view)){
      foreach(string product in products)foreach(string parent in new[]{@"SOFTWARE\Timi Personal Computing\Update\Clients\",@"SOFTWARE\MI\Update\Clients\",@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\"}){
@@ -92,7 +108,7 @@ namespace LocalPerformance {
        if(k!=null)collisions.Add(view+"/"+parent+product+(k.GetValueNames().Contains("InstallPath",IgnoreCase)?"/InstallPath":""));
       }
      }
-     foreach(string product in new[]{"MiDeviceService","MiService"})
+     foreach(string product in products)
       using(var k=h.OpenSubKey(@"SOFTWARE\MI\"+product))if(k!=null)collisions.Add(view+"/MI/"+product);
     }}catch{unknown.Add(view.ToString());}
    }
@@ -112,6 +128,8 @@ namespace LocalPerformance {
   public static Map Inspect(){return Inspect(true);}
   static Map Inspect(bool includeSystemFiles){
    var failures=new List<string>();int checkedFiles=0,matches=0,imports=0;
+   var bindings=ServiceInventory.ReadBindings();
+   var host=ObserveHost(bindings);
    var report=new Map{{"candidateVersion",Version},{"releaseVersion",ReleaseIdentity.Release},{"channel",ReleaseIdentity.Channel},{"buildVersion",BuildVersion},{"checkedUtc",DateTime.UtcNow.ToString("o")}};
    try{
     Plain(AppDomain.CurrentDomain.BaseDirectory);
@@ -151,7 +169,14 @@ namespace LocalPerformance {
      imports++;
     }
     report["expectedFiles"]=files.Count;
-    if(systemImports!=null)report["systemImports"]=systemImports.Report();
+    if(systemImports!=null){
+     report["systemImports"]=systemImports.Report();
+     if(failures.Count==0){
+      var deployment=DeploymentReview.Describe(manifest,plan,files);
+      deployment["serviceInventory"]=ServiceInventory.Describe(plan,manifest,host,bindings);
+      report["deployment"]=deployment;
+     }
+    }
    }catch(InvalidDataException ex){failures.Add(ex.Message);}
     catch(Exception ex){failures.Add("Cannot validate runtime: "+ex.GetType().Name);}
    bool? boardMatch=null;string webview=null;
@@ -161,14 +186,17 @@ namespace LocalPerformance {
     }}catch{}
    try{webview=CoreWebView2Environment.GetAvailableBrowserVersionString();}catch{}
    report["webView2Version"]=webview;report["webView2Detected"]=!string.IsNullOrEmpty(webview);
-   report["host"]=ObserveHost();report["packageIntegrity"]=failures.Count==0?"verified":"failed";
+   report["host"]=host;report["packageIntegrity"]=failures.Count==0?"verified":"failed";
    report["integrityScope"]="Pinned plan, catalog, vendor bytes, relative layout and private PE import edges only";
    report["checkedFiles"]=checkedFiles;report["matchedFiles"]=matches;report["localImportEdges"]=imports;
    report["failures"]=failures;report["boardMatchesTarget"]=boardMatch;report["deploymentValidated"]=DeploymentValidated;
    report["readyForNativeFunctions"]=false;report["nativeModulesStarted"]=false;report["existingVendorServicesReused"]=false;
    report["originalInstallationFallback"]=false;report["modelsLoadedByCandidate"]=false;report["hardwareChangedByCandidate"]=false;
    report["inference"]="not-tested";report["networkRequirement"]="unknown";report["hardwareEffects"]="not-tested";
-   report["blockingReason"]=failures.Count>0?"Managed files failed verification.":boardMatch!=true?"Hardware unsupported or unknown. Native deployment blocked.":"Deployment blocked. Service, driver, global registry and IPC relocation are unverified.";
+   report["blockingReason"]=failures.Count>0?"Managed files failed verification.":boardMatch!=true?"Hardware unsupported or unknown. Native deployment blocked.":
+    Equals(host["state"],"conflict")?"Existing registrations or endpoints were observed. They are not reused.":
+    Equals(host["state"],"incomplete")?"Machine inventory incomplete. No activation.":
+    "Independent hardware, signed driver binding and native round trips have not qualified this release.";
    return report;
   }
   public static string RequireNativeRuntime(){

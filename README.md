@@ -1,50 +1,40 @@
 <div align="center">
   <img src="assets/App.png" width="112" height="112" alt="Xiaomi-LocalPerformance" />
-  <h1>Xiaomi-LocalPerformance · V2.0.0.1 Demo</h1>
-  <p>First test build · Windows x64 · Internal build 2.0.2.0</p>
+  <h1>Xiaomi-LocalPerformance · V2.0.0.3 Demo</h1>
+  <p>Third Demo · test branch · Windows x64 · Internal build 2.0.4.0</p>
   <p>
     <a href="README.md"><img src="assets/language-en-active.svg" height="32" alt="English" /></a>
     <a href="README.zh-CN.md"><img src="assets/language-zh-CN-inactive.svg" height="32" alt="简体中文" /></a>
   </p>
 </div>
 
-**First Demo source branch. The native backend is disabled.** This project extracts and reuses key Xiaomi PC Manager features and original components. This branch retains the existing WPF window, WebView2 performance page, tray and native adapter. Use the [V1.1.1 stable release](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases/latest) with the matching vendor environment for daily hardware control.
+**The Demo branch is source-only.** Follow the [build guide](docs/BUILD.md) to run the UI and missing-component checks without PC Manager. The installer containing Xiaomi files stays local. See [software acceptance, physical reference tests and IPC limits](docs/CANDIDATE_TEST_REPORT.md).
 
-## Try the source build
+This project extracts and reuses key Xiaomi PC Manager features and original components. The existing desktop window, WebView2 performance page, native scrolling, tray and shortcut preferences are retained. **This build supports local component inspection and UI testing. Independent native performance, battery controls and AI remain unverified and disabled.** For daily hardware control, use [V1.1.1](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases/latest) with its matching Xiaomi environment.
 
-On Windows x64, install Visual Studio Desktop C++, Windows SDK, .NET Framework 4.8 and WebView2 Runtime. Run these PowerShell commands from the source directory.
+## Using this build
+
+- Open **组件与运行说明** at the bottom of the performance page and choose **检查本地组件**. Review real file counts, factory alert resources, Windows dependencies, existing OEM components and the activation decision. The panel now includes service states, occupied AppIDs, known pipe names and driver file sets. Inspection does not open OEM pipes or start services.
+- Setup keeps the V2_Demo identity and recognizes the receipt format used by V2.0.0.2, V2.0.0.1 and the older 2.0.1.0 and 2.0.0.0 builds. In-place updates preserve settings and a verified backup. V1.1.1 and 1.2.0-candidate.1 remain separate. On first installation you can selectively import theme and Insert preferences.
+- Switch between light, dark and system themes. Left-click the tray icon to toggle the window, right-click to open its menu. Closing the window leaves the app in the background. Until activation is verified, shortcuts remain inactive and no hardware state is fabricated.
+
+## Local use
+
+Windows x64, .NET Framework 4.8, Windows PowerShell 5.1 and WebView2 Runtime are required. Standard per-user installation creates its own desktop shortcut and background sign-in entry. Source-only builds support UI and missing-component checks.
+
+From the local installer folder, use PowerShell to review the package before installation. Choose a new output file for every run.
 
 ~~~powershell
-.\build.ps1
-.\test.ps1
-.\tests\SourceDemo.ps1
-.\build\LocalPerformance.exe --isolated-data
+$setup = (Resolve-Path '.\Xiaomi-LocalPerformance-V2.0.0.3-Demo-Setup.exe').Path
+$report = Join-Path $env:TEMP ('LP-review-' + [guid]::NewGuid() + '.json')
+Start-Process -FilePath $setup -ArgumentList @('/inspect',('"'+$report+'"')) -Wait -PassThru
+Get-Content -LiteralPath $report -Raw -Encoding UTF8
 ~~~
 
-Isolated mode keeps preferences under `test-data` beside the application and disables login changes. Exit other V2 sessions first. Without the vendor runtime, the source test checks that the application reports missing components. You can still exercise themes, scrolling, the tray and saved preferences.
+Use `/inspect` for package and host diagnostics. Use `/check` to determine the installation target and upgrade state. Review missing files, access errors and dependencies separately from hardware readiness.
 
-## Local setup and upgrades
+## Distribution
 
-The [build guide](docs/BUILD.md) covers local packaging on a development machine with matching original files. This GitHub branch excludes vendor binaries, models and the integrated installer.
+The fourth field identifies Demo revision 3. Setup uses the monotonically increasing internal build for upgrade ordering. One installer includes both languages. The source ZIP excludes all 145 vendor files, models, profiles and logs. The integrated EXE stays local pending redistribution clearance. This release does not register system services or drivers, reuse existing services, modify firmware or alter vendor version, supply or thermal checks.
 
-`V2.0.0.1 Demo` identifies test 1 in the fourth position. A separate internal build number determines upgrade order. The existing `V2_Demo` identity and paths allow an in-place update from earlier local builds 2.0.0.0 or 2.0.1.0 to 2.0.2.0. Setup checks files and backs up the prior build while preserving preferences and login choices. Rerunning the identical build verifies it without adding a backup.
-
-With only V1.1.1 or 1.2.0-candidate.1 installed, V2 uses a separate directory. First interactive setup can import the theme and Insert preference. Existing V2 preferences win. Earlier apps, login entries and shortcuts stay intact. For old custom V2 folders without any registered entry point, specify the original path in the [upgrade instructions](docs/CANDIDATE_INSTALL.md).
-
-## What works in this demo
-
-- Install the combined package with `Xiaomi-LocalPerformance-V2.0.0.1-Demo-Setup.exe`. Setup verifies pinned files and reports known global vendor names. You do not supply a PC Manager path.
-- Use the existing performance page and light, dark or system theme. Closing the window leaves the tray available. Left-click to toggle the window or right-click for the menu and Exit. Background startup defers the window and WebView.
-- Save the Insert preference at the bottom of the page. While blocked, the demo registers neither Insert nor the Fn+K watcher. Unavailable battery levels, grades and performance modes remain unknown.
-
-## Limits
-
-Performance changes, charging, factory notifications, AI scheduling and AI brightness still require independent deployment. The demo does not register vendor services, install drivers, modify vendor keys or use existing services. No independent fan controls are provided. Keep using the existing production app for daily hardware control.
-
-A first standard install creates a separate desktop shortcut and a per-user background login entry. You can disable startup. Windows x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime are required. Setup includes the WebView2 loader and SDK libraries. The offline browser runtime is not included. A missing runtime stops activation before an existing installation is replaced.
-
-## Verification
-
-[Release notes](docs/RELEASE_NOTES.md) · [Installation and recovery](docs/CANDIDATE_INSTALL.md) · [Feature dependencies](docs/CANDIDATE_DEPENDENCIES.md) · [Tests and limits](docs/CANDIDATE_TEST_REPORT.md) · [Changes](CHANGELOG.md) · [Inventory](docs/COMPONENTS.csv) · [Notices](THIRD_PARTY_NOTICES.md)
-
-Its `catalog` holds the pinned inventory and plan. The installed `runtime` holds the same metadata and 144 selected files. Public redistribution terms for these components and models remain unresolved. Keep setup, runtime and investigation data local.
+[Release notes](docs/RELEASE_NOTES.md) · [Install, update and roll back](docs/CANDIDATE_INSTALL.md) · [Dependencies](docs/CANDIDATE_DEPENDENCIES.md) · [Acceptance](docs/CANDIDATE_TEST_REPORT.md) · [Build](docs/BUILD.md) · [Changes](CHANGELOG.md) · [Inventory](docs/COMPONENTS.csv) · [Third-party notices](THIRD_PARTY_NOTICES.md)

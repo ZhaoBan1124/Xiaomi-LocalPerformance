@@ -1,6 +1,6 @@
 ﻿$owner='Xiaomi-LocalPerformance-Standalone-V2_Demo'
-$demoBuild=[version]'2.0.2.0'
-$demoRelease='V2.0.0.1'
+$demoBuild=[version]'2.0.4.0'
+$demoRelease='V2.0.0.3'
 $demoChannel='Demo'
 $demoDisplay="$demoRelease $demoChannel"
 function Read-DemoRelease([string]$Folder){
@@ -119,5 +119,32 @@ function Test-Launch([string]$Folder,[string]$Report){
  $version=[Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $Folder 'LocalPerformance.exe')).FileVersion
  if($version -ne '2.0.0.0' -and $r.buildVersion -cne $version){throw 'Preflight build version does not match.'}
  if([version]$version -ge [version]'2.0.2.0' -and ($r.releaseVersion -cne (Read-DemoRelease $Folder) -or $r.channel -cne 'Demo')){throw 'Preflight release label mismatch.'}
+ if([version]$version -in @([version]'2.0.3.0',[version]'2.0.4.0')){
+  if($r.matchedFiles -ne 145 -or $r.localImportEdges -ne 451 -or $r.deployment.nativeWritesPermitted -ne $false -or $r.deployment.machineStateChanged -ne $false -or
+     $r.deployment.services.Count -ne 2 -or $r.deployment.drivers.Count -ne 4 -or
+     @($r.deployment.services+$r.deployment.drivers|Where-Object {$_.installation -ne 'not-authorized'}).Count -or
+     $r.deployment.registry.Count -ne 4 -or $r.systemImports.checkedEdges -ne 479 -or $r.systemImports.apiSetEdges -ne 440){
+    throw 'This build must provide its complete offline inventory and keep native deployment locked.'
+  }
+ }
+ if([version]$version -eq [version]'2.0.4.0'){
+  $inventory=$r.deployment.serviceInventory
+  if(!$inventory -or @($inventory.appIdViews).Count -ne 8 -or @($inventory.serviceStates).Count -ne 2 -or @($inventory.endpoints).Count -ne 2){
+   throw 'Incomplete local service, AppID or endpoint inventory.'
+  }
+  foreach($flag in 'activationAllowed','machineChanges','protocolVerified'){
+   if($inventory.$flag -isnot [bool] -or $inventory.$flag){throw 'Unexpected diagnostic permission.'}
+  }
+  foreach($row in $inventory.serviceStates){
+   if($row.candidateMayReuse -isnot [bool] -or $row.candidateMayReuse -or $row.ownerVerified -isnot [bool] -or $row.ownerVerified){
+    throw 'Setup cannot attach to existing services.'
+   }
+  }
+  foreach($item in $inventory.endpoints){
+   if($item.opened -isnot [bool] -or $item.opened -or $item.ownerVerified -isnot [bool] -or $item.ownerVerified){
+    throw 'The installation inventory may only enumerate endpoint names.'
+   }
+  }
+ }
  if(!$r.webView2Detected){throw 'Microsoft Edge WebView2 Runtime was not detected. Install the runtime before retrying.'}
 }

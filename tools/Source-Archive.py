@@ -3,7 +3,8 @@ from pathlib import Path
 import subprocess, zipfile, sys, re
 root=Path(__file__).resolve().parents[1]
 output=Path(sys.argv[1]).resolve()
-files=[p.decode() for p in subprocess.check_output(['git','ls-files','-z'],cwd=root).split(b'\0') if p]
+from source_files import listed
+files=listed(root)
 allowed={'.gitattributes','.gitignore','.github/workflows/build.yml'}
 extensions={'.md','.ps1','.cmd','.cs','.cpp','.html','.js','.css','.ico','.png','.svg','.json','.csv','.txt','.py'}
 top={'src','ui','assets','docs','tests','tools','licenses','catalog','packaging'}
@@ -14,5 +15,9 @@ for name in files:
         raise ValueError('Review source file '+name)
     if re.search(r'(?i)(\.private\.|startup-backup|[/\\]cache\.json|hotkeys\.json|appearance\.json|usermemory\.bin)',name):raise ValueError(name)
 with zipfile.ZipFile(output,'x',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-    for name in files:z.write(root/name,name)
+    for name in files:
+        entry=zipfile.ZipInfo(name,(2026,12,16,0,0,0))
+        entry.compress_type=zipfile.ZIP_DEFLATED
+        entry.create_system=0
+        z.writestr(entry,(root/name).read_bytes())
 print('Source files:',len(files))

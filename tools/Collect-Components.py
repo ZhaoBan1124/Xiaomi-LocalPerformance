@@ -65,6 +65,8 @@ extra=[
  ('device','Platform.dll','AI scheduling','MiScenarioRecognition.exe references Platform.dll. Runtime branch not established.'),
  ('service','mi_oobe_cfg.ini','service configuration','MiService.exe references mi_oobe_cfg.ini'),
 ]
+dynamic='D95E3E64965E156E4BBCFED86F9DFB69B436108C155F6690048D60F46A114EA6'
+add('service','SSO_dat.dll','Stock MiService file-use observation and an SSO_SDK.dll literal. No login performed.','service-host',dynamic)
 for ext in ('inf','cat','sys'):
     extra.append(('pcmanager','Drivers/Bus/XiaomiBusEnumerator.'+ext,'driver-candidate','Stock service and matching DriverStore package. Device binding and feature requirement unverified.'))
 for r,n,f,why in extra:add(r,n,why,f)
@@ -91,9 +93,31 @@ while queue:
                 if status=='unknown':missing.append(edge)
                 edge.update(resolution=status)
             links.append(edge)
+previous={r['destination'].casefold():r for r in read('vendor-manifest.json')['files']}
+for item in items.values():
+    old=previous.get(item['destination'].casefold())
+    if old and old['sha256'].lower()==item['sha256'].lower():
+        item['observations'].update(e for e in old.get('observations',[]) if e.startswith('stock-') and not e.startswith('stock-file-'))
+    item['fileUsers']=[]
+for report_name in ('Stock-File-Users.json','Stock-Adjacent-File-Users.json'):
+    path=observation.parent/report_name
+    if not path.exists():continue
+    data=json.loads(path.read_text('utf-8-sig'))
+    for rec in data.get('files',data.get('matches',[])):
+        if rec.get('status',0) or not rec.get('sessionClosed',True):continue
+        item=items.get(rec['file'].casefold())
+        if not item or rec.get('sha256',item['sha256']).lower()!=item['sha256'].lower():continue
+        allowed={'LocalPerformance','MiDeviceService','MiService','MiAIBrightness','MiScenarioRecognition','PerfWndHelper','OSDLauncher','OSDUtility'}
+        labels=set(rec.get('observed',rec.get('holders',[])))|set(rec.get('serviceNames',rec.get('services',[])))
+        consumers=sorted(allowed.intersection(labels))
+        if not consumers:continue
+        item['fileUsers']=sorted(set(item['fileUsers']).union(consumers))
+        item['observations'].add('stock-file-user-'+data['utc'][:10])
+        item['reasons'].add('Restart Manager associated this original file with '+', '.join(consumers)+'. Necessity remains unverified.')
 for item in items.values():
     item['reasons']=sorted(item['reasons']);item['observations']=sorted(item['observations'])
     item['evidenceStatus']='stock-mapped' if observation_tag in item['observations'] else 'historical-stock-only' if item['observations'] else 'static-or-config-candidate'
+    if item['fileUsers'] and item['evidenceStatus']!='stock-mapped':item['evidenceStatus']='stock-file-user'
     if item['feature']=='driver-candidate':item['evidenceStatus']='driver-package-candidate'
     if item['sourceRoot']=='device' and item['sourceRelativePath'] in ('MiAIBrightness.exe','OpenvinoWrapper.dll','AmbientLightSensor.dll','opencv_world4100.dll','openvino.dll','openvino_ir_frontend.dll','tbb12.dll','tbbbind_2_5.dll','tbbmalloc.dll') or item['sourceRelativePath'].startswith('openvino_'):
         item['feature']='AI brightness / inference'
@@ -114,7 +138,7 @@ manifest=dict(schemaVersion=2,candidate='V2_Demo',sourceRoots={r:str(p) for r,p 
     limitations=['Stock image mappings do not demonstrate execution of a feature or candidate.','Same-folder PE resolution does not test dynamic loads. Host API sets and system files require guest validation.','Ownership, IPC, registry access, default/mutable configuration, network and hardware effects unverified.'])
 save('vendor-manifest.json',manifest)
 with (work/'Components.csv').open('w',encoding='utf-8-sig',newline='') as file:
-    cols=['sourceRoot','sourceRelativePath','destination','sourceVersion','fileVersion','productVersion','feature','architecture','bytes','sha256','evidenceStatus','observations','reasons','imports','delayImports','requiredness','redistribution']
+    cols=['sourceRoot','sourceRelativePath','destination','sourceVersion','fileVersion','productVersion','feature','architecture','bytes','sha256','evidenceStatus','fileUsers','observations','reasons','imports','delayImports','requiredness','redistribution']
     writer=csv.DictWriter(file,cols,extrasaction='ignore')
     writer.writeheader()
     for row in files:writer.writerow({k:(' | '.join(v) if isinstance(v,list) else v) for k,v in row.items()})

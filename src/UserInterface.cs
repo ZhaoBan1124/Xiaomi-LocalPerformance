@@ -15,7 +15,7 @@ using System.Windows.Shell;
 using System.Windows.Threading;
 using Forms=System.Windows.Forms;
 namespace LocalPerformance {
- public sealed class MainWindow:Window {
+ public sealed partial class MainWindow:Window {
   readonly DispatcherTimer timer=new DispatcherTimer(DispatcherPriority.Background);
   readonly Button performanceNav=new Button(),fanNav=new Button();readonly BrowserPanel browser;ContextMenu openMenu;Window infoDialog;
   static readonly Brush Ink=B("#282C35"),Muted=B("#9399A5"),Blue=B("#4D7CFE");
@@ -52,7 +52,19 @@ namespace LocalPerformance {
   void ShowPerformance(){performanceNav.Tag="selected";fanNav.Tag="";Appearance.Link(performanceNav,Control.BackgroundProperty,"Surface");fanNav.Background=Brushes.Transparent;browser.SetPage("performance");}
   public void ShowFan(){fanNav.Tag="selected";performanceNav.Tag="";Appearance.Link(fanNav,Control.BackgroundProperty,"Surface");performanceNav.Background=Brushes.Transparent;browser.SetPage("fan");}
   void QueueUpdate(){dirty=true;if(!visibleFlag||Interlocked.Exchange(ref queued,1)!=0)return;Dispatcher.BeginInvoke(DispatcherPriority.Background,new Action(()=>{Interlocked.Exchange(ref queued,0);if(IsVisible)UpdateState();}));}
-  void PowerChanged(){if(!Dispatcher.HasShutdownStarted)Dispatcher.BeginInvoke(new Action(async()=>{await Refresh();UpdateState();}));}
+  bool refreshAfterPower;
+  long promptGeneration;
+  void PowerChanged(){
+   if(Dispatcher.HasShutdownStarted)return;
+   Dispatcher.BeginInvoke(new Action(()=>{
+    promptKind="";refreshAfterPower=true;UpdateState();DrainPowerRefresh();
+   }));
+  }
+  async void DrainPowerRefresh(){
+   if(!refreshAfterPower||busy||refreshing||Dispatcher.HasShutdownStarted||!Program.Control.Hw.NativeActive)return;
+   refreshAfterPower=false;
+   try{await Refresh();}catch(Exception ex){ShowMessage(ex.Message,true);}
+  }
   void CloseNativePrompt(){if(!Dispatcher.HasShutdownStarted)Dispatcher.BeginInvoke(new Action(()=>{promptKind="";UpdateState();}));}
   void SetMonitorInterval(){timer.Interval=TimeSpan.FromSeconds(IsVisible?15:60);}
   public void StartMonitoring(){if(Program.Control.Hw.NativeActive)timer.Start();}
@@ -64,6 +76,7 @@ namespace LocalPerformance {
    bool confirmed=false;
    if(action=="confirm-native-prompt"){
     if(promptKind.Length==0)return;
+    if(promptGeneration!=Program.Control.Hw.ModeRevision){promptKind="";UpdateState();return;}
     if(promptKind=="power"){promptKind="";UpdateState();return;}
     if(promptKind=="powersave"&&value!=11||promptKind=="risk"&&value!=3||(promptKind=="battery20"||promptKind=="battery70")&&value!=2&&value!=3)return;
     confirmed=true;action="mode";promptKind="";
@@ -73,7 +86,7 @@ namespace LocalPerformance {
    if(action=="about"){ShowInfo();return;}
 
    if(!new[]{"mode","turbo","brightness","charging","threshold"}.Contains(action)||busy)return;
-   busy=true;UpdateState();try{await Program.Control.Change(action,value,confirmed);ShowMessage("已从原组件读回确认。",false);}catch(OriginalPrompt ex){promptKind=ex.Kind;promptText=ex.Message;promptMode=value;promptBaseMode=Program.Control.Hw.Value("get_workLoad_mode","mode");}catch(Exception ex){ShowMessage(ex.Message,true);}finally{busy=false;UpdateState();}
+   busy=true;UpdateState();try{await Program.Control.Change(action,value,confirmed);ShowMessage("已从原组件读回确认。",false);}catch(OriginalPrompt ex){promptGeneration=Program.Control.Hw.ModeRevision;promptKind=ex.Kind;promptText=ex.Message;promptMode=value;promptBaseMode=Program.Control.Hw.Value("get_workLoad_mode","mode");}catch(Exception ex){ShowMessage(ex.Message,true);}finally{busy=false;UpdateState();DrainPowerRefresh();}
   }
   public async Task<bool> CycleModeFromShortcut(string origin){
    if(busy||promptKind.Length>0||!Program.Control.Hw.NativeActive)return false;
@@ -86,17 +99,19 @@ namespace LocalPerformance {
     await Program.Control.Change("mode",target);ShowMessage("已从原组件读回确认。",false);
     Program.Log("shortcut "+origin+" "+current+" -> "+target);
     return true;
-   }catch(OriginalPrompt ex){promptKind=ex.Kind;promptText=ex.Message;promptMode=target;promptBaseMode=Program.Control.Hw.Value("get_workLoad_mode","mode");Program.Show();return false;}
+   }catch(OriginalPrompt ex){promptGeneration=Program.Control.Hw.ModeRevision;promptKind=ex.Kind;promptText=ex.Message;promptMode=target;promptBaseMode=Program.Control.Hw.Value("get_workLoad_mode","mode");Program.Show();return false;}
    catch(Exception ex){ShowMessage("快捷切档失败："+ex.Message,true);Program.Log("shortcut failed "+ex.Message);return false;}
-   finally{busy=false;UpdateState();}
+   finally{busy=false;UpdateState();DrainPowerRefresh();}
   }
   public static int NextMode(int[] allowed,int current){if(allowed==null||allowed.Length==0)throw new ArgumentException("没有可用档位。");int index=Array.IndexOf(allowed,current);return allowed[(index+1)%allowed.Length];}
-  async Task Refresh(){if(refreshing||busy||!Program.Control.Hw.NativeActive)return;refreshing=true;try{await Program.Control.Hw.Refresh();}finally{refreshing=false;if(IsVisible||dirty)UpdateState();}}
+  async Task Refresh(){if(refreshing||busy||!Program.Control.Hw.NativeActive)return;refreshing=true;try{await Program.Control.Hw.Refresh();}finally{refreshing=false;if(IsVisible||dirty)UpdateState();DrainPowerRefresh();}}
   public void ShowMessage(string text,bool error){feedback=text;feedbackError=error;UpdateState();}
   public void UpdateState(){
    dirty=false;var h=Program.Control.Hw;var state=Program.Control.Status();bool? charging=OriginalDetection.Charging(h);int percent=h.Value("register_battery_notify","battery_percentage"),mode=h.Value("get_workLoad_mode","mode");
-   if(promptKind.Length>0&&mode!=promptBaseMode)promptKind="";
+   if(promptKind.Length>0&&(mode!=promptBaseMode||promptGeneration!=h.ModeRevision))promptKind="";
    state["connected"]=h.CoreReady;state["busy"]=busy;state["batteryTitle"]=OriginalDetection.BatteryTitle(h);
+   // Preserve the raw callback for diagnostics, but do not label an unconfirmed mode as current.
+   if(!OriginalDetection.AllowedModes(h).Contains(mode)){mode=-1;state["mode"]=-1;}
    state["batteryDetail"]=charging.HasValue?(charging.Value?"ϟ 预计充满时间":"可用时长")+"｜剩余电量 "+(percent>=0?percent.ToString():"—")+"%":h.NativeActive?"等待原厂电池通知":"电量与预计时间不可用";
    state["modeColor"]=ModeColor(mode);state["modeDescription"]=h.NativeActive?ModeDescription(mode):string.IsNullOrEmpty(h.Error)?"正在校验本地组件…":h.Error;state["batteryColor"]=OriginalDetection.BatteryColor(percent,ModeColor(mode));state["checkedAt"]=h.LastCheck==DateTime.MinValue?"":h.LastCheck.ToString("HH:mm:ss");state["feedback"]=feedback;state["feedbackError"]=feedbackError;
    state["nativePrompt"]=promptKind.Length==0?null:new{kind=promptKind,message=promptText,mode=promptMode};browser.Update(state);
@@ -124,18 +139,16 @@ namespace LocalPerformance {
   static void ApplyAccent(UIElement element){var shape=element as System.Windows.Shapes.Shape;if(shape!=null)Appearance.Link(shape,System.Windows.Shapes.Shape.FillProperty,"Accent");var panel=element as Panel;if(panel!=null)foreach(UIElement child in panel.Children)ApplyAccent(child);}
   void InstallToolTipStyle(){Resources[typeof(ToolTip)]=(Style)Parse("<Style"+Ns+" TargetType='ToolTip'><Setter Property='Background' Value='{DynamicResource ThemeSurface}'/><Setter Property='Foreground' Value='{DynamicResource ThemeInk}'/><Setter Property='BorderBrush' Value='{DynamicResource ThemeBorder}'/><Setter Property='Padding' Value='11,7'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='ToolTip'><Border Background='{TemplateBinding Background}' BorderBrush='{TemplateBinding BorderBrush}' BorderThickness='1' CornerRadius='7' Padding='{TemplateBinding Padding}'><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter></Style>");}
   IntPtr ThemeWindowMessage(IntPtr handle,int message,IntPtr wParam,IntPtr lParam,ref bool handled){if(message==0x1A||message==0x31A)Appearance.RefreshSystem();
+   if(message==0x218&&wParam.ToInt32()==10&&Program.Control.Hw.NativeActive){
+    var line=Forms.SystemInformation.PowerStatus.PowerLineStatus;
+    if(line!=Forms.PowerLineStatus.Unknown)Program.Control.Hw.ObservePowerEdge(line==Forms.PowerLineStatus.Online);
+   }
    if(message==0x218&&wParam.ToInt32()==18&&Program.Control.Hw.NativeActive){
     Program.Control.Hw.InvalidateAfterResume();PowerChanged();
    }
    return IntPtr.Zero;}
   void AppearanceChanged(){if(Dispatcher.HasShutdownStarted)return;if(Dispatcher.CheckAccess())ApplyAppearance();else Dispatcher.BeginInvoke(new Action(ApplyAppearance));}
   void ApplyAppearance(){Appearance.Fill(Resources);Appearance.Link(this,Control.BackgroundProperty,"Page");Appearance.Link(this,Control.ForegroundProperty,"Ink");if(openMenu!=null)Appearance.Fill(openMenu.Resources);if(infoDialog!=null){Appearance.Fill(infoDialog.Resources);Appearance.ApplyFrame(infoDialog);}Appearance.ApplyFrame(this);if(browser!=null){browser.ApplyAppearance();UpdateState();}}
-  void ShowInfo(){
-   var dialog=new Window{Owner=this,Title="本地性能调度",Width=470,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterOwner,FontFamily=FontFamily,FontSize=14};Appearance.Fill(dialog.Resources);Appearance.Link(dialog,Control.BackgroundProperty,"Surface");Appearance.Link(dialog,Control.ForegroundProperty,"Ink");
-   var body=new StackPanel{Margin=new Thickness(25)};var title=T("本地性能调度 "+ReleaseIdentity.Display,20,Ink);title.FontWeight=FontWeights.SemiBold;body.Children.Add(title);var text=T("内部构建 "+CandidateRuntime.BuildVersion+"\n\n"+@"此演示版沿用原有界面。独立服务、驱动和通信尚未通过验证，性能、充电与 AI 功能暂不可用。
-
-关闭窗口后保留后台运行。外观选择自动保存，跟随系统时会响应 Windows 应用主题变化。",14,Muted);text.LineHeight=24;text.Margin=new Thickness(0,16,0,20);body.Children.Add(text);var close=Button("关闭",()=>dialog.Close());Appearance.Link(close,Control.BackgroundProperty,"MenuHover");close.HorizontalAlignment=HorizontalAlignment.Right;close.MinWidth=80;body.Children.Add(close);dialog.Content=body;infoDialog=dialog;dialog.Closed+=(s,e)=>infoDialog=null;dialog.SourceInitialized+=(s,e)=>Appearance.ApplyFrame(dialog);dialog.ShowDialog();
-  }
   ContextMenu ThemedMenu(){var menu=new ContextMenu{Placement=PlacementMode.AbsolutePoint,HorizontalOffset=Forms.Cursor.Position.X/VisualTreeHelper.GetDpi(this).DpiScaleX,VerticalOffset=Forms.Cursor.Position.Y/VisualTreeHelper.GetDpi(this).DpiScaleY,FontFamily=FontFamily,FontSize=13,Padding=new Thickness(6),BorderThickness=new Thickness(1),HasDropShadow=true};Appearance.Fill(menu.Resources);Appearance.Link(menu,Control.BackgroundProperty,"Surface");Appearance.Link(menu,Control.ForegroundProperty,"Ink");Appearance.Link(menu,Control.BorderBrushProperty,"Border");menu.Template=(ControlTemplate)Parse("<ControlTemplate"+Ns+" TargetType='ContextMenu'><Border Background='{TemplateBinding Background}' BorderBrush='{TemplateBinding BorderBrush}' BorderThickness='1' CornerRadius='12' Padding='{TemplateBinding Padding}'><StackPanel IsItemsHost='True'/></Border></ControlTemplate>");return menu;}
   void MenuEntry(ContextMenu menu,string symbol,string label,Action action){var item=new MenuItem{Header=label,Icon=T(symbol,15,Blue),Padding=new Thickness(10,9,12,9),MinWidth=210};Appearance.Link(item,Control.ForegroundProperty,"Ink");item.Template=(ControlTemplate)Parse("<ControlTemplate"+Ns+" TargetType='MenuItem'><Border x:Name='row' Background='Transparent' CornerRadius='7' Padding='{TemplateBinding Padding}'><Grid><Grid.ColumnDefinitions><ColumnDefinition Width='28'/><ColumnDefinition Width='*'/></Grid.ColumnDefinitions><ContentPresenter Content='{TemplateBinding Icon}' VerticalAlignment='Center'/><ContentPresenter Grid.Column='1' ContentSource='Header' VerticalAlignment='Center'/></Grid></Border><ControlTemplate.Triggers><Trigger Property='IsHighlighted' Value='True'><Setter TargetName='row' Property='Background' Value='{DynamicResource ThemeMenuHover}'/></Trigger></ControlTemplate.Triggers></ControlTemplate>");item.Click+=(s,e)=>action();menu.Items.Add(item);}
   void MenuDivider(ContextMenu menu){var line=new Separator{Margin=new Thickness(8,4,8,4)};Appearance.Link(line,Control.BackgroundProperty,"Divider");line.Template=(ControlTemplate)Parse("<ControlTemplate"+Ns+" TargetType='Separator'><Border Height='1' Background='{TemplateBinding Background}'/></ControlTemplate>");menu.Items.Add(line);}

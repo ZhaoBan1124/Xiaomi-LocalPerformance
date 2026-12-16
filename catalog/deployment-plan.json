@@ -103,7 +103,9 @@
   "featureFiles": {
     "modeAndBattery": [
       "vendor/pcmanager/SvrCModule.dll",
-      "vendor/service/MiDeviceService/MiDeviceServiceEntry.dll"
+      "vendor/service/MiDeviceService/MiDeviceServiceEntry.dll",
+      "vendor/pcmanager/micfg.ini",
+      "vendor/pcmanager/color_style.data"
     ],
     "factoryOSD": [
       "vendor/pcmanager/OSDLauncher.exe",
@@ -121,7 +123,11 @@
       "vendor/service/MiDeviceService/PerfWndHelper.exe",
       "vendor/service/MiDeviceService/scene_configuration_parameters.data",
       "vendor/service/MiDeviceService/public_configuration_parameters.data",
-      "vendor/service/MiDeviceService/sys_perf_tab.data"
+      "vendor/service/MiDeviceService/sys_perf_tab.data",
+      "vendor/service/MiDeviceService/endurance_info.data",
+      "vendor/service/MiDeviceService/performance_info.data",
+      "vendor/service/MiDeviceService/scene_info.data",
+      "vendor/service/MiDeviceService/sys_ret_levels_tab.data"
     ],
     "brightness": [
       "vendor/service/MiDeviceService/MiAIBrightness.exe",
@@ -130,6 +136,27 @@
       "vendor/service/MiDeviceService/openvino.dll",
       "vendor/service/MiDeviceService/bright3.xml",
       "vendor/service/MiDeviceService/bright3.bin"
+    ],
+    "serviceHost": [
+      "vendor/service/MiService.exe",
+      "vendor/service/mi_oobe_cfg.ini",
+      "vendor/service/miservice.properties",
+      "vendor/service/SSO_dat.dll"
+    ],
+    "deviceHost": [
+      "vendor/service/MiDeviceService/MiDeviceService.exe",
+      "vendor/service/MiDeviceService/MiDeviceServiceEntry.dll"
+    ],
+    "inferenceConfigurations": [
+      "vendor/service/MiDeviceService/MiSmartSceneConfig.ini",
+      "vendor/service/MiDeviceService/endurance_info.data",
+      "vendor/service/MiDeviceService/performance_info.data",
+      "vendor/service/MiDeviceService/scene_info.data",
+      "vendor/service/MiDeviceService/sys_ret_levels_tab.data",
+      "vendor/service/MiDeviceService/sys_perf_amd_tab.data",
+      "vendor/service/MiDeviceService/plugins.xml",
+      "vendor/service/MiDeviceService/MKLDNNPlugin.dll",
+      "vendor/service/MiDeviceService/clDNNPlugin.dll"
     ]
   },
   "mutableExclusions": [
@@ -139,10 +166,72 @@
     "AppData, ProgramData and registry backups"
   ],
   "blockingReasons": [
-    "Clean Windows guest has not been authorized or tested.",
-    "Global InstallPath reads, service and pipe ownership have no relocation trace.",
-    "A LocalSystem service must never run from this per-user writable payload. No elevated deployment here.",
-    "Driver ownership and binding, initial configuration, per-user state and WebView2 availability on a clean system remain open.",
-    "Model execution, network requirements and hardware behavior untested."
-  ]
+    "No active service or driver qualification is included in this build. The V2.0.0.2 VM observations are specific to that older setup and a separate temporary tool.",
+    "An InstallPath readback does not show which path an OEM process actually used. A service object, a pending service and a verified IPC reply have different meanings.",
+    "The application cannot own existing system services or load privileged components from its per-user directory.",
+    "Driver package completeness, policy, binding and hardware qualification are separate. This build installs no drivers.",
+    "Independent control, model use, inference and actual hardware effects remain unverified."
+  ],
+  "diagnosticPolicy": {
+    "supportedBoard": "TM2409",
+    "stockCoexistence": "inventory-only",
+    "globalChangePermitted": false,
+    "pipeAccess": "name-only",
+    "resourceMapping": "data-file-only",
+    "unknownData": "retain-and-report",
+    "observedGuestData": [
+      "MiScenarioRecognition",
+      "MiDeviceService",
+      "MiService"
+    ],
+    "excludedConflictDrivers": [
+      "VirtualControlHID"
+    ],
+    "appIdInspection": {
+      "views": [
+        64,
+        32
+      ],
+      "scopes": [
+        "HKLM",
+        "HKCU"
+      ],
+      "reuseExisting": false
+    },
+    "serviceAccess": "query-status-only",
+    "pipeConnection": "never"
+  },
+  "conditionalDependencies": [
+    {
+      "file": "vendor/service/SSO_dat.dll",
+      "consumer": "MiService",
+      "reason": "Observed file use in stock service and SDK literal. No requirement for performance controls inferred.",
+      "activeInDemo": false
+    }
+  ],
+  "serviceAppIds": [
+    {
+      "service": "MiDeviceService",
+      "id": "{8325D04D-65F4-4A30-A0BE-2772A4C10661}",
+      "value": "LocalService",
+      "kind": "REG_SZ",
+      "writeAllowed": false
+    },
+    {
+      "service": "MiService",
+      "id": "{16B321D6-8D52-4FDE-BB47-64F887C33FC4}",
+      "value": "LocalService",
+      "kind": "REG_SZ",
+      "writeAllowed": false
+    }
+  ],
+  "labContext": {
+    "immutableProduct": "V2.0.0.2",
+    "sourceInstaller": "C4923C7C3061E8B1DBD4ECB03395EF5BD4EAF2FF8FF5EE3F905E4A31DB509F4B",
+    "applicability": "Historical virtual-machine observations from separate, offline tests only. These records do not authorize deployment.",
+    "firstAttempt": "Both service names registered. Both start requests returned 1053.",
+    "withAppIds": "MiService reached RUNNING. MiDeviceService exposed a matching pipe while START_PENDING.",
+    "NpuProbe": "Win11 VM lacked ze_loader.dll in x64 system imports. No inference conclusion.",
+    "driverInstallations": 0
+  }
 }

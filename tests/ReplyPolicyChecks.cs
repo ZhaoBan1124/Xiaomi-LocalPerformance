@@ -16,7 +16,7 @@ class ReplyPolicyChecks {
  }
  static Task<Map> Pending(string method,long id){
   var field=typeof(Hardware).GetField("current",Hidden);
-  var value=Activator.CreateInstance(field.FieldType,new object[]{method,id,typeof(Hardware).GetField("powerRevision",Hidden).GetValue(hw)});
+  var value=Activator.CreateInstance(field.FieldType,new object[]{method,id,typeof(Hardware).GetField("powerRevision",Hidden).GetValue(hw),hw.ModeRevision,typeof(Hardware).GetField("sessionRevision",Hidden).GetValue(hw)});
   field.SetValue(hw,value);
   return ((TaskCompletionSource<Map>)field.FieldType.GetField("Completion").GetValue(value)).Task;
  }
@@ -54,6 +54,44 @@ class ReplyPolicyChecks {
   Check(!hw.Has(rated)&&OriginalDetection.AllowedModes(hw).Length==0,"reconnect requires new rating");
   var ac=Pending(rated,109);Receive(rated,"{\"data\":{\"enable\":0}}",109);
   Check(ac.IsCompleted&&OriginalDetection.AllowedModes(hw).SequenceEqual(new[]{11,10,2}),"under-rated AC group");
+  var lateMode=Pending(mode,201);
+  Receive("register_workLoad_mode_change",ok,0);
+  Receive(mode,"{\"data\":{\"mode\":3}}",201);
+  Check(lateMode.IsFaulted&&hw.Value(mode,"mode")==10&&!hw.Errors.ContainsKey(mode),"late poll cannot replace a newer external change");
+  var lateError=Pending(mode,202);
+  Receive("register_workLoad_mode_change","{\"data\":{\"mode\":11}}",0);
+  Receive(mode,bad,202);
+  Check(lateError.IsFaulted&&hw.Value(mode,"mode")==11&&!hw.Errors.ContainsKey(mode),"late poll error cannot erase newer state");
+  long stable=hw.ModeRevision;
+  hw.ObservePowerEdge(true);
+  Check(stable==hw.ModeRevision&&hw.Has(rated),"ordinary charge level updates do not change supply");
+  var prior=Pending(rated,203);
+  hw.ObservePowerEdge(false);
+  Check(hw.ModeRevision>stable&&!hw.Has(rated)&&!hw.Has(mode)&&OriginalDetection.Charging(hw)==null,"OS signal only invalidates stale native data");
+  Receive(rated,"{\"data\":{\"enable\":1}}",203);
+  Check(prior.IsFaulted&&OriginalDetection.AllowedModes(hw).Length==0,"old AC reply cannot enable rated modes");
+  Receive(power,"{\"data\":{\"if_battery\":1}}",0);
+  Check(OriginalDetection.AllowedModes(hw).SequenceEqual(new[]{11,10,2}),"wait for native battery after OS signal");
+  Receive(power,"{\"data\":{\"if_battery\":0}}",0);
+  Check(OriginalDetection.AllowedModes(hw).Length==0,"quick reconnect remains unconfirmed");
+  var ratedNow=Pending(rated,204);Receive(rated,"{\"data\":{\"enable\":1}}",204);
+  Check(!ratedNow.IsFaulted&&OriginalDetection.AllowedModes(hw).SequenceEqual(new[]{0,10,3}),"fresh native power observation after reconnect");
+  long ratedRevision=hw.ModeRevision;
+  var changed=Pending(rated,205);Receive(rated,"{\"data\":{\"enable\":0}}",205);
+  Check(changed.IsCompleted&&hw.ModeRevision!=ratedRevision&&!OriginalDetection.AllowedModes(hw).Contains(3),"rating change on AC invalidates earlier choice");
+  Check(hw.Query("set_workLoad_mode",new{mode=3}).IsFaulted,"unguarded set request rejected");
+  hw.Errors["set_charging_protect"]="timeout";
+  var unrelated=Pending(mode,206);Receive(mode,ok,206);
+  Check(unrelated.IsCompleted&&hw.Errors.ContainsKey("set_charging_protect"),"unrelated read cannot clear an uncertain write");
+  var invalidValue=Pending("get_charging_protect",209);Receive("get_charging_protect","{\"data\":{\"mode\":7}}",209);
+  Check(invalidValue.IsCompleted&&hw.Errors.ContainsKey("set_charging_protect"),"unknown native value cannot clear an uncertain switch");
+  var reconcile=Pending("get_charging_protect",207);Receive("get_charging_protect","{\"data\":{\"mode\":0}}",207);
+  Check(reconcile.IsCompleted&&!hw.Errors.ContainsKey("set_charging_protect")&&hw.Value("get_charging_protect","mode")==0,"native getter reconciles timed-out setter");
+  var poll=Pending(mode,208);Receive(power,"{\"data\":{\"if_battery\":1}}",0);
+  Receive(mode,"{\"data\":{\"mode\":3}}",208);
+  Check(poll.IsFaulted&&hw.Value(mode,"mode")==-1,"mode before a power edge cannot be restored by an older reply");
+  Receive("register_workLoad_mode_change",ok,0);
+  Check(hw.Value(mode,"mode")==10&&OriginalDetection.AllowedModes(hw).Contains(10),"observed smart fallback accepted in new group");
   Receive(turbo,"{\"data\":{\"on_off\":1}}",0);long seq=hw.TurboRevision;
   Receive(turbo,"{\"data\":{\"on_off\":1}}",0);Check(seq>0&&hw.TurboRevision>seq,"turbo confirmation revision advances");
   hw.Latest["get_battery_info"]=new Map{{"items",new object[]{new Map{{"design_capacity",100},{"full_charged_capacity",93}}}}};

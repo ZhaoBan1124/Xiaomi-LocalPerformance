@@ -1,6 +1,23 @@
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
-# V2.0.0.1 Demo · 2026-12-15
+# V2.0.0.3 Demo · 16 December 2026
+
+- Kept the `V2_Demo` identity and advanced the internal build to `2.0.4.0`. Retained legacy receipt handling and added the previous `2.0.3.0` build to upgrade coverage.
+- Added service state, AppID, pipe-name and driver file-set information to the existing component panel. Startup in progress and unavailable status are separate from a running service.
+- Pinned the two `LocalService` bindings and their read-only policy. Checked both registry views in machine and current-user scopes without following recorded executable paths.
+- Required a complete diagnostic structure during preflight. No OEM pipe connection, service deployment or driver installation. All 145 original files and the bridge stay unchanged. Hardware control stays disabled.
+- Separated VM software acceptance, earlier service experiments and physical hardware qualification in the documentation.
+- Added [software acceptance and physical results](docs/CANDIDATE_TEST_REPORT.md) separating V1 control, V2 observation and pending independent deployment.
+
+## V2.0.0.2 Demo · 16 December 2026
+
+- Internal build 2.0.3.0 keeps the V2_Demo identity and settings folder. Upgrade paths include the first Demo and both earlier local builds.
+- On-demand component inspection in the existing information window. Setup supports `/inspect` for resource-only review. After validating the full compressed payload, `/check` extracts just six metadata files.
+- Invalidate mode and power eligibility on supply changes. Reject stale query responses and recheck mode selection before dispatch.
+- Retain one more signed service dependency, check Windows API sets and separate observations of file use, signature status, registry paths, IPC and driver binding.
+- Independent native activation stays blocked. The VM trials followed the original host-only package report.
+
+## V2.0.0.1 Demo · 15 December 2026
 
 - First public source test. Internal build 2.0.2.0 keeps updates ordered and recognizes both earlier local builds.
 - The window, tray, installer, dependency report and version file share a display name. Updates check both the release resource and installation receipt.

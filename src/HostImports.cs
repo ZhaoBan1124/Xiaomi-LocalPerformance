@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using Map=System.Collections.Generic.Dictionary<string,object>;
 
 namespace LocalPerformance {
@@ -15,10 +16,22 @@ namespace LocalPerformance {
   readonly string system64,system32;
   readonly Dictionary<string,string> seen=new Dictionary<string,string>(CI);
   readonly List<Map> issues=new List<Map>(),focused=new List<Map>();
-  int apiSets,external,matched,delayed;
+  readonly Dictionary<string,bool?> contracts=new Dictionary<string,bool?>(CI);
+  readonly Func<string,bool?> probe;
+  int apiSets,apiPresent,apiMissing,apiUnknown,external,matched,delayed;
+  [DllImport("kernelbase.dll",ExactSpelling=true,CharSet=CharSet.Ansi)]
+  [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+  [return:MarshalAs(UnmanagedType.Bool)]
+  static extern bool IsApiSetImplemented([MarshalAs(UnmanagedType.LPStr)]string contract);
+  static bool? ProbeContract(string name){
+   try{return IsApiSetImplemented(name);}
+   catch(EntryPointNotFoundException){return null;}
+   catch(DllNotFoundException){return null;}
+   catch(BadImageFormatException){return null;}
+  }
   public HostImports():this(Environment.GetFolderPath(Environment.SpecialFolder.System),
-   Environment.GetFolderPath(Environment.SpecialFolder.SystemX86)){}
-  internal HostImports(string native,string wow){system64=native;system32=wow;}
+   Environment.GetFolderPath(Environment.SpecialFolder.SystemX86),ProbeContract){}
+  internal HostImports(string native,string wow,Func<string,bool?> apiProbe=null){system64=native;system32=wow;probe=apiProbe;}
   static string CheckHeader(string folder,string name,string arch,bool driver){
    if(string.IsNullOrWhiteSpace(folder)||!Path.IsPathRooted(folder))return "unknown-system-directory";
    try{
@@ -45,10 +58,22 @@ namespace LocalPerformance {
     catch(System.Security.SecurityException){return "access-denied";}
   }
   public void Add(string source,string arch,string name,string kind,string group){
-   if(group=="windows-api-set"){apiSets++;return;}
-   if(group!="host-system-file"&&group!="host-driver-file")throw new InvalidDataException("Unknown external import classification.");
    if((arch!="x64"&&arch!="x86")||string.IsNullOrEmpty(name)||name.Contains("..")||
      name.Any(c=>!(char.IsLetterOrDigit(c)||c=='.'||c=='_'||c=='-')))throw new InvalidDataException("Unexpected system library reference.");
+   if(group=="windows-api-set"){
+    if(!System.Text.RegularExpressions.Regex.IsMatch(name,@"\A(?:api|ext)-ms-[a-z0-9_-]+\.dll\z",System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant))
+     throw new InvalidDataException("Invalid API set contract.");
+    var contract=Path.GetFileNameWithoutExtension(name).ToLowerInvariant();
+    bool? present;
+    if(!contracts.TryGetValue(contract,out present)){
+     present=probe==null?null:probe(contract);
+     contracts.Add(contract,present);
+    }
+    apiSets++;
+    if(!present.HasValue)apiUnknown++;else if(present.Value)apiPresent++;else apiMissing++;
+    return;
+   }
+   if(group!="host-system-file"&&group!="host-driver-file")throw new InvalidDataException("Unknown external import classification.");
    bool driver=group=="host-driver-file";
    string key=arch+"/"+group+"/"+name;
    string value;
@@ -68,10 +93,13 @@ namespace LocalPerformance {
   }
   public Map Report(){
    return new Map{
-    {"scope","Windows PE file and architecture inventory. API sets, symbols, runtime binding and plugin selection are unverified."},
-    {"state",external==0?"no-files-checked":issues.Count==0?"headers-match":"review-required"},
+    {"scope","System PE file headers plus API set availability to this x64 process. Individual exports, WOW64 binding, runtime plugin use and activation remain separate checks."},
+    {"state",external==0?"no-files-checked":issues.Count==0&&apiMissing==0?"headers-match":"review-required"},
     {"checkedEdges",external},{"matchingHeaderEdges",matched},{"uniqueFiles",seen.Count},
-    {"delayedEdges",delayed},{"apiSetEdgesNotChecked",apiSets},{"issues",issues},{"selectedEdges",focused}
+    {"delayedEdges",delayed},{"apiSetEdgesNotChecked",apiUnknown},{"apiSetEdges",apiSets},
+    {"apiSetEdgesPresent",apiPresent},{"apiSetEdgesMissing",apiMissing},{"apiSets",contracts},
+    {"apiSetState",apiSets==0?"not-applicable":apiMissing>0?"missing":apiUnknown>0?"unknown":"available"},
+    {"issues",issues},{"selectedEdges",focused}
    };
   }
  }

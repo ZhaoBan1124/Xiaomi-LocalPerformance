@@ -36,6 +36,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "9.38 beta",
       "productVersion": "9.38 beta"
@@ -63,6 +64,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -118,6 +120,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -155,6 +158,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -203,6 +207,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -269,6 +274,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -302,6 +308,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -346,6 +353,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -415,6 +423,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -475,6 +484,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -534,6 +544,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -583,6 +594,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -625,6 +637,7 @@
         "sections": 3,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "10.0.22000.194 (WinBuild.160101.0800)",
       "productVersion": "10.0.22000.194"
@@ -640,12 +653,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/libcurl.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/libcurl.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -669,6 +685,10 @@
         "sections": 7,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.11.1-DEV",
       "productVersion": "1.11.1-DEV"
@@ -691,6 +711,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -706,12 +727,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/SvrCModule.dll",
+        "Restart Manager associated this original file with LocalPerformance. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -738,6 +762,9 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.0.0.3",
       "productVersion": "1.0.0.3"
@@ -753,12 +780,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/SvrCModule.dll",
+        "Restart Manager associated this original file with LocalPerformance. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -777,6 +807,9 @@
         "sections": 9,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": null,
       "productVersion": null
@@ -792,12 +825,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/SvrCModule.dll",
+        "Restart Manager associated this original file with LocalPerformance. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -831,6 +867,9 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": null,
       "productVersion": null
@@ -853,6 +892,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "driver-package-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -875,6 +915,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "driver-package-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -904,6 +945,7 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "driver-package-candidate",
       "fileVersion": "1.0.0.3",
       "productVersion": "1.0.0.3"
@@ -926,6 +968,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "driver-package-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -948,6 +991,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "driver-package-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -976,6 +1020,7 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "driver-package-candidate",
       "fileVersion": "1.0.0.1",
       "productVersion": "1.0.0.1"
@@ -993,6 +1038,7 @@
         "PE-import of vendor/pcmanager/SvrCModule.dll",
         "PE-import of vendor/pcmanager/curlpp.dll",
         "PE-import of vendor/pcmanager/libcurl_wrapper.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: PE import of pcmanager/curlpp.dll",
         "candidate.1: PE import of pcmanager/libcurl_wrapper.dll",
@@ -1000,7 +1046,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1032,6 +1080,10 @@
         "sections": 7,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "7.54.0-DEV",
       "productVersion": "7.54.0-DEV"
@@ -1048,13 +1100,16 @@
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/PrivacyAuthorization.dll",
         "PE-import of vendor/pcmanager/SvrCModule.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/PrivacyAuthorization.dll",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1077,6 +1132,10 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": null,
       "productVersion": null
@@ -1097,6 +1156,7 @@
         "PE-import of vendor/pcmanager/libcurl_wrapper.dll",
         "PE-import of vendor/pcmanager/libssh2.dll",
         "PE-import of vendor/pcmanager/ssleay32.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/PrivacyAuthorization.dll",
         "candidate.1: PE import of pcmanager/SSLEAY32.dll",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
@@ -1108,7 +1168,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1138,6 +1200,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.0.2s",
       "productVersion": "1.0.2s"
@@ -1153,12 +1219,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/libcurl.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/libcurl.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1183,6 +1252,10 @@
         "sections": 9,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.7.0_DEV",
       "productVersion": "1.7.0_DEV"
@@ -1196,9 +1269,12 @@
       "sourceVersion": "5.8.1.140",
       "feature": "OSD",
       "reasons": [
-        "PE-import of vendor/pcmanager/OSDUtility.exe"
+        "PE-import of vendor/pcmanager/OSDUtility.exe",
+        "Restart Manager associated this original file with OSDUtility. Necessity remains unverified."
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -1225,7 +1301,10 @@
         "sections": 8,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "OSDUtility"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -1247,6 +1326,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -1262,12 +1342,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/SvrCModule.dll",
+        "Restart Manager associated this original file with LocalPerformance. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1286,6 +1369,9 @@
         "sections": 7,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": null,
       "productVersion": null
@@ -1301,12 +1387,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/SvrCModule.dll",
+        "Restart Manager associated this original file with LocalPerformance. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1340,6 +1429,9 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.0.0.3",
       "productVersion": "1.0.0.3"
@@ -1355,12 +1447,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/SvrCModule.dll",
+        "Restart Manager associated this original file with LocalPerformance. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1390,6 +1485,9 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": null,
       "productVersion": null
@@ -1416,6 +1514,7 @@
         "PE-import of vendor/pcmanager/curlpp.dll",
         "PE-import of vendor/pcmanager/libcurl_wrapper.dll",
         "PE-import of vendor/pcmanager/log4cplusU.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/Color_Verification.dll",
         "candidate.1: PE import of pcmanager/DriverManagementPopup.dll",
         "candidate.1: PE import of pcmanager/MIPrivacyAgreement.dll",
@@ -1430,7 +1529,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1457,6 +1558,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "14.40.33810.0",
       "productVersion": "14.40.33810.0"
@@ -1473,12 +1578,15 @@
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/OSDUtility.exe",
         "PE-import of vendor/pcmanager/SvrCModule.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1500,6 +1608,10 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.0.0.2",
       "productVersion": "1.0.0.2"
@@ -1522,6 +1634,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -1551,6 +1664,7 @@
         "sections": 9,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "1.0.0.1",
       "productVersion": "1.0.0.1"
@@ -1564,9 +1678,12 @@
       "sourceVersion": "5.8.1.140",
       "feature": "OSD",
       "reasons": [
-        "OSDLauncher.exe and SvrCModule.dll reference OSDUtility.exe"
+        "OSDLauncher.exe and SvrCModule.dll reference OSDUtility.exe",
+        "Restart Manager associated this original file with OSDUtility. Necessity remains unverified."
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -1608,7 +1725,10 @@
         "sections": 8,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "OSDUtility"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "5.8.1.140",
       "productVersion": "5.8.1.140"
     },
@@ -1624,12 +1744,15 @@
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/OSDUtility.exe",
         "PE-import of vendor/pcmanager/SvrCModule.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1663,6 +1786,10 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.0.0.26",
       "productVersion": "1.0.0.26"
@@ -1678,12 +1805,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/OneTrackDll.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/OneTrackDll.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1698,6 +1828,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "3.31.1.0",
       "productVersion": "3.31.1.0"
@@ -1713,12 +1847,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/libcurl.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/libcurl.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1738,6 +1875,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.0.2s",
       "productVersion": "1.0.2s"
@@ -1753,12 +1894,15 @@
       "reasons": [
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/SvrCModule.dll",
+        "Restart Manager associated this original file with LocalPerformance. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/SvrCModule.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1777,6 +1921,9 @@
         "sections": 7,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.0.0.2",
       "productVersion": "1.0.0.2"
@@ -1791,11 +1938,14 @@
       "feature": "native-backend",
       "reasons": [
         "Mapped by LocalPerformance on stock host",
+        "Restart Manager associated this original file with LocalPerformance. Necessity remains unverified.",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1858,6 +2008,9 @@
         "sections": 11,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.0.0.1",
       "productVersion": "1.0.0.1"
@@ -1892,6 +2045,7 @@
         "PE-import of vendor/pcmanager/ssleay32.dll",
         "PE-import of vendor/pcmanager/vcruntime140_1.dll",
         "PE-import of vendor/pcmanager/zlib1.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/Color_Verification.dll",
         "candidate.1: PE import of pcmanager/DriverManagementPopup.dll",
         "candidate.1: PE import of pcmanager/LIBEAY32.dll",
@@ -1917,7 +2071,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1936,6 +2092,10 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "14.40.33810.0",
       "productVersion": "14.40.33810.0"
@@ -1952,6 +2112,7 @@
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/Color_Verification.dll",
         "PE-import of vendor/pcmanager/msvcp140.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/Color_Verification.dll",
         "candidate.1: PE import of pcmanager/MSVCP140.dll",
         "candidate.1: PE import of pcmanager/msvcp140.dll",
@@ -1959,7 +2120,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -1977,6 +2140,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "14.40.33810.0",
       "productVersion": "14.40.33810.0"
@@ -1993,13 +2160,16 @@
         "Mapped by LocalPerformance on stock host",
         "PE-import of vendor/pcmanager/libcurl.dll",
         "PE-import of vendor/pcmanager/libssh2.dll",
+        "Restart Manager associated this original file with LocalPerformance, OSDUtility. Necessity remains unverified.",
         "candidate.1: PE import of pcmanager/libcurl.dll",
         "candidate.1: PE import of pcmanager/libssh2.dll",
         "candidate.1: passive module list: LocalPerformance"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -2018,6 +2188,10 @@
         "sections": 7,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "LocalPerformance",
+        "OSDUtility"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.2.11",
       "productVersion": "1.2.11"
@@ -2032,9 +2206,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/MiService.exe",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/MiService.exe"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2070,7 +2247,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -2084,9 +2264,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/libcurl.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/libcurl.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2109,7 +2292,10 @@
         "sections": 6,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.11.1-DEV",
       "productVersion": "1.11.1-DEV"
     },
@@ -2142,6 +2328,7 @@
         "sections": 7,
         "machine": "0x14c"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "66.0.3359.117",
       "productVersion": "66.0.3359.117"
@@ -2158,11 +2345,14 @@
         "PE-import of vendor/service/AIotExService.dll",
         "PE-import of vendor/service/FeedbackService.dll",
         "PE-import of vendor/service/UpdateSubService.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/AIotExService.dll",
         "candidate.1: PE import of service/FeedbackService.dll",
         "candidate.1: PE import of service/UpdateSubService.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2181,7 +2371,10 @@
         "sections": 8,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -2209,6 +2402,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "driver-package-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -2223,9 +2417,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/MiService.exe",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/MiService.exe"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2259,7 +2456,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -2273,9 +2473,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/UpdateSubService.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/UpdateSubService.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2297,7 +2500,10 @@
         "sections": 5,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -2378,6 +2584,7 @@
         "sections": 8,
         "machine": "0x14c"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "3.3359.1768.g8e7c5d6",
       "productVersion": "3.3359.1768.g8e7c5d6"
@@ -2393,10 +2600,14 @@
       "reasons": [
         "PE-import of vendor/service/SSO_SDK.dll",
         "PE-import of vendor/service/SSO_curl.dll",
+        "PE-import of vendor/service/SSO_dat.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/SSO_SDK.dll",
         "candidate.1: PE import of service/SSO_curl.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2412,7 +2623,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.1.1-dev",
       "productVersion": "1.1.1-dev"
     },
@@ -2430,13 +2644,16 @@
         "PE-import of vendor/service/UpdateSubService.dll",
         "PE-import of vendor/service/curlpp.dll",
         "PE-import of vendor/service/libcurl_wrapper.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/AIotExService.dll",
         "candidate.1: PE import of service/FeedbackService.dll",
         "candidate.1: PE import of service/UpdateSubService.dll",
         "candidate.1: PE import of service/curlpp.dll",
         "candidate.1: PE import of service/libcurl_wrapper.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2468,7 +2685,10 @@
         "sections": 6,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "7.54.0-DEV",
       "productVersion": "7.54.0-DEV"
     },
@@ -2483,10 +2703,13 @@
       "reasons": [
         "PE-import of vendor/service/MiAccount.dll",
         "PE-import of vendor/service/PrivacyAuthorization.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/MiAccount.dll",
         "candidate.1: PE import of service/PrivacyAuthorization.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2509,7 +2732,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -2530,6 +2756,7 @@
         "PE-import of vendor/service/libcurl_wrapper.dll",
         "PE-import of vendor/service/libssh2.dll",
         "PE-import of vendor/service/ssleay32.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/AIotExService.dll",
         "candidate.1: PE import of service/MiAccount.dll",
         "candidate.1: PE import of service/PrivacyAuthorization.dll",
@@ -2539,7 +2766,9 @@
         "candidate.1: PE import of service/libssh2.dll",
         "candidate.1: PE import of service/ssleay32.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2568,7 +2797,10 @@
         "sections": 6,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.0.2c",
       "productVersion": "1.0.2c"
     },
@@ -2582,9 +2814,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/libcurl.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/libcurl.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2608,7 +2843,10 @@
         "sections": 8,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.7.0_DEV",
       "productVersion": "1.7.0_DEV"
     },
@@ -2630,6 +2868,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -2644,9 +2883,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/AIotExService.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/AIotExService.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -2683,7 +2925,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -2698,13 +2943,16 @@
       "reasons": [
         "Mapped by MiAIBrightness on stock host",
         "PE-import of vendor/service/MiDeviceService/MiAIBrightness.exe",
+        "Restart Manager associated this original file with MiAIBrightness. Necessity remains unverified.",
         "candidate.1: PE import of device/MiAIBrightness.exe",
         "candidate.1: feature-chain entry / dynamic-load candidate",
         "candidate.1: passive module list: MiAIBrightness"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -2729,6 +2977,9 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": null,
       "productVersion": null
@@ -2751,6 +3002,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -2773,6 +3025,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -2795,6 +3048,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -2809,9 +3063,12 @@
       "feature": "performance-and-ai",
       "reasons": [
         "PE-import of vendor/service/MiDeviceService/libcurl.dll",
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: PE import of device/libcurl.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -2834,7 +3091,10 @@
         "sections": 7,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.11.1-DEV",
       "productVersion": "1.11.1-DEV"
     },
@@ -2878,6 +3138,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2021.3.0.0",
       "productVersion": "2021.3.0-2548-01aaaf11381"
@@ -2895,6 +3156,7 @@
         "PE-delay-import of vendor/service/MiDeviceService/msvcp140.dll",
         "PE-import of vendor/service/MiDeviceService/MiDeviceServiceEntry.dll",
         "PE-import of vendor/service/MiDeviceService/opencv_world4100.dll",
+        "Restart Manager associated this original file with MiAIBrightness, MiDeviceService, MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: PE import of device/MSVCP140.dll",
         "candidate.1: PE import of device/MiDeviceServiceEntry.dll",
         "candidate.1: PE import of device/msvcp140.dll",
@@ -2903,7 +3165,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -2924,6 +3188,11 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiDeviceService",
+        "MiScenarioRecognition"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "14.24.28127.4 built by: vcwrkspc",
       "productVersion": "14.24.28127.4"
@@ -2938,9 +3207,12 @@
       "feature": "performance-and-ai",
       "reasons": [
         "PE-import of vendor/service/MiDeviceService/MiDeviceServiceEntry.dll",
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: PE import of device/MiDeviceServiceEntry.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -2958,7 +3230,10 @@
         "sections": 9,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -2999,6 +3274,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2.14.1.3289",
       "productVersion": "2.14.1.3289"
@@ -3021,6 +3297,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "driver-package-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -3043,6 +3320,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "driver-package-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -3072,6 +3350,7 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "driver-package-candidate",
       "fileVersion": "1.0.0.4",
       "productVersion": "1.0.0.0"
@@ -3094,6 +3373,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -3108,9 +3388,12 @@
       "feature": "performance-and-ai",
       "reasons": [
         "PE-import of vendor/service/MiDeviceService/MiDeviceServiceEntry.dll",
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: PE import of device/MiDeviceServiceEntry.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -3129,7 +3412,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -3173,6 +3459,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2021.3.0.0",
       "productVersion": "2021.3.0-2548-01aaaf11381"
@@ -3212,6 +3499,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2021.3.0.0",
       "productVersion": "2021.3.0-2548-01aaaf11381"
@@ -3249,6 +3537,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2021.3.0.0",
       "productVersion": "2021.3.0-2548-01aaaf11381"
@@ -3291,6 +3580,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2021.3.0.0",
       "productVersion": "2021.3.0-2548-01aaaf11381"
@@ -3305,10 +3595,13 @@
       "feature": "AI scheduling",
       "reasons": [
         "PE-import of vendor/service/MiDeviceService/MiScenarioRecognition.exe",
+        "Restart Manager associated this original file with MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: PE import of device/MiScenarioRecognition.exe",
         "candidate.1: feature-chain entry / dynamic-load candidate"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -3331,7 +3624,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiScenarioRecognition"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.0.0.1",
       "productVersion": "1.0.0.1"
     },
@@ -3347,11 +3643,14 @@
         "PE-import of vendor/service/MiDeviceService/MiDeviceServiceEntry.dll",
         "PE-import of vendor/service/MiDeviceService/curlpp.dll",
         "PE-import of vendor/service/MiDeviceService/libcurl_wrapper.dll",
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: PE import of device/MiDeviceServiceEntry.dll",
         "candidate.1: PE import of device/curlpp.dll",
         "candidate.1: PE import of device/libcurl_wrapper.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -3382,7 +3681,10 @@
         "sections": 7,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "7.54.0-DEV",
       "productVersion": "7.54.0-DEV"
     },
@@ -3396,9 +3698,12 @@
       "feature": "performance-and-ai",
       "reasons": [
         "PE-import of vendor/service/MiDeviceService/PrivacyAuthorization.dll",
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: PE import of device/PrivacyAuthorization.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -3420,7 +3725,10 @@
         "sections": 8,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -3442,6 +3750,7 @@
         "PE-import of vendor/service/MiDeviceService/libcurl_wrapper.dll",
         "PE-import of vendor/service/MiDeviceService/libssh2.dll",
         "PE-import of vendor/service/MiDeviceService/ssleay32.dll",
+        "Restart Manager associated this original file with MiAIBrightness, MiDeviceService, MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: PE import of device/MiDeviceServiceEntry.dll",
         "candidate.1: PE import of device/MiScenarioRecognition.exe",
         "candidate.1: PE import of device/OpenvinoWrapper.dll",
@@ -3454,7 +3763,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -3484,6 +3795,11 @@
         "sections": 7,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiDeviceService",
+        "MiScenarioRecognition"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.0.2c",
       "productVersion": "1.0.2c"
@@ -3498,9 +3814,12 @@
       "feature": "performance-and-ai",
       "reasons": [
         "PE-import of vendor/service/MiDeviceService/libcurl.dll",
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: PE import of device/libcurl.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -3524,7 +3843,10 @@
         "sections": 9,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.7.0_DEV",
       "productVersion": "1.7.0_DEV"
     },
@@ -3546,6 +3868,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -3560,12 +3883,15 @@
       "feature": "AI brightness / inference",
       "reasons": [
         "Mapped by MiAIBrightness on stock host",
+        "Restart Manager associated this original file with MiAIBrightness. Necessity remains unverified.",
         "candidate.1: feature-chain entry / dynamic-load candidate",
         "candidate.1: passive module list: MiAIBrightness"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -3599,6 +3925,9 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": null,
       "productVersion": null
@@ -3613,10 +3942,13 @@
       "feature": "AI scheduling",
       "reasons": [
         "PE-import of vendor/service/MiDeviceService/MiScenarioRecognition.exe",
+        "Restart Manager associated this original file with MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: PE import of device/MiScenarioRecognition.exe",
         "candidate.1: feature-chain entry / dynamic-load candidate"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -3645,7 +3977,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiScenarioRecognition"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -3658,9 +3993,12 @@
       "sourceVersion": "4.1.1.778",
       "feature": "performance-and-ai",
       "reasons": [
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: feature-chain entry / dynamic-load candidate"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -3678,7 +4016,10 @@
         "sections": 8,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "4.1.1.778",
       "productVersion": "4.1.1.778"
     },
@@ -3691,9 +4032,12 @@
       "sourceVersion": "4.1.1.778",
       "feature": "performance-and-ai",
       "reasons": [
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: feature-chain entry / dynamic-load candidate"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -3739,7 +4083,10 @@
         "sections": 11,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.0.0.0",
       "productVersion": "1.0.0.0"
     },
@@ -3752,9 +4099,12 @@
       "sourceVersion": "4.1.1.778",
       "feature": "AI scheduling",
       "reasons": [
+        "Restart Manager associated this original file with MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: feature-chain entry / dynamic-load candidate"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -3794,7 +4144,10 @@
         "sections": 8,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiScenarioRecognition"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.0.0.1",
       "productVersion": "1.0.0.1"
     },
@@ -3816,6 +4169,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -3838,6 +4192,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -3882,6 +4237,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2021.3.0.0",
       "productVersion": "2021.3.0-2548-01aaaf11381"
@@ -3930,6 +4286,7 @@
         "PE-import of vendor/service/MiDeviceService/tbb12.dll",
         "PE-import of vendor/service/MiDeviceService/tbbbind_2_5.dll",
         "PE-import of vendor/service/MiDeviceService/tbbmalloc.dll",
+        "Restart Manager associated this original file with MiAIBrightness, MiDeviceService, MiScenarioRecognition, PerfWndHelper. Necessity remains unverified.",
         "candidate.1: PE import of device/AmbientLightSensor.dll",
         "candidate.1: PE import of device/CONCRT140.dll",
         "candidate.1: PE import of device/IPFWrapper.dll",
@@ -3959,7 +4316,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -3988,6 +4347,12 @@
         "sections": 7,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiDeviceService",
+        "MiScenarioRecognition",
+        "PerfWndHelper"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "14.00.24210.0 built by: VCTOOLSREL",
       "productVersion": "14.00.24210.0"
@@ -4033,6 +4398,7 @@
         "sections": 7,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2021.3.0.0",
       "productVersion": "2021.3.0-2548-01aaaf11381"
@@ -4049,13 +4415,16 @@
         "Mapped by MiAIBrightness on stock host",
         "PE-import of vendor/service/MiDeviceService/MiAIBrightness.exe",
         "PE-import of vendor/service/MiDeviceService/MiAISceneRecognition.dll",
+        "Restart Manager associated this original file with MiAIBrightness, MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: PE import of device/MiAIBrightness.exe",
         "candidate.1: PE import of device/MiAISceneRecognition.dll",
         "candidate.1: passive module list: MiAIBrightness"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4095,6 +4464,10 @@
         "sections": 9,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiScenarioRecognition"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "4.10.0",
       "productVersion": "4.10.0"
@@ -4117,6 +4490,7 @@
         "PE-import of vendor/service/MiDeviceService/openvino_intel_gpu_plugin.dll",
         "PE-import of vendor/service/MiDeviceService/openvino_intel_npu_plugin.dll",
         "PE-import of vendor/service/MiDeviceService/openvino_ir_frontend.dll",
+        "Restart Manager associated this original file with MiAIBrightness, MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: PE import of device/OpenvinoWrapper.dll",
         "candidate.1: PE import of device/openvino_auto_batch_plugin.dll",
         "candidate.1: PE import of device/openvino_auto_plugin.dll",
@@ -4129,7 +4503,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4158,6 +4534,10 @@
         "sections": 7,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiScenarioRecognition"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "2024.1.0.15008",
       "productVersion": "2024.1.0-15008-f4afc983258-releases/2024/1"
@@ -4171,10 +4551,12 @@
       "sourceVersion": "4.1.1.778",
       "feature": "AI brightness / inference",
       "reasons": [
+        "Restart Manager associated this original file with MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: passive module list: MiAIBrightness"
       ],
       "observations": [
-        "stock-2026-12-07"
+        "stock-2026-12-07",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4196,7 +4578,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
-      "evidenceStatus": "historical-stock-only",
+      "fileUsers": [
+        "MiScenarioRecognition"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "2024.1.0.15008",
       "productVersion": "2024.1.0-15008-f4afc983258-releases/2024/1"
     },
@@ -4209,10 +4594,12 @@
       "sourceVersion": "4.1.1.778",
       "feature": "AI brightness / inference",
       "reasons": [
+        "Restart Manager associated this original file with MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: passive module list: MiAIBrightness"
       ],
       "observations": [
-        "stock-2026-12-07"
+        "stock-2026-12-07",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4238,7 +4625,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
-      "evidenceStatus": "historical-stock-only",
+      "fileUsers": [
+        "MiScenarioRecognition"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "2024.1.0.15008",
       "productVersion": "2024.1.0-15008-f4afc983258-releases/2024/1"
     },
@@ -4251,10 +4641,12 @@
       "sourceVersion": "4.1.1.778",
       "feature": "AI brightness / inference",
       "reasons": [
+        "Restart Manager associated this original file with MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: passive module list: MiAIBrightness"
       ],
       "observations": [
-        "stock-2026-12-07"
+        "stock-2026-12-07",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4277,7 +4669,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
-      "evidenceStatus": "historical-stock-only",
+      "fileUsers": [
+        "MiScenarioRecognition"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "2024.1.0.15008",
       "productVersion": "2024.1.0-15008-f4afc983258-releases/2024/1"
     },
@@ -4318,6 +4713,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2024.1.0.15008",
       "productVersion": "2024.1.0-15008-f4afc983258-releases/2024/1"
@@ -4360,6 +4756,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2024.1.0.15008",
       "productVersion": "2024.1.0-15008-f4afc983258-releases/2024/1"
@@ -4373,11 +4770,13 @@
       "sourceVersion": "4.1.1.778",
       "feature": "AI brightness / inference",
       "reasons": [
+        "Restart Manager associated this original file with MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: OpenVINO device-selection candidate; per-device necessity unverified",
         "candidate.1: passive module list: MiAIBrightness"
       ],
       "observations": [
-        "stock-2026-12-07"
+        "stock-2026-12-07",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4404,7 +4803,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
-      "evidenceStatus": "historical-stock-only",
+      "fileUsers": [
+        "MiScenarioRecognition"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "2024.1.0.15008",
       "productVersion": "2024.1.0-15008-f4afc983258-releases/2024/1"
     },
@@ -4418,11 +4820,14 @@
       "feature": "AI brightness / inference",
       "reasons": [
         "Mapped by MiAIBrightness on stock host",
+        "Restart Manager associated this original file with MiAIBrightness, MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: passive module list: MiAIBrightness"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4447,6 +4852,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiScenarioRecognition"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "2024.1.0.15008",
       "productVersion": "2024.1.0-15008-f4afc983258-releases/2024/1"
@@ -4463,6 +4872,7 @@
         "Mapped by MiAIBrightness on stock host",
         "PE-import of vendor/service/MiDeviceService/MiAIBrightness.exe",
         "PE-import of vendor/service/MiDeviceService/MiAISceneRecognition.dll",
+        "Restart Manager associated this original file with MiAIBrightness, MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: PE import of device/MiAIBrightness.exe",
         "candidate.1: PE import of device/MiAISceneRecognition.dll",
         "candidate.1: feature-chain entry / dynamic-load candidate",
@@ -4470,7 +4880,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4493,6 +4905,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiScenarioRecognition"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": null,
       "productVersion": null
@@ -4515,6 +4931,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -4529,10 +4946,13 @@
       "feature": "AI scheduling",
       "reasons": [
         "Mapped by PerfWndHelper on stock host",
+        "Restart Manager associated this original file with PerfWndHelper. Necessity remains unverified.",
         "candidate.1: feature-chain entry / dynamic-load candidate"
       ],
       "observations": [
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4555,6 +4975,9 @@
         "sections": 8,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "PerfWndHelper"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "1.0.0.1",
       "productVersion": "1.0.0.1"
@@ -4588,6 +5011,7 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2.14.1.3289",
       "productVersion": "2.14.1.3289"
@@ -4610,6 +5034,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -4624,9 +5049,12 @@
       "feature": "performance-and-ai",
       "reasons": [
         "PE-import of vendor/service/MiDeviceService/MiDeviceServiceEntry.dll",
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: PE import of device/MiDeviceServiceEntry.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -4659,7 +5087,10 @@
         "sections": 8,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.0.0.26",
       "productVersion": "1.0.0.26"
     },
@@ -4681,6 +5112,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -4703,6 +5135,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -4725,6 +5158,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -4747,6 +5181,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -4769,6 +5204,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -4783,9 +5219,12 @@
       "feature": "performance-and-ai",
       "reasons": [
         "PE-import of vendor/service/MiDeviceService/libcurl.dll",
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: PE import of device/libcurl.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -4805,7 +5244,10 @@
         "sections": 7,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.0.2c",
       "productVersion": "1.0.2c"
     },
@@ -4827,6 +5269,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -4849,6 +5292,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -4871,6 +5315,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -4907,6 +5352,7 @@
         "sections": 10,
         "machine": "0x8664"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "2020, 2, 2020, 0311",
       "productVersion": "2020, 2, 2020, 0311"
@@ -4925,6 +5371,7 @@
         "PE-import of vendor/service/MiDeviceService/openvino_auto_plugin.dll",
         "PE-import of vendor/service/MiDeviceService/openvino_intel_cpu_plugin.dll",
         "PE-import of vendor/service/MiDeviceService/openvino_intel_gpu_plugin.dll",
+        "Restart Manager associated this original file with MiAIBrightness, MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: PE import of device/openvino.dll",
         "candidate.1: PE import of device/openvino_auto_plugin.dll",
         "candidate.1: PE import of device/openvino_intel_cpu_plugin.dll",
@@ -4933,7 +5380,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4954,6 +5403,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiScenarioRecognition"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "2021.2",
       "productVersion": "2021.2"
@@ -4968,11 +5421,14 @@
       "feature": "AI brightness / inference",
       "reasons": [
         "Mapped by MiAIBrightness on stock host",
+        "Restart Manager associated this original file with MiAIBrightness, MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: passive module list: MiAIBrightness"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -4997,6 +5453,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiScenarioRecognition"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "2021.2",
       "productVersion": "2021.2"
@@ -5011,11 +5471,14 @@
       "feature": "AI brightness / inference",
       "reasons": [
         "Mapped by MiAIBrightness on stock host",
+        "Restart Manager associated this original file with MiAIBrightness, MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: passive module list: MiAIBrightness"
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -5037,6 +5500,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiScenarioRecognition"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "2021.2",
       "productVersion": "2021.2"
@@ -5095,6 +5562,7 @@
         "PE-import of vendor/service/MiDeviceService/tbbmalloc.dll",
         "PE-import of vendor/service/MiDeviceService/vcruntime140_1.dll",
         "PE-import of vendor/service/MiDeviceService/zlib1.dll",
+        "Restart Manager associated this original file with MiAIBrightness, MiDeviceService, MiScenarioRecognition, PerfWndHelper. Necessity remains unverified.",
         "candidate.1: PE import of device/AmbientLightSensor.dll",
         "candidate.1: PE import of device/CONCRT140.dll",
         "candidate.1: PE import of device/HIDDll.dll",
@@ -5136,7 +5604,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -5155,6 +5625,12 @@
         "sections": 7,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiDeviceService",
+        "MiScenarioRecognition",
+        "PerfWndHelper"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "14.00.24210.0 built by: VCTOOLSREL",
       "productVersion": "14.00.24210.0"
@@ -5190,6 +5666,7 @@
         "PE-import of vendor/service/MiDeviceService/openvino_intel_gpu_plugin.dll",
         "PE-import of vendor/service/MiDeviceService/openvino_intel_npu_plugin.dll",
         "PE-import of vendor/service/MiDeviceService/openvino_ir_frontend.dll",
+        "Restart Manager associated this original file with MiAIBrightness, MiScenarioRecognition. Necessity remains unverified.",
         "candidate.1: PE import of device/AmbientLightSensor.dll",
         "candidate.1: PE import of device/IPFWrapper.dll",
         "candidate.1: PE import of device/MiAISceneRecognition.dll",
@@ -5207,7 +5684,9 @@
       ],
       "observations": [
         "stock-2026-12-07",
-        "stock-2026-12-15"
+        "stock-2026-12-15",
+        "stock-2026-12-16",
+        "stock-file-user-2026-12-16"
       ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
@@ -5225,6 +5704,10 @@
         "sections": 6,
         "machine": "0x8664"
       },
+      "fileUsers": [
+        "MiAIBrightness",
+        "MiScenarioRecognition"
+      ],
       "evidenceStatus": "stock-mapped",
       "fileVersion": "14.24.28127.4 built by: vcwrkspc",
       "productVersion": "14.24.28127.4"
@@ -5240,10 +5723,13 @@
       "reasons": [
         "PE-import of vendor/service/MiDeviceService/libcurl.dll",
         "PE-import of vendor/service/MiDeviceService/libssh2.dll",
+        "Restart Manager associated this original file with MiDeviceService. Necessity remains unverified.",
         "candidate.1: PE import of device/libcurl.dll",
         "candidate.1: PE import of device/libssh2.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x64",
@@ -5261,7 +5747,10 @@
         "sections": 7,
         "machine": "0x8664"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiDeviceService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.2.8",
       "productVersion": "1.2.8"
     },
@@ -5274,9 +5763,12 @@
       "sourceVersion": "4.1.1.778",
       "feature": "service-host",
       "reasons": [
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: native service-name reference; clean deployment not verified"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5318,7 +5810,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "4.1.1.778",
       "productVersion": "4.1.1.778"
     },
@@ -5340,6 +5835,7 @@
       "imports": [],
       "delayImports": [],
       "pe": {},
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": null,
       "productVersion": null
@@ -5383,6 +5879,7 @@
         "sections": 7,
         "machine": "0x14c"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "1.0.0.2",
       "productVersion": "1.0.0.2"
@@ -5407,6 +5904,7 @@
         "PE-import of vendor/service/UpdateSubService.dll",
         "PE-import of vendor/service/curlpp.dll",
         "PE-import of vendor/service/libcurl_wrapper.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/AIotExService.dll",
         "candidate.1: PE import of service/FeedbackService.dll",
         "candidate.1: PE import of service/GetFocusMode.dll",
@@ -5419,7 +5917,9 @@
         "candidate.1: PE import of service/curlpp.dll",
         "candidate.1: PE import of service/libcurl_wrapper.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5447,7 +5947,10 @@
         "sections": 6,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "14.00.24210.0 built by: VCTOOLSREL",
       "productVersion": "14.00.24210.0"
     },
@@ -5461,9 +5964,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/MiService.exe",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/MiService.exe"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5484,7 +5990,10 @@
         "sections": 6,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.0.0.2",
       "productVersion": "1.0.0.2"
     },
@@ -5498,9 +6007,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/MiService.exe",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/MiService.exe"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5520,7 +6032,10 @@
         "sections": 6,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -5535,10 +6050,13 @@
       "reasons": [
         "PE-import of vendor/service/MiService.exe",
         "PE-import of vendor/service/UpdateSubService.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/MiService.exe",
         "candidate.1: PE import of service/UpdateSubService.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5571,7 +6089,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.0.0.26",
       "productVersion": "1.0.0.26"
     },
@@ -5586,10 +6107,13 @@
       "reasons": [
         "PE-import of vendor/service/OneTrackDll.dll",
         "PE-import of vendor/service/OneTrackService.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/OneTrackDll.dll",
         "candidate.1: PE import of service/OneTrackService.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5603,7 +6127,10 @@
         "sections": 5,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "3.31.1.0",
       "productVersion": "3.31.1.0"
     },
@@ -5617,9 +6144,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/libcurl.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/libcurl.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5639,7 +6169,10 @@
         "sections": 6,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.0.2c",
       "productVersion": "1.0.2c"
     },
@@ -5685,6 +6218,7 @@
         "sections": 7,
         "machine": "0x14c"
       },
+      "fileUsers": [],
       "evidenceStatus": "static-or-config-candidate",
       "fileVersion": "1.2.0.4",
       "productVersion": "4.0.4.9"
@@ -5700,10 +6234,13 @@
       "reasons": [
         "PE-import of vendor/service/SSO_SDK.dll",
         "PE-import of vendor/service/SSO_cef.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/SSO_SDK.dll",
         "candidate.1: PE import of service/SSO_cef.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5738,8 +6275,56 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.2.0.3",
+      "productVersion": "4.0.4.9"
+    },
+    {
+      "sourceRoot": "service",
+      "sourceRelativePath": "SSO_dat.dll",
+      "destination": "vendor/service/SSO_dat.dll",
+      "sha256": "d95e3e64965e156e4bbcfed86f9dfb69b436108c155f6690048d60f46a114ea6",
+      "bytes": 6291672,
+      "sourceVersion": "4.1.1.778",
+      "feature": "service-host",
+      "reasons": [
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
+        "Stock MiService file-use observation and an SSO_SDK.dll literal. No login performed."
+      ],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
+      "redistribution": "not-confirmed-local-only",
+      "requiredness": "not-proven-minimal",
+      "architecture": "x86",
+      "imports": [
+        "ADVAPI32.dll",
+        "CRYPT32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "libcrypto-1_1.dll",
+        "ole32.dll",
+        "OLEAUT32.dll",
+        "SHLWAPI.dll",
+        "SSO_log.dll",
+        "USER32.dll",
+        "WINTRUST.dll",
+        "WTSAPI32.dll"
+      ],
+      "delayImports": [],
+      "pe": {
+        "entryRva": "0x9b979e",
+        "sections": 9,
+        "machine": "0x14c"
+      },
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
+      "fileVersion": "1.3.0.1",
       "productVersion": "4.0.4.9"
     },
     {
@@ -5754,11 +6339,14 @@
         "PE-import of vendor/service/SSO_SDK.dll",
         "PE-import of vendor/service/SSO_cef.dll",
         "PE-import of vendor/service/SSO_curl.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/SSO_SDK.dll",
         "candidate.1: PE import of service/SSO_cef.dll",
         "candidate.1: PE import of service/SSO_curl.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5776,7 +6364,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.2.0.1",
       "productVersion": "4.0.4.9"
     },
@@ -5792,13 +6383,17 @@
         "PE-import of vendor/service/SSO_SDK.dll",
         "PE-import of vendor/service/SSO_cef.dll",
         "PE-import of vendor/service/SSO_curl.dll",
+        "PE-import of vendor/service/SSO_dat.dll",
         "PE-import of vendor/service/SSO_json.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/SSO_SDK.dll",
         "candidate.1: PE import of service/SSO_cef.dll",
         "candidate.1: PE import of service/SSO_curl.dll",
         "candidate.1: PE import of service/SSO_json.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5814,7 +6409,10 @@
         "sections": 8,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.2.0.3",
       "productVersion": "4.0.4.9"
     },
@@ -5831,12 +6429,15 @@
         "PE-import of vendor/service/MiService.exe",
         "PE-import of vendor/service/MiUserLogon.exe",
         "PE-import of vendor/service/SSO_cef.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/AIotExService.dll",
         "candidate.1: PE import of service/MiService.exe",
         "candidate.1: PE import of service/MiUserLogon.exe",
         "candidate.1: PE import of service/SSO_cef.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5862,7 +6463,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "2.2.0.4",
       "productVersion": "4.0.4.9"
     },
@@ -5876,9 +6480,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/UpdateSubService.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/UpdateSubService.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5897,7 +6504,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -5911,9 +6521,12 @@
       "feature": "service-host",
       "reasons": [
         "PE-import of vendor/service/MiService.exe",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/MiService.exe"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -5956,7 +6569,10 @@
         "sections": 7,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": null,
       "productVersion": null
     },
@@ -5988,6 +6604,7 @@
         "PE-import of vendor/service/msvcp140.dll",
         "PE-import of vendor/service/ssleay32.dll",
         "PE-import of vendor/service/zlib1.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/AIotExService.dll",
         "candidate.1: PE import of service/FeedbackService.dll",
         "candidate.1: PE import of service/GetFocusMode.dll",
@@ -6008,7 +6625,9 @@
         "candidate.1: PE import of service/ssleay32.dll",
         "candidate.1: PE import of service/zlib1.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -6026,7 +6645,10 @@
         "sections": 6,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "14.00.24210.0 built by: VCTOOLSREL",
       "productVersion": "14.00.24210.0"
     },
@@ -6041,10 +6663,13 @@
       "reasons": [
         "PE-import of vendor/service/libcurl.dll",
         "PE-import of vendor/service/libssh2.dll",
+        "Restart Manager associated this original file with MiService. Necessity remains unverified.",
         "candidate.1: PE import of service/libcurl.dll",
         "candidate.1: PE import of service/libssh2.dll"
       ],
-      "observations": [],
+      "observations": [
+        "stock-file-user-2026-12-16"
+      ],
       "redistribution": "not-confirmed-local-only",
       "requiredness": "not-proven-minimal",
       "architecture": "x86",
@@ -6062,7 +6687,10 @@
         "sections": 6,
         "machine": "0x14c"
       },
-      "evidenceStatus": "static-or-config-candidate",
+      "fileUsers": [
+        "MiService"
+      ],
+      "evidenceStatus": "stock-file-user",
       "fileVersion": "1.2.8",
       "productVersion": "1.2.8"
     }
@@ -13539,6 +14167,80 @@
       "source": "vendor/service/chrome_elf.dll",
       "kind": "PE-delay-import",
       "name": "WINMM.dll",
+      "resolution": "host-system-file"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "ADVAPI32.dll",
+      "resolution": "host-system-file"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "CRYPT32.dll",
+      "resolution": "host-system-file"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "IPHLPAPI.DLL",
+      "resolution": "host-system-file"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "KERNEL32.dll",
+      "resolution": "host-system-file"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "libcrypto-1_1.dll",
+      "target": "vendor/service/libcrypto-1_1.dll",
+      "resolution": "same-folder"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "ole32.dll",
+      "resolution": "host-system-file"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "OLEAUT32.dll",
+      "resolution": "host-system-file"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "SHLWAPI.dll",
+      "resolution": "host-system-file"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "SSO_log.dll",
+      "target": "vendor/service/SSO_log.dll",
+      "resolution": "same-folder"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "USER32.dll",
+      "resolution": "host-system-file"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "WINTRUST.dll",
+      "resolution": "host-system-file"
+    },
+    {
+      "source": "vendor/service/SSO_dat.dll",
+      "kind": "PE-import",
+      "name": "WTSAPI32.dll",
       "resolution": "host-system-file"
     },
     {

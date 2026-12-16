@@ -37,9 +37,9 @@ namespace LocalPerformance {
   [DllImport("NativeBridge.dll")] public static extern int BridgeCheckPowerNoticePolicy();
   readonly Reply callback; readonly Dispatcher dispatcher; readonly SemaphoreSlim serial=new SemaphoreSlim(1,1);readonly SemaphoreSlim refreshSerial=new SemaphoreSlim(1,1);
   sealed class Pending {
-   public readonly string Method;public readonly long Id,PowerRevision;
+   public readonly string Method;public readonly long Id,PowerRevision,ModeRevision,SessionRevision;
    public readonly TaskCompletionSource<Dictionary<string,object>> Completion=new TaskCompletionSource<Dictionary<string,object>>(TaskCreationOptions.RunContinuationsAsynchronously);
-   public Pending(string method,long id,long power){Method=method;Id=id;PowerRevision=power;}
+   public Pending(string method,long id,long power,long mode,long session){Method=method;Id=id;PowerRevision=power;ModeRevision=mode;SessionRevision=session;}
   }
   readonly object replies=new object();Pending current;bool bridgeAttempted;
   public readonly ConcurrentDictionary<string,Dictionary<string,object>> Latest=new ConcurrentDictionary<string,Dictionary<string,object>>();
@@ -55,23 +55,70 @@ namespace LocalPerformance {
    bridgeAttempted=true;Modules=BridgeStart(VendorPath,callback);if(Modules!=5||!UiResourcesReady)throw new Exception("设备组件初始化未完成（"+Modules+"）。");
   }
   static readonly string[] Notifications={"register_battery_notify","register_workLoad_mode_change","register_turbo_engine_changed","is_support_longbatterylife_and_intelligent","register_intelligent_acceleration_status","register_close_powersave"};
-  long turboRevision,powerRevision;
+  long turboRevision,powerRevision,modeRevision,sessionRevision;
+  public long ModeRevision {get{return Interlocked.Read(ref modeRevision);}}
+  sealed class Superseded : InvalidOperationException {
+   public Superseded():base("供电或档位已改变，请等待原组件刷新后重试。"){}
+  }
+  void PowerEdge(){
+   Interlocked.Increment(ref powerRevision);
+   Interlocked.Increment(ref modeRevision);
+   Invalidate("get_workLoad_mode_decepticon_enable");
+   Invalidate("get_workLoad_mode");
+   string prior;
+   Errors.TryRemove("get_workLoad_mode_decepticon_enable",out prior);
+  }
+  // A Windows power edge can only invalidate native data. It cannot grant a mode.
+  public void ObservePowerEdge(bool? online){
+   lock(replies){
+    bool? previous=OriginalDetection.Charging(this);
+    if(previous==null||previous==online)return;
+    Invalidate("register_battery_notify");PowerEdge();
+   }
+   Changed?.Invoke();
+  }
+  bool SupersededRead(Pending p){
+   if(p.SessionRevision!=sessionRevision)return true;
+   if(p.Method=="get_workLoad_mode_decepticon_enable")return p.PowerRevision!=powerRevision;
+   if(p.Method=="get_workLoad_mode")return p.ModeRevision!=modeRevision;
+   return false;
+  }
+  bool ModeStillAllowed(long revision,int target){
+   return revision==modeRevision&&CoreReady&&OriginalDetection.AllowedModes(this).Contains(target)&&
+    (target!=3||(OriginalDetection.Charging(this)==true&&Value("get_workLoad_mode_decepticon_enable","enable")==1));
+  }
   public long TurboRevision {get{return Interlocked.Read(ref turboRevision);}}
   public bool NativeActive {get{return CandidateRuntime.DeploymentValidated&&Modules==5&&UiResourcesReady;}}
   public bool CoreReady {get{
    return NativeActive&&Error.Length==0&&OriginalDetection.Charging(this).HasValue&&
     OriginalDetection.AllowedModes(this).Contains(Value("get_workLoad_mode","mode"));
   }}
+  // Setter errors remain visible until the corresponding native state is actually read again.
+  void ClearReconciledChange(string method,Dictionary<string,object> data){
+   string failed=null;
+   switch(method){
+    case "get_workLoad_mode":case "register_workLoad_mode_change":
+     if(OriginalDetection.AllowedModes(this).Contains(Json.Int(data,"mode")))failed="set_workLoad_mode";break;
+    case "get_charging_protect":if((uint)Json.Int(data,"mode")<=1)failed="set_charging_protect";break;
+    case "get_charging_threshold":if(new[]{1,5,6,7,8}.Contains(Json.Int(data,"mode")))failed="set_charging_threshold";break;
+    case "get_aibrightness_state":if((uint)Json.Int(data,"state")<=1)failed="set_aibrightness";break;
+    case "register_turbo_engine_changed":if((uint)Json.Int(data,"on_off")<=1)failed="set_turbo_engine";break;
+   }
+   if(failed!=null){string ignored;Errors.TryRemove(failed,out ignored);}
+  }
   void RequireActive(){if(!NativeActive)throw new InvalidOperationException("原生组件尚未独立部署，无法读取或更改设备。");}
   void Invalidate(string method){Dictionary<string,object> ignored;Latest.TryRemove(method,out ignored);}
   void Fail(string name,string message){
    Errors[name]=message;Invalidate(name);
-   if(name=="register_workLoad_mode_change")Invalidate("get_workLoad_mode");
-   if(name=="register_battery_notify"){Interlocked.Increment(ref powerRevision);Invalidate("get_workLoad_mode_decepticon_enable");}
+   if(name=="register_workLoad_mode_change"||name=="get_workLoad_mode"){
+    Interlocked.Increment(ref modeRevision);Invalidate("get_workLoad_mode");
+   }
+   if(name=="get_workLoad_mode_decepticon_enable")Interlocked.Increment(ref modeRevision);
+   if(name=="register_battery_notify")PowerEdge();
   }
   public void InvalidateAfterResume(){
    lock(replies){
-    Interlocked.Increment(ref powerRevision);Latest.Clear();Errors.Clear();initialized=false;lastCapacity=DateTime.MinValue;
+    Interlocked.Increment(ref sessionRevision);PowerEdge();Latest.Clear();Errors.Clear();initialized=false;lastCapacity=DateTime.MinValue;
     if(current!=null){current.Completion.TrySetException(new Exception("从睡眠恢复，设备状态需重新读取。"));current=null;}
    }
   }
@@ -89,8 +136,8 @@ namespace LocalPerformance {
     if(!matched&&!Notifications.Contains(name))return;
     if(matched)current=null;
     try{
-     if(matched&&name=="get_workLoad_mode_decepticon_enable"&&request.PowerRevision!=Interlocked.Read(ref powerRevision))
-      throw new Exception("供电状态已改变，需重新确认额定功率。");
+     // A late error must not invalidate a more recent firmware notification either.
+     if(matched&&SupersededRead(request)){request.Completion.TrySetException(new Superseded());return;}
      var envelope=Json.Read(raw);
      if(envelope.ContainsKey("code")&&Json.Int(envelope,"code")!=0)throw new Exception("原组件返回错误："+name);
      object data;
@@ -103,10 +150,14 @@ namespace LocalPerformance {
       d=new Dictionary<string,object>{{"items",array}};
      }
      if(name=="register_battery_notify"&&Value(name,"if_battery")!=Json.Int(d,"if_battery")){
-      Interlocked.Increment(ref powerRevision);Invalidate("get_workLoad_mode_decepticon_enable");
-      string prior;Errors.TryRemove("get_workLoad_mode_decepticon_enable",out prior);powerChanged=true;
+      PowerEdge();powerChanged=true;
      }
+     if(name=="register_workLoad_mode_change"||
+        name=="get_workLoad_mode"&&Value(name,"mode")!=Json.Int(d,"mode")||
+        name=="get_workLoad_mode_decepticon_enable"&&Value(name,"enable")!=Json.Int(d,"enable"))
+      Interlocked.Increment(ref modeRevision);
      string priorError;Latest[name]=d;Errors.TryRemove(name,out priorError);LastReply=DateTime.Now;
+     ClearReconciledChange(name,d);
      if(name=="register_workLoad_mode_change"){
       Latest["get_workLoad_mode"]=d;Errors.TryRemove("get_workLoad_mode",out priorError);
      }
@@ -122,14 +173,32 @@ namespace LocalPerformance {
    if(closed)NativePromptClosed?.Invoke();
    Changed?.Invoke();
   }
-  public async Task<Dictionary<string,object>> Query(string method,object args=null,int timeout=5000){
+  public Task<Dictionary<string,object>> Query(string method,object args=null,int timeout=5000){
+   if(method=="set_workLoad_mode")return Task.FromException<Dictionary<string,object>>(new InvalidOperationException("必须先确认原厂档位及供电条件。"));
+   return QueryCore(method,args,timeout,null,-1);
+  }
+  internal Task<Dictionary<string,object>> ChangeMode(int target,long revision){
+   return QueryCore("set_workLoad_mode",new{mode=target},5000,revision,target);
+  }
+  async Task<Dictionary<string,object>> QueryCore(string method,object args,int timeout,long? revision,int target){
    RequireActive();
+   long session=Interlocked.Read(ref sessionRevision);
    await serial.WaitAsync();
-   var request=new Pending(method,Interlocked.Increment(ref sequence),Interlocked.Read(ref powerRevision));
+   Pending request=null;
    try{
-    lock(replies)current=request;
+    lock(replies){
+     if(session!=sessionRevision||(revision.HasValue&&!ModeStillAllowed(revision.Value,target)))throw new Superseded();
+     request=current=new Pending(method,Interlocked.Increment(ref sequence),powerRevision,modeRevision,session);
+    }
     string json=Json.Write(new Dictionary<string,object>{{"method",method},{"params",args}});
-    int accepted=await dispatcher.InvokeAsync(()=>BridgeSend(Encoding.UTF8.GetBytes(json+"\0"),request.Id));
+    var bytes=Encoding.UTF8.GetBytes(json+"\0");
+    int accepted=await dispatcher.InvokeAsync(()=>{
+     lock(replies){
+      if(current!=request||SupersededRead(request)||(revision.HasValue&&!ModeStillAllowed(revision.Value,target)))throw new Superseded();
+     }
+     // No locks across an OEM call: callbacks may be synchronous.
+     return BridgeSend(bytes,request.Id);
+    });
     if(accepted!=1)throw new Exception("设备组件未接受请求："+method);
     var task=request.Completion.Task;
     if(await Task.WhenAny(task,Task.Delay(timeout))!=task){
@@ -139,7 +208,10 @@ namespace LocalPerformance {
     }
     return await task;
    }catch(Exception ex){
-    lock(replies){if(current==request)current=null;Fail(method,ex.Message);}
+    lock(replies){
+     if(current==request)current=null;
+     if(request!=null && !(ex is Superseded) && !request.Completion.Task.IsFaulted && !SupersededRead(request))Fail(method,ex.Message);
+    }
     Changed?.Invoke();throw;
    }finally{lock(replies){if(current==request)current=null;}serial.Release();}
   }
@@ -179,6 +251,7 @@ namespace LocalPerformance {
    try{
     Dictionary<string,object> result;
     if(action=="mode"){
+     long modeRevision=Hw.ModeRevision;
      if(Hw.Value("get_workLoad_mode","mode")==value)return;
      if(value==3){if(OriginalDetection.Charging(Hw)!=true)throw new OriginalPrompt("power","开启狂暴模式需要连接额定功率电源。");await Hw.Query("get_workLoad_mode_decepticon_enable");if(Hw.Value("get_workLoad_mode_decepticon_enable","enable")!=1)throw new OriginalPrompt("power","开启狂暴模式需要连接额定功率电源。");}
      if(!OriginalDetection.AllowedModes(Hw).Contains(value))throw new Exception("当前原生检测结果未提供此档位。");
@@ -187,8 +260,10 @@ namespace LocalPerformance {
      if(!Hw.CoreReady||!OriginalDetection.AllowedModes(Hw).Contains(value)||
        (value==3&&(OriginalDetection.Charging(Hw)!=true||Hw.Value("get_workLoad_mode_decepticon_enable","enable")!=1)))
        throw new Exception("供电或原厂支持条件发生变化，请重新选择档位。");
-     result=await Hw.Query("set_workLoad_mode",new{mode=value});Ensure(result);
-     var read=await Hw.Query("get_workLoad_mode");if(Json.Int(read,"mode")!=value)throw new Exception("设备未保持请求的档位，已显示实际档位。");
+     result=await Hw.ChangeMode(value,modeRevision);Ensure(result);
+     var read=await Hw.Query("get_workLoad_mode");
+     if(Json.Int(read,"mode")!=value||Hw.Value("get_workLoad_mode","mode")!=value||!Hw.CoreReady)
+      throw new Exception("设备未保持请求的档位，已显示实际档位。");
     }else if(action=="turbo"){
      if(Hw.Value("get_turbo_engine_enable","enable")!=1)throw new Exception("原组件未确认支持 AI 调度。");
      long before=Hw.TurboRevision;
@@ -241,7 +316,10 @@ namespace LocalPerformance {
    IsolatedData=args.Contains("--isolated-data");
    if(IsolatedData&&(args.Contains("--startup-on")||args.Contains("--startup-off")))return 2;
    if(IsolatedData)Data=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"test-data");
-   if(args.Length==2&&args[0]=="--dependency-report"){var report=CandidateRuntime.Inspect();File.WriteAllText(args[1],Json.Write(report),new UTF8Encoding(false));return Convert.ToString(report["packageIntegrity"])=="verified"?0:2;}
+   if(args.Any(x=>x=="--dependency-report"||x=="--deployment-review")){
+    if(args.Length!=2||!(args[0]=="--dependency-report"||args[0]=="--deployment-review"))return 3;
+    return DeploymentReview.Save(args[1],args[0]=="--deployment-review");
+   }
    bool cycleOnStart=args.Contains("--cycle-mode");if(cycleOnStart&&!CandidateRuntime.DeploymentValidated)return 2;if(cycleOnStart){try{using(var probe=Mutex.OpenExisting(@"Local\LocalPerformance.V2_Demo."+sid)){}string reply=Client("{\"op\":\"cycle-mode\"}");return reply.Contains("\"ok\":true")?0:2;}catch{args=args.Concat(new[]{"--background"}).ToArray();}}
    if(args.Length>0&&args[0]=="--startup-on"){SetAutoStart(true);return 0;}
    if(args.Length>0&&args[0]=="--startup-off"){SetAutoStart(false);return 0;}
@@ -305,6 +383,7 @@ namespace LocalPerformance {
         else if(op=="theme-choice-check"){bool result=await Application.Current.Dispatcher.InvokeAsync(()=>Window.CheckThemeChoice(Json.Int(q,"value"))).Task.Unwrap();response=Json.Write(new{ok=result,state=Control.Status()});}
         else if(op=="shell-diagnostics"){var result=await Application.Current.Dispatcher.InvokeAsync(()=>Window.ShellDiagnostics());response=Json.Write(new{ok=true,shell=result});}
         else if(op=="shell-snapshot"){string dest=Path.Combine(Data,"shell-preview.png");await Application.Current.Dispatcher.InvokeAsync(()=>Window.RenderShell(dest));response=Json.Write(new{ok=true,path=dest});}
+        else if(op=="component-review-snapshot"&&IsolatedData){string dest=Path.Combine(Data,"component-preview.png");var view=await Application.Current.Dispatcher.InvokeAsync(()=>Window.CaptureComponentReview(dest)).Task.Unwrap();response=Json.Write(new{ok=true,path=dest,view=view});}
         else if(op=="theme"){await Application.Current.Dispatcher.InvokeAsync(()=>Appearance.Set(Json.Int(q,"value")));response=Json.Write(new{ok=true,state=Control.Status()});}
         else if(op=="status")response=await Application.Current.Dispatcher.InvokeAsync(()=>Json.Write(new{ok=true,state=Control.Status()}));
         else if(op=="refresh"){await Control.Hw.Refresh();response=Json.Write(new{ok=Control.Hw.CoreReady,state=Control.Status()});}
