@@ -1,40 +1,29 @@
 <div align="center">
   <img src="assets/App.png" width="112" height="112" alt="Xiaomi-LocalPerformance" />
-  <h1>Xiaomi-LocalPerformance · V2.0.0.3 Demo</h1>
-  <p>Third Demo · test branch · Windows x64 · Internal build 2.0.4.0</p>
+  <h1>Xiaomi-LocalPerformance · V2.0.0.4 Demo</h1>
+  <p>Fourth Demo · test branch · Windows x64 · Internal build 2.0.5.0</p>
   <p>
     <a href="README.md"><img src="assets/language-en-active.svg" height="32" alt="English" /></a>
     <a href="README.zh-CN.md"><img src="assets/language-zh-CN-inactive.svg" height="32" alt="简体中文" /></a>
   </p>
 </div>
 
-**The Demo branch is source-only.** Follow the [build guide](docs/BUILD.md) to run the UI and missing-component checks without PC Manager. The installer containing Xiaomi files stays local. See [software acceptance, physical reference tests and IPC limits](docs/CANDIDATE_TEST_REPORT.md).
 
-This project extracts and reuses key Xiaomi PC Manager features and original components. The existing desktop window, WebView2 performance page, native scrolling, tray and shortcut preferences are retained. **This build supports local component inspection and UI testing. Independent native performance, battery controls and AI remain unverified and disabled.** For daily hardware control, use [V1.1.1](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases/latest) with its matching Xiaomi environment.
+Xiaomi-LocalPerformance extracts and reuses key Xiaomi PC Manager features and original components. The existing window, native WebView2 scrolling, tray and shortcut preferences remain. This branch contains **V2.0.0.4 Demo source**. Building the single integrated installer requires the matched original files in an authorized local environment. The repository excludes those files.
 
-## Using this build
+## Available in this build
 
-- Open **组件与运行说明** at the bottom of the performance page and choose **检查本地组件**. Review real file counts, factory alert resources, Windows dependencies, existing OEM components and the activation decision. The panel now includes service states, occupied AppIDs, known pipe names and driver file sets. Inspection does not open OEM pipes or start services.
-- Setup keeps the V2_Demo identity and recognizes the receipt format used by V2.0.0.2, V2.0.0.1 and the older 2.0.1.0 and 2.0.0.0 builds. In-place updates preserve settings and a verified backup. V1.1.1 and 1.2.0-candidate.1 remain separate. On first installation you can selectively import theme and Insert preferences.
-- Switch between light, dark and system themes. Left-click the tray icon to toggle the window, right-click to open its menu. Closing the window leaves the app in the background. Until activation is verified, shortcuts remain inactive and no hardware state is fabricated.
+- Setup checks Xiaomi or Redmi notebook identity before extraction. Recognized models without full adaptation receive a compatibility notice. See the [model policy](docs/COMPATIBILITY.md).
+- On the verified TM2409, even a build without an OEM runtime directory displays Windows battery level, charge state and available capacity ratio. Discharge time appears only if supplied by the OS. Health grades still require the factory interface.
+- Existing themes, native scrolling and the single-instance tray remain available. Closing the window leaves the app running in the background. Insert preferences persist without claiming a hardware shortcut while native control is unavailable.
+- The component panel checks files, dependencies, services, AppIDs, pipe names and driver packages without attaching to the installed Xiaomi services.
 
-## Local use
+**Independent performance switching, charging writes, AI scheduling and factory AI brightness remain unqualified and disabled.** The adapter now routes observations according to the original host's rules. Command confirmation still requires an attributable response and separate readback. Shared broadcasts cannot establish success. For daily hardware control use [V1.1.1](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases/tag/v1.1.1) with its matching Xiaomi installation.
 
-Windows x64, .NET Framework 4.8, Windows PowerShell 5.1 and WebView2 Runtime are required. Standard per-user installation creates its own desktop shortcut and background sign-in entry. Source-only builds support UI and missing-component checks.
+## Use and updates
 
-From the local installer folder, use PowerShell to review the package before installation. Choose a new output file for every run.
+Requires Windows x64, .NET Framework 4.8, Windows PowerShell 5.1 and WebView2. Follow the [build guide](docs/BUILD.md) for a source-only trial. Users with the private integrated build can run `Xiaomi-LocalPerformance-V2.0.0.4-Demo-Setup.exe`. Setup runs per user, checks compatibility and offers installation or upgrade followed by launch. It creates the desktop shortcut and sign-in background entry by default. The Microsoft bootstrapper needs a network connection only when the WebView2 Runtime is missing.
 
-~~~powershell
-$setup = (Resolve-Path '.\Xiaomi-LocalPerformance-V2.0.0.3-Demo-Setup.exe').Path
-$report = Join-Path $env:TEMP ('LP-review-' + [guid]::NewGuid() + '.json')
-Start-Process -FilePath $setup -ArgumentList @('/inspect',('"'+$report+'"')) -Wait -PassThru
-Get-Content -LiteralPath $report -Raw -Encoding UTF8
-~~~
+The fourth public version component is the test revision, with zero reserved for stable releases. Internal build `2.0.5.0` uses the existing `V2_Demo` product identity. Setup preserves previous settings and a rollback copy. Keep the daily version separate.
 
-Use `/inspect` for package and host diagnostics. Use `/check` to determine the installation target and upgrade state. Review missing files, access errors and dependencies separately from hardware readiness.
-
-## Distribution
-
-The fourth field identifies Demo revision 3. Setup uses the monotonically increasing internal build for upgrade ordering. One installer includes both languages. The source ZIP excludes all 145 vendor files, models, profiles and logs. The integrated EXE stays local pending redistribution clearance. This release does not register system services or drivers, reuse existing services, modify firmware or alter vendor version, supply or thermal checks.
-
-[Release notes](docs/RELEASE_NOTES.md) · [Install, update and roll back](docs/CANDIDATE_INSTALL.md) · [Dependencies](docs/CANDIDATE_DEPENDENCIES.md) · [Acceptance](docs/CANDIDATE_TEST_REPORT.md) · [Build](docs/BUILD.md) · [Changes](CHANGELOG.md) · [Inventory](docs/COMPONENTS.csv) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Install and roll back](docs/CANDIDATE_INSTALL.md) · [Release notes](docs/RELEASE_NOTES.md) · [Call chain](docs/CALL_CHAIN.md) · [Dependencies](docs/CANDIDATE_DEPENDENCIES.md) · [Inventory](docs/COMPONENTS.csv) · [Test report](docs/CANDIDATE_TEST_REPORT.md) · [Changes](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

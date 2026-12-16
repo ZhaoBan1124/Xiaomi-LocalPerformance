@@ -26,7 +26,10 @@ namespace LocalPerformance {
   public static string CapacityRatio(Hardware h){
    Dictionary<string,object> data;if(!h.TryFresh("get_battery_info",out data))return "";object raw;if(!data.TryGetValue("items",out raw))return "";
    var items=raw as object[];if(items==null||items.Length==0)return "";var battery=items[0] as Dictionary<string,object>;if(battery==null)return "";object full,design;if(!battery.TryGetValue("full_charged_capacity",out full)||!battery.TryGetValue("design_capacity",out design))return "";
-   double fullValue,designValue;if(!double.TryParse(Convert.ToString(full,CultureInfo.InvariantCulture),NumberStyles.Float,CultureInfo.InvariantCulture,out fullValue)||!double.TryParse(Convert.ToString(design,CultureInfo.InvariantCulture),NumberStyles.Float,CultureInfo.InvariantCulture,out designValue)||double.IsInfinity(fullValue)||double.IsInfinity(designValue))return "";return designValue>0&&fullValue>0?(100*fullValue/designValue).ToString("0.0",CultureInfo.InvariantCulture)+"%":"";
+   double fullValue,designValue;if(!double.TryParse(Convert.ToString(full,CultureInfo.InvariantCulture),NumberStyles.Float,CultureInfo.InvariantCulture,out fullValue)||!double.TryParse(Convert.ToString(design,CultureInfo.InvariantCulture),NumberStyles.Float,CultureInfo.InvariantCulture,out designValue)||double.IsInfinity(fullValue)||double.IsInfinity(designValue))return "";return FormatCapacity(fullValue,designValue);
+  }
+  internal static string FormatCapacity(double fullValue,double designValue){
+   return designValue>0&&fullValue>0?(100*fullValue/designValue).ToString("0.0",CultureInfo.InvariantCulture)+"%":"";
   }
   public static Dictionary<string,object> Evidence(Hardware h){
    var result=new Dictionary<string,object>();foreach(var method in new[]{"register_battery_notify","get_workLoad_mode","get_workLoad_mode_decepticon_enable","is_support_ai_brightness","get_aibrightness_state","get_turbo_engine_enable","register_turbo_engine_changed","is_support_hyper_charging","get_charging_protect","get_charging_threshold","get_battery_health_status","get_battery_original_info","get_first_set_powersave","is_support_longbatterylife_and_intelligent","register_intelligent_acceleration_status"}){Dictionary<string,object> data;if(h.TryFresh(method,out data))result[method]=data;}

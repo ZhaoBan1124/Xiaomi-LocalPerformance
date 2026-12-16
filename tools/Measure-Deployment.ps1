@@ -8,7 +8,7 @@ $vendor=Join-Path $root 'runtime'
 $plan=Get-Content -LiteralPath "$vendor\deployment-plan.json" -Raw -Encoding UTF8|ConvertFrom-Json
 $catalog=Get-Content -LiteralPath "$vendor\vendor-manifest.json" -Raw -Encoding UTF8|ConvertFrom-Json
 $observer=Get-Content -LiteralPath "$root\artifacts\investigation\Host-Observation.json" -Raw -Encoding UTF8|ConvertFrom-Json
-if((Get-FileHash -LiteralPath "$vendor\vendor-manifest.json").Hash -ne '945E9E2CAF1CA98A0B0723F5DC098E7F9966188609B06BBA49E34D732A4031E1' -or (Get-FileHash -LiteralPath "$vendor\deployment-plan.json").Hash -ne '3EEBC7E0AC25C0B0BC7BC8D8945BCB2CFC96F0A504DC7ED4B60C09C14E7CF35D'){throw 'Deployment inputs changed'}
+if((Get-FileHash -LiteralPath "$vendor\vendor-manifest.json").Hash -ne '945E9E2CAF1CA98A0B0723F5DC098E7F9966188609B06BBA49E34D732A4031E1' -or (Get-FileHash -LiteralPath "$vendor\deployment-plan.json").Hash -ne 'C9F79C3E1E718536A1D4A571A01CA6DB276B64D3750A08909EEB7C97595974CC'){throw 'Deployment inputs changed'}
 $signtool=Get-ChildItem -Path 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe' -File|Sort-Object FullName -Descending|Select-Object -First 1
 if(!$signtool){throw 'Use a Windows SDK installation for this development check'}
 function Confirm-ManagedFile([string]$Name){
@@ -27,8 +27,19 @@ function Read-KernelPolicy([string]$File,[string]$Catalog){
  $argsList=@('verify','/kp')
  if($Catalog){$argsList+=@('/c',$Catalog)}
  $argsList+=$File
- & $signtool.FullName @argsList *> $null
- return $LASTEXITCODE
+ # Windows PowerShell 5.1 can promote SignTool stderr to a terminating exception.
+ # Preserve the exit code for every check, including a failed kernel-policy check.
+ $psi=[Diagnostics.ProcessStartInfo]::new()
+ $psi.FileName=$signtool.FullName
+ $psi.UseShellExecute=$false;$psi.CreateNoWindow=$true
+ $psi.Arguments=(@($argsList|ForEach-Object {if($_ -match '["\r\n]'){throw 'Bad argument'};'"'+$_+'"'}) -join ' ')
+ $psi.RedirectStandardError=$true;$psi.RedirectStandardOutput=$true
+ $job=[Diagnostics.Process]::Start($psi)
+ try{
+  $err=$job.StandardError.ReadToEndAsync();$out=$job.StandardOutput.ReadToEndAsync()
+  $job.WaitForExit();$null=$err.Result;$null=$out.Result
+  return $job.ExitCode
+ }finally{$job.Dispose()}
 }
 $drivers=foreach($driver in $plan.driverCandidates){
  $inf=$driver.files|Where-Object {$_ -like '*.inf'}

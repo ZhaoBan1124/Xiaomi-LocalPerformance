@@ -1,6 +1,6 @@
 **English** · [简体中文](VALIDATION.zh-CN.md)
 
-# Validation order · V2.0.0.3 Demo
+# Validation order · V2.0.0.4 Demo
 
 1. Build the application without a runtime. Run the power, callback, shortcut, import and missing-runtime suites.
 2. On a matching development machine verify all 145 selected files against the pinned manifest. Validate the resource archive, private registry variants and OS exports for each architecture.

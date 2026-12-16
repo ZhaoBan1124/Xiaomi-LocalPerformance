@@ -1,6 +1,6 @@
 ﻿$owner='Xiaomi-LocalPerformance-Standalone-V2_Demo'
-$demoBuild=[version]'2.0.4.0'
-$demoRelease='V2.0.0.3'
+$demoBuild=[version]'2.0.5.0'
+$demoRelease='V2.0.0.4'
 $demoChannel='Demo'
 $demoDisplay="$demoRelease $demoChannel"
 function Read-DemoRelease([string]$Folder){
@@ -119,7 +119,7 @@ function Test-Launch([string]$Folder,[string]$Report){
  $version=[Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $Folder 'LocalPerformance.exe')).FileVersion
  if($version -ne '2.0.0.0' -and $r.buildVersion -cne $version){throw 'Preflight build version does not match.'}
  if([version]$version -ge [version]'2.0.2.0' -and ($r.releaseVersion -cne (Read-DemoRelease $Folder) -or $r.channel -cne 'Demo')){throw 'Preflight release label mismatch.'}
- if([version]$version -in @([version]'2.0.3.0',[version]'2.0.4.0')){
+ if([version]$version -in @([version]'2.0.3.0',[version]'2.0.4.0',[version]'2.0.5.0')){
   if($r.matchedFiles -ne 145 -or $r.localImportEdges -ne 451 -or $r.deployment.nativeWritesPermitted -ne $false -or $r.deployment.machineStateChanged -ne $false -or
      $r.deployment.services.Count -ne 2 -or $r.deployment.drivers.Count -ne 4 -or
      @($r.deployment.services+$r.deployment.drivers|Where-Object {$_.installation -ne 'not-authorized'}).Count -or
@@ -127,7 +127,7 @@ function Test-Launch([string]$Folder,[string]$Report){
     throw 'This build must provide its complete offline inventory and keep native deployment locked.'
   }
  }
- if([version]$version -eq [version]'2.0.4.0'){
+ if([version]$version -in @([version]'2.0.4.0',[version]'2.0.5.0')){
   $inventory=$r.deployment.serviceInventory
   if(!$inventory -or @($inventory.appIdViews).Count -ne 8 -or @($inventory.serviceStates).Count -ne 2 -or @($inventory.endpoints).Count -ne 2){
    throw 'Incomplete local service, AppID or endpoint inventory.'

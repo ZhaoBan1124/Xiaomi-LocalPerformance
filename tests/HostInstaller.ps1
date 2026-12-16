@@ -12,7 +12,7 @@ $passed=@();$negative=@()
 function Confirm-Result([bool]$Pass,[string]$Label){if(!$Pass){throw "FAILED $Label"};$script:passed+=$Label;Write-Host "pass $Label"}
 function Invoke-Setup([string]$Installer,[string]$Destination,[string[]]$More=@()){
  $p=Start-Process -FilePath $Installer -ArgumentList (@('/quiet','/noshortcut','/nostartup','/dir',('"'+$Destination+'"'))+$More) -WindowStyle Hidden -PassThru
- if(!$p.WaitForExit(240000)){throw 'Setup did not return within 90 seconds.'}
+ if(!$p.WaitForExit(240000)){throw 'Setup did not return within 240 seconds.'}
  return $p.ExitCode
 }
 function Invoke-Maintenance([string]$Op){
@@ -36,10 +36,11 @@ try{
   '1609CBB76CD02EC21F21B7DA9EE00FFCB63D5F2D7202B0587E5C76B3D1E0F792' {$priorBuild='2.0.1.0';$priorSchema=3}
   '8A85745B4FD191287BFA896AEBA16CF32A04E9CD96A6155FA90A18BD18985ED4' {$priorBuild='2.0.2.0';$priorSchema=3}
   'C4923C7C3061E8B1DBD4ECB03395EF5BD4EAF2FF8FF5EE3F905E4A31DB509F4B' {$priorBuild='2.0.3.0';$priorSchema=3}
+  '357A4C0CA63AFCCE04DD796F8E0E5558A259B9FDD3B495CB88E24DE166E9F6C7' {$priorBuild='2.0.4.0';$priorSchema=3}
   default {throw 'Use a pinned original V2 predecessor setup.'}
  }
  $meta=(Get-Item -LiteralPath $Setup).VersionInfo
- Confirm-Result ($meta.FileVersion -ceq '2.0.4.0' -and $meta.ProductVersion -ceq 'V2.0.0.3 Demo') 'setup identifies release and numeric build separately'
+ Confirm-Result ($meta.FileVersion -ceq '2.0.5.0' -and $meta.ProductVersion -ceq 'V2.0.0.4 Demo') 'setup identifies release and numeric build separately'
  . (Join-Path $PSScriptRoot '..\packaging\Upgrade.ps1')
  $pipeName='LocalPerformance.V2_Demo.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
  if([IO.Directory]::GetFiles('\\.\pipe\') -contains "\\.\pipe\$pipeName"){throw 'Existing V2 session. Do not test.'}
@@ -70,7 +71,7 @@ try{
   $current=Get-DemoProcess $target
   $active=Invoke-LocalDemoMessage $current 'status'
   $mode=Get-ResumePlan $current $target
-  Confirm-Result ($oldProcess.HasExited -and $current.Id -ne $oldProcess.Id -and $active.buildVersion -eq '2.0.4.0' -and $active.releaseVersion -ceq 'V2.0.0.3' -and $active.channel -ceq 'Demo' -and !$active.windowCreated -and !$active.browserCreated -and !$active.nativeActive -and $mode.isolated) 'controlled exit, restart and live version readback without foreground UI'
+  Confirm-Result ($oldProcess.HasExited -and $current.Id -ne $oldProcess.Id -and $active.buildVersion -eq '2.0.5.0' -and $active.releaseVersion -ceq 'V2.0.0.4' -and $active.channel -ceq 'Demo' -and !$active.windowCreated -and !$active.browserCreated -and !$active.nativeActive -and $mode.isolated) 'controlled exit, restart and live version readback without foreground UI'
  }finally{
   $running=Get-DemoProcess $target
   if($running){
@@ -82,9 +83,9 @@ try{
  $r=Current-Receipt;$backup=[string]$r.backup
  Confirm-Result ($backup -match ('^'+[regex]::Escape($target)+'\.backup-[0-9a-f]{32}$') -and (Get-FileHash -LiteralPath "$backup\.candidate-install.json").Hash -eq $before) 'prior directory preserved with its exact receipt'
  $after=Get-DemoHash '.candidate-install.json'
- Confirm-Result ($prior.schema -eq $priorSchema -and $r.schema -eq 3 -and $r.previousBuild -eq $priorBuild -and $r.buildVersion -ceq '2.0.4.0' -and $r.releaseVersion -ceq 'V2.0.0.3' -and $r.releaseChannel -ceq 'Demo' -and $r.previousReceiptHash -eq $before -and !$r.startupEnabled -and !$r.desktopShortcut) 'schema and version upgrade preserves no-shortcut and no-startup choices'
+ Confirm-Result ($prior.schema -eq $priorSchema -and $r.schema -eq 3 -and $r.previousBuild -eq $priorBuild -and $r.buildVersion -ceq '2.0.5.0' -and $r.releaseVersion -ceq 'V2.0.0.4' -and $r.releaseChannel -ceq 'Demo' -and $r.previousReceiptHash -eq $before -and !$r.startupEnabled -and !$r.desktopShortcut) 'schema and version upgrade preserves no-shortcut and no-startup choices'
  Confirm-Result ((Invoke-Setup $Setup $target) -eq 0 -and (Get-DemoHash '.candidate-install.json') -eq $after -and @(Get-ChildItem $box -Directory -Filter '*.backup-*').Count -eq 1) 'same build leaves current receipt and recovery chain intact'
- Confirm-Result ((Invoke-Setup $PreviousSetup $target) -ne 0 -and (Get-DemoHash '.candidate-install.json') -eq $after -and (Get-Item "$target\LocalPerformance.exe").VersionInfo.FileVersion -eq '2.0.4.0') 'previous EXE cannot overwrite a newer receipt'
+ Confirm-Result ((Invoke-Setup $PreviousSetup $target) -ne 0 -and (Get-DemoHash '.candidate-install.json') -eq $after -and (Get-Item "$target\LocalPerformance.exe").VersionInfo.FileVersion -eq '2.0.5.0') 'previous EXE cannot overwrite a newer receipt'
  $priorBytes=[IO.File]::ReadAllBytes("$backup\.candidate-install.json")
  try{
   [IO.File]::AppendAllText("$backup\.candidate-install.json",' ')
@@ -102,7 +103,7 @@ try{
  Confirm-Result ((Invoke-Setup $Setup $target) -eq 0) 'final EXE redeployed after rollback'
  $r=Current-Receipt;$report=Get-Content "$target\dependency-report.json" -Raw -Encoding UTF8|ConvertFrom-Json
  Confirm-Result ($report.packageIntegrity -eq 'verified' -and $report.expectedFiles -eq $report.matchedFiles -and !$report.readyForNativeFunctions -and $report.webView2Detected -and !$report.host.cleanHostProven) 'native deployment stays blocked'
- Confirm-Result ($report.releaseVersion -ceq 'V2.0.0.3' -and $report.channel -ceq 'Demo' -and $report.buildVersion -ceq '2.0.4.0') 'preflight, running program and setup release match'
+ Confirm-Result ($report.releaseVersion -ceq 'V2.0.0.4' -and $report.channel -ceq 'Demo' -and $report.buildVersion -ceq '2.0.5.0') 'preflight, running program and setup release match'
  $scan=$report.systemImports
  Confirm-Result ($scan.checkedEdges -eq 479 -and $scan.apiSetEdges -eq 440 -and ($scan.apiSetEdgesNotChecked+$scan.apiSetEdgesMissing+$scan.apiSetEdgesPresent) -eq 440 -and $scan.matchingHeaderEdges+$scan.issues.Count -eq 479) 'system PE inventory separated from API sets'
  Confirm-Result (@($scan.selectedEdges|Where-Object {$_.library -eq 'CONCRT140.dll' -and $_.architecture -eq 'x86' -and $_.kind -eq 'PE-delay-import'}).Count -eq 1 -and @($scan.selectedEdges|Where-Object {$_.library -eq 'OpenCL.dll' -and $_.architecture -eq 'x64'}).Count -eq 2 -and @($scan.selectedEdges|Where-Object {$_.library -eq 'ze_loader.dll' -and $_.architecture -eq 'x64'}).Count -eq 1) 'graphics loaders and delayed x86 runtime reported'

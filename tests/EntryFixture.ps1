@@ -61,7 +61,7 @@ Assert-Entry ((Get-FileHash $lnk).Hash -eq $shortcutDigest -and [IO.File]::ReadA
 Refresh-FixtureCatalog $stage
 [IO.File]::Delete($runFile)
 & "$stage\Install-Candidate.ps1" -InstallRoot $dir -UpgradeOnly
-Assert-Entry (![IO.File]::Exists($runFile) -and (Get-Item $fakeExe).VersionInfo.FileVersion -eq '2.0.4.0') 'startup opt-out survives version upgrade'
+Assert-Entry (![IO.File]::Exists($runFile) -and (Get-Item $fakeExe).VersionInfo.FileVersion -eq '2.0.5.0') 'startup opt-out survives version upgrade'
 Assert-Entry ((Get-FileHash $lnk).Hash -eq $shortcutDigest -and $ws.CreateShortcut($lnk).TargetPath -eq $fakeExe) 'owned desktop shortcut kept byte for byte'
 $newReceipt=Get-Content "$dir\.candidate-install.json" -Raw -Encoding UTF8|ConvertFrom-Json
 Assert-Entry ($newReceipt.previousReceiptHash -eq $previous -and !$newReceipt.startupEnabled) 'new receipt identifies original recovery version and disabled login'

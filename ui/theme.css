@@ -10,3 +10,8 @@
 
 :root[data-theme="dark"] #prompt-primary{background:#3762c7;color:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #prompt-primary{background:#3762c7;color:#fff}}
+/* The Windows reading carries no Xiaomi mode or grade. Keep its text readable
+   even at low state of charge, where it spans both sides of the fill. */
+:root .battery.system-reading{background:var(--surface);border:1px solid var(--subtle-border)}
+:root .battery.system-reading #battery-fill{background:rgba(54,209,103,.24)}
+:root[data-theme] .battery.system-reading:not(.unknown) .battery-content{color:var(--text)}

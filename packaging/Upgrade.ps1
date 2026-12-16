@@ -171,10 +171,6 @@ function Restore-DemoSession([string]$Folder,$Resume){
  if($version -ge [version]'2.0.2.0' -and ($state.releaseVersion -cne (Read-DemoRelease $Folder) -or $state.channel -cne 'Demo')){throw 'Reopened demo did not report the expected release.'}
  if($state.appVersion -cne 'V2_Demo' -or $state.nativeActive -or ($version -ge [version]'2.0.1.0' -and $state.buildVersion -cne $version.ToString())){throw 'Relaunch check failed. Reopen the V2_Demo shortcut.'}
 }
-function Confirm-DemoChange($Text,[string]$Buttons='OKCancel'){
- Add-Type -AssemblyName System.Windows.Forms
- return [string][Windows.Forms.MessageBox]::Show([string]$Text,("Xiaomi-LocalPerformance · "+$demoDisplay),[Windows.Forms.MessageBoxButtons]$Buttons,[Windows.Forms.MessageBoxIcon]::Information)
-}
 function Write-CheckResult([string]$Destination,$Plan){
  if($Destination -notmatch '^[a-zA-Z]:\\[^:*?"<>|]+\.json$' -or $Destination -match '(^|\\)\.\.?(\\|$)'){throw 'Provide a new absolute local .json report path.'}
  $path=[IO.Path]::GetFullPath($Destination)

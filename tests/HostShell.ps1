@@ -50,7 +50,7 @@ function Save-Picture([string]$Op,[string]$Leaf){
 }
 try{
  $bg=Start-LocalDemo '--background'
- Assert-Check ($bg.releaseVersion -ceq 'V2.0.0.3' -and $bg.channel -ceq 'Demo' -and $bg.buildVersion -ceq '2.0.4.0') 'running process reports Demo revision 3 and the monotonic build'
+ Assert-Check ($bg.releaseVersion -ceq 'V2.0.0.4' -and $bg.channel -ceq 'Demo' -and $bg.buildVersion -ceq '2.0.5.0') 'running process reports Demo revision 4 and the monotonic build'
  Assert-Check (!$bg.windowCreated -and !$bg.visible -and !$bg.browserCreated -and !$bg.startup) 'isolated background creates neither main window nor WebView'
  Assert-Check ($bg.modules -eq 0 -and !$bg.nativeActive -and !$bg.readyForNativeFunctions -and $bg.mode -eq -1 -and $null -eq $bg.ac -and !$bg.allowedModes.Count) 'unknown hardware is not ready'
  Assert-Check (!$bg.shortcuts.insertRegistered -and !$bg.shortcuts.fnKReady) 'inactive shortcuts do not take keys'
@@ -79,9 +79,16 @@ try{
    Start-Sleep -Milliseconds 100
   }while([DateTime]::UtcNow -lt $deadline)
   $surface=(Invoke-Demo theme-surfaces).surfaces
-  Assert-Check ($bg.isolatedData -and $browser.startupDisabled -and $browser.releaseText -like 'V2.0.0.3 Demo*') "isolated login preference disabled and correct footer $theme"
+  Assert-Check ($bg.isolatedData -and $browser.startupDisabled -and $browser.releaseText -like 'V2.0.0.4 Demo*') "isolated login preference disabled and correct footer $theme"
   Assert-Check ($browser.theme -eq $theme -and $browser.themeSetting -eq $theme -and $shell.setting -eq $theme -and $shell.effective -eq $theme -and $browser.appearanceOptionCount -eq 3) "theme $theme"
-  Assert-Check ($browser.disabledHardware -and !$browser.connected -and $browser.fill -eq '0%' -and $browser.health -eq '待确认' -and !$browser.modes.Count -and $browser.reason) "no fake battery, health or modes $theme"
+  $telemetry=(Invoke-Demo status).state
+  $system=$telemetry.systemBattery
+  if($system){
+   Assert-Check ($system.source -ceq 'Windows' -and $system.status -in 'Charging','Discharging','Idle' -and $system.percent -ge 0 -and $system.percent -le 100 -and $browser.systemSource -ceq 'Windows' -and $browser.batteryDetail -like 'Windows*' -and $browser.fill -eq ([string]$system.percent+'%') -and $browser.health -match '待确认' -and !$telemetry.nativeActive -and $null -eq $telemetry.ac -and $telemetry.batteryHealthStatus -eq -1) "separate Windows reading without native grant $theme"
+  }else{
+   Assert-Check ($browser.fill -eq '0%' -and $browser.health -eq '待确认' -and !$browser.systemSource) "unsupported battery stays unknown $theme"
+  }
+  Assert-Check ($browser.disabledHardware -and !$browser.connected -and !$browser.modes.Count -and $browser.reason) "unknown native controls stay disabled $theme"
   Assert-Check (!$browser.horizontalOverflow -and !$surface.horizontalOverflow -and $browser.scrollHeight -gt $browser.clientHeight -and $shell.menuItems -ge 3) "layout and tray structure $theme"
   Assert-Check ($browser.batteryTitleColor -eq $browser.textColor -and $browser.batteryTitleColor -ne $browser.batteryBackground) "unknown title uses foreground $theme"
   Save-Picture snapshot "web-$theme.png";Save-Picture shell-snapshot "shell-$theme.png";Save-Picture menu-snapshot "tray-$theme.png"
@@ -89,7 +96,7 @@ try{
   $hasRuntime=Test-Path -LiteralPath (Join-Path $Folder 'runtime\vendor-manifest.json')
   $view=$review.view
   $expected=if($hasRuntime){'passed'}else{'failed'}
-  Assert-Check ($review.path -eq (Join-Path $test 'component-preview.png') -and $view.status -ceq $expected -and !$view.native -and $view.height -gt 150 -and $view.height -lt 600 -and (($hasRuntime -and $view.matched -eq 145 -and $view.rows.Count -eq 9) -or (!$hasRuntime -and $view.matched -eq 0 -and $view.rows.Count -eq 3))) "real component inspection $theme"
+  Assert-Check ($review.path -eq (Join-Path $test 'component-preview.png') -and $view.status -ceq $expected -and !$view.native -and $view.height -gt 150 -and $view.height -lt 600 -and (($hasRuntime -and $view.matched -eq 145 -and $view.rows.Count -eq 10) -or (!$hasRuntime -and $view.matched -eq 0 -and $view.rows.Count -eq 3))) "real component inspection $theme"
   Copy-Item -LiteralPath $review.path -Destination (Join-Path $Evidence "components-$theme.png") -Force
   $surfaces+=[ordered]@{theme=$theme;web=$browser;shell=$shell;controls=$surface;inspection=$view}
  }

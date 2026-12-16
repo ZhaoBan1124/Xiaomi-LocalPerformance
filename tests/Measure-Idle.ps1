@@ -4,7 +4,7 @@ $ErrorActionPreference='Stop'
 $payload=[IO.Path]::GetFullPath($Folder)
 $exe=Join-Path $payload 'LocalPerformance.exe'
 if((Split-Path $payload -Leaf) -notmatch '^payload-[0-9a-f]{32}$' -or (Test-Path (Join-Path $payload 'test-data'))){throw 'New staging directory required.'}
-if((Get-Content -LiteralPath "$payload\version.txt" -Raw).Trim() -cne 'V2.0.0.3'){throw 'Wrong build.'}
+if((Get-Content -LiteralPath "$payload\version.txt" -Raw).Trim() -cne 'V2.0.0.4'){throw 'Wrong build.'}
 $manifest=Get-Content -LiteralPath "$payload\SHA256.json" -Raw -Encoding utf8|ConvertFrom-Json
 $known=($manifest|Where-Object path -eq 'LocalPerformance.exe').sha256
 if((Get-FileHash -LiteralPath $exe).Hash -ne $known){throw 'Application version mismatch.'}

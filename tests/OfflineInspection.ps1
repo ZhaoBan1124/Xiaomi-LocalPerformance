@@ -3,7 +3,7 @@ param([Parameter(Mandatory=$true)][string]$Setup,[Parameter(Mandatory=$true)][st
 $ErrorActionPreference='Stop'
 if((Test-Path $Scratch) -or ![IO.Path]::IsPathRooted($Scratch)){throw 'Pass a new isolated test root.'}
 $meta=(Get-Item -LiteralPath $Setup).VersionInfo
-if($meta.FileVersion -ne '2.0.4.0' -or $meta.ProductVersion -ne 'V2.0.0.3 Demo'){throw 'Unexpected setup image'}
+if($meta.FileVersion -ne '2.0.5.0' -or $meta.ProductVersion -ne 'V2.0.0.4 Demo'){throw 'Unexpected setup image'}
 $root=[IO.Directory]::CreateDirectory($Scratch).FullName
 $null=[IO.Directory]::CreateDirectory($Evidence)
 $temp=[IO.Directory]::CreateDirectory("$root\T").FullName
@@ -51,7 +51,7 @@ try{
  $r=Invoke-OfflineTrial 'offline' @('/inspect',('"'+$report+'"'))
  Assert-Review ($r -eq 0 -and (Test-Path -LiteralPath $report)) 'offline review created a fresh local report'
  $doc=Get-Content -LiteralPath $report -Raw -Encoding utf8|ConvertFrom-Json
- Assert-Review ($doc.releaseVersion -ceq 'V2.0.0.3' -and $doc.buildVersion -ceq '2.0.4.0') 'report matches this setup'
+ Assert-Review ($doc.releaseVersion -ceq 'V2.0.0.4' -and $doc.buildVersion -ceq '2.0.5.0') 'report matches this setup'
  Assert-Review ($doc.packageIntegrity -ceq 'verified' -and $doc.offlineInspection -ceq 'passed' -and $doc.matchedFiles -eq 145 -and $doc.localImportEdges -eq 451) 'vendor bytes and internal edge layout'
  Assert-Review ($doc.resourceInspection.mapping -eq 'data-file-only' -and $doc.resourceInspection.id -eq 109 -and $doc.resourceInspection.length -eq 241884 -and $doc.resourceInspection.sha256 -eq '41395BD0EABB97E94D2C51CA0419F59E1F6D38B5BFA0677D402261C335B84E23') 'Duilib ZIPRES mapped as data only'
  Assert-Review ($doc.executableVendorImagesObserved -eq $false -and !$doc.nativeModulesStarted -and !$doc.deploymentValidated -and !$doc.existingVendorServicesReused -and !$doc.readyForNativeFunctions) 'no executable OEM mapping or activation'

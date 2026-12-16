@@ -1,39 +1,25 @@
 **English** · [简体中文](CANDIDATE_TEST_REPORT.zh-CN.md)
 
-# V2.0.0.3 Demo acceptance scope
+# V2.0.0.4 Demo test report
 
-The external delivery report ties actual runs to an installer digest. This page defines what each environment can establish.
+**Result**　The software passed local checks. The independent Windows battery display works on the TM2409 reference. Factory hardware control still requires a supported machine without full PC Manager. The product backend remains disabled.
 
-| Environment | Coverage | Limits |
-|---|---|---|
-| Build host | 145 original file identities, versions and digests, 451 private import edges and alert resource 109 | A matching digest gives no runtime evidence. |
-| Windows 11 VM without full PC Manager | Per-user setup, UI, background mode, single instance, inspection, missing components and refusal of unsupported actions | Virtual hardware only establishes software behavior and unavailability. |
-| V2.0.0.2 separate lab | Temporary 64-bit product roots and versions, AppIDs, signed service startup and endpoint identity | This administrator-approved experiment remains separate from the application and is never deployed by setup. |
-| Supported physical computer | Native reads and writes, Fn+K and Insert, rated power, fallback, charging limits, health grades, scheduling and brightness | Standalone acceptance is incomplete. Daily V1.1.1 evidence stays separate. |
+The 2.0.5.0 build series was tested in stages. The local supplement ties each result to the corresponding binary digest and observation time. Earlier checks and final package retests are separate.
 
-## Results on 16 December 2026
+| Area | Evidence and environment | Limits |
+| --- | --- | --- |
+| Eligibility | Real SMBIOS and WMI matched REDMI Book Pro 16 2025, TM2409. Forty policy and firmware parser cases passed. | Other profiles have fixture or documentary evidence only. No physical rejection or residue test on non-Xiaomi hardware in this revision. |
+| Installation | Actual local EXE installation, upgrade, backup, rollback and uninstall in disposable locations. One-click installation and upgrade on a separate desktop. Cancellation did not create the target. | Separate shortcut and sign-in checks used temporary links and a file-backed startup value. The daily account did not receive a V2 startup entry. |
+| Application | Isolated themes, system appearance, WebView2 scrolling, tray handlers, single instance, persistence and abnormal process restart. | Hardware key events remain separate. Recovery invalidation was tested without suspending or rebooting the host. |
+| Idle | No main window or WebView created during a 120-second background observation. | No conclusion about long-term use or active native services. |
+| Battery | A source-only V2 build without the vendor runtime folder displayed power connected, on battery and reconnected automatically. Windows supplied real levels. Sixteen boundary tests passed. | PC Manager was present on the host. Unavailable estimates remain unknown. Native grades, charging writes and cutoff still need independent qualification. |
+| Factory logic | Compared 296 mode choices, 24 presentation fields, 18 APIs and nine boundaries with local factory evidence. All 28 shortcut policy checks passed. | Logic and contract evidence only. |
+| IPC | The original host and the adapter selected identical listeners on 2,259 default-ID events. All 234 previous and 78 new getter windows had destinations, with zero exact native ID pairs. 41 baseline callback checks and 33 new routing checks passed. | No setter can be confirmed on that basis. The lab did not activate the native product path. |
+| Services and drivers | Fourteen private-hive cases passed. Checked 145 original files, 17,023 private symbols and 2,923 API-set imports. | Live path use, service ownership, driver deployment and end-to-end communication on a clean supported PC remain open. |
+| AI | Original brightness and scheduling executables, models, resources and settings retained. | No independent model loading, inference or display adjustment by V2. Network requirements remain unknown. |
 
-**Software acceptance passed. Native V2 control remains disabled.** This branch provides buildable UI and inspection code. The integrated installer, vendor files, models, source logs and local measurements are excluded.
+## Earlier reference work
 
-A Windows 11 x64 VM without full Xiaomi PC Manager passed 34 installation lifecycle checks and 31 UI and background checks. Coverage included upgrade from V2.0.0.2, rollback, re-upgrade, uninstall, default setup and automatic background startup after a real sign-in. The initial sign-in process exit code was unavailable. A separate repeat exited with code 0. Unknown virtual hardware states did not count toward hardware acceptance.
+The VM software run was for V2.0.0.3. The service experiment used V2.0.0.2. The VM was not started for this revision. A V1 reference on the original installation established different eligibility on 140 W and 120 W, nine Fn+K or Insert transitions, unplug fallback, a real 80% cutoff and charging after release. With the OEM brightness feature enabled, 14 black and white transitions showed inference, target selection and panel movement. Those results establish original behavior only.
 
-### Physical OEM reference
-
-Daily V1.1.1 and the installed Xiaomi components controlled the laptop. These observations establish reference behavior only.
-
-| Item | Observation |
-| --- | --- |
-| Power and shortcuts | The original 140 W adapter qualified for Quiet, Smart and 狂暴. Windows reported AC on 120 W, but the OEM rated-power flag was 0 and the available group was 省电, 智能 and 极速. All nine Fn+K and Insert transitions had notifications and readbacks. Unplugging in 狂暴 returned the laptop to Smart. |
-| Charging | Settings at 40%, 50%, 60%, 70% and 80% read back successfully. The battery charged from 58% to 80% and recorded zero net power for 95 consecutive readings over about 287 seconds. Switching protection off on the same adapter allowed charging to 81%. Only the 80% cutoff was physically tested. The health grade came from the OEM interface. |
-| Scheduling | 100 input, request and output sequences on battery. Two smart-mode commands had closely timed WMI success messages. Independent control and performance improvement remain unverified. |
-| AI brightness | Windows adaptive brightness stayed enabled. With Xiaomi AI on, 14 same-window black and white transitions over two runs produced time-aligned model outputs, policy targets and panel changes. Bright pages settled at 66% and dark pages at 80%. With Xiaomi AI off, all 21 polls reported 80%. Another run lost focus and was excluded. |
-
-The light sensor returned its last reading. Constant physical illumination is unproven. Brightness values came from Windows panel telemetry. Exact model-file attribution, execution device and network requirements remain open. Personal brightness learning was excluded.
-
-### V2 communication limits
-
-A separate observer used 40 original user-mode files and the bridge from the installer, initializing five modules on a PC with existing OEM services. All 234 read windows had same-method callbacks with ID -1. None matched the request ID. V1 refreshes also delivered broadcasts to the idle observer. Strict matching and `DeploymentValidated=false` remain in place. A broadcast cannot confirm a successful command. Independent paths, service configuration, driver binding, response ownership, writes and fresh readback still need validation.
-
-A test of the OEM device service reported `START_PENDING` even after an endpoint appeared. Verify Windows service state, server identity and timely callbacks with matching method names and IDs independently. Unmatched responses do not establish hardware reads.
-
-[Dependencies](CANDIDATE_DEPENDENCIES.md) · [Installation and rollback](CANDIDATE_INSTALL.md)
+[Compatibility](COMPATIBILITY.md) · [Call chain](CALL_CHAIN.md) · [Dependencies](CANDIDATE_DEPENDENCIES.md) · [Installation and rollback](CANDIDATE_INSTALL.md)

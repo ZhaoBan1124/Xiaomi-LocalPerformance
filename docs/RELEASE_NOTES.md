@@ -1,13 +1,12 @@
 **English** · [简体中文](RELEASE_NOTES.zh-CN.md)
 
-# V2.0.0.3 Demo · Windows x64
+# V2.0.0.4 Demo · Windows x64
 
-Local candidate · Internal build `2.0.4.0` · 16 December 2026
+Fourth test revision, internal build 2.0.5.0. The V2_Demo installation identity and directories remain stable. Updates keep preferences and a backup.
 
-**The existing interface now reports more about the installation environment.** At the bottom of the performance page, open **组件与运行说明** and select **检查本地组件**. The panel inventories OEM files, alert resources, Windows dependencies, registered services, pipe names and driver file sets. These checks run on demand.
+- Check SMBIOS and WMI before first installation, upgrade and silent setup. Recovery and removal remain independent of brand.
+- Combine setup, upgrades, progress and completion in one window. Retain the app icon, sign-in startup and desktop shortcut. Provision WebView2 only if needed.
+- Show read-only Windows battery information on the TM2409. Native controls and Xiaomi health grades still require independent qualification.
+- Check WebView2 routing, subscriptions, cancellation, failures and module configuration. Separate state observations from confirmed requests. Extend device, driver and AppID inspection.
 
-Setup retains the `V2_Demo` identity and the existing migration, backup and recovery workflow. Use `/inspect` for a fresh machine report and `/check` to look up an upgrade target. Existing services, drivers and product settings remain outside the installer's ownership.
-
-**Independent hardware validation is incomplete.** Package integrity, a registered service or a matching pipe name cannot establish control of performance modes, charging limits, model execution or panel brightness. This local-only build registers no OEM service, installs no driver and changes no hardware protection.
-
-[Changes](../CHANGELOG.md) · [Acceptance](CANDIDATE_TEST_REPORT.md) · [Installation and rollback](CANDIDATE_INSTALL.md)
+Keep the existing daily installation. The private integrated installer deploys no privileged vendor services or drivers. See [installation and recovery](CANDIDATE_INSTALL.md) and the [test report](CANDIDATE_TEST_REPORT.md).

@@ -9,3 +9,5 @@ WPF 负责窗口、托盘、主题及生命周期。WebView2 只映射本地页�
 原适配层保留 5 个模块、资源初始化、提示去重和电源保护。请求按编号和方法处理，通知另行更新。错误读数、切换供电时的旧额定结果以及恢复前的旧状态不再作为可用数据。独立部署需要对照实际回调、原厂配置和受支持硬件进一步确认。
 
 [逐功能依赖](CANDIDATE_DEPENDENCIES.zh-CN.md) · [验收](VALIDATION.zh-CN.md)
+
+[宿主与原生调用链](CALL_CHAIN.zh-CN.md) · [安装限制](COMPATIBILITY.zh-CN.md)

@@ -16,7 +16,7 @@ namespace LocalPerformance {
   public const string Version=ReleaseIdentity.Product;
   public static string BuildVersion{get{return typeof(CandidateRuntime).Assembly.GetName().Version.ToString();}}
   const string CatalogHash="945E9E2CAF1CA98A0B0723F5DC098E7F9966188609B06BBA49E34D732A4031E1";
-  const string PlanHash="97B46F35328EA5F09F3E9A268991E220CB01FD6AB8CDF9659E4F06B27B2B6E4E";
+  const string PlanHash="C9F79C3E1E718536A1D4A571A01CA6DB276B64D3750A08909EEB7C97595974CC";
   public static string Root {get{return Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"runtime");}}
   static readonly StringComparer IgnoreCase=StringComparer.OrdinalIgnoreCase;
   static string Hash(string p){
@@ -69,6 +69,17 @@ namespace LocalPerformance {
    foreach(string key in new[]{"approved","automaticServiceRegistration","automaticDriverInstallation","reuseExistingVendorServices","writeVendorRegistry"})
     if(!object.Equals(plan[key],false))throw new InvalidDataException("Refusing unapproved operation.");
    var policy=(Map)plan["diagnosticPolicy"];
+   var transport=(Map)policy["communication"];
+   var machineRule=(Map)policy["notebookGate"];
+   using(var profile=typeof(CandidateRuntime).Assembly.GetManifestResourceStream("NotebookCatalog"))
+   using(var digest=SHA256.Create()){
+    if(profile==null||!String.Equals(BitConverter.ToString(digest.ComputeHash(profile)).Replace("-",""),(string)machineRule["sha256"],StringComparison.Ordinal))
+     throw new InvalidDataException("Notebook catalog identity mismatch.");
+   }
+   if(!Equals(transport["defaultQueryId"],-1)||!Equals(transport["allowBroadcastAck"],false)||
+      !Equals(transport["privateDeploymentVerified"],false)||!Equals(machineRule["testOverrides"],false)||
+      !((IEnumerable)transport["moduleTypes"]).Cast<object>().Select(Convert.ToInt32).SequenceEqual(new[]{3,0,17,18,21}))
+      throw new InvalidDataException("Unapproved callback policy.");
    if(!object.Equals(policy["globalChangePermitted"],false)||!object.Equals(policy["resourceMapping"],"data-file-only")||
     !object.Equals(policy["unknownData"],"retain-and-report")||!object.Equals(policy["pipeAccess"],"name-only")||
     !object.Equals(policy["supportedBoard"],"TM2409")||!object.Equals(plan["mode"],"files-only"))
@@ -125,6 +136,9 @@ namespace LocalPerformance {
    return new Map{{"conflicts",collisions},{"observationUnavailable",unknown},
     {"cleanHostProven",false},{"state",collisions.Count>0?"conflict":unknown.Count>0?"incomplete":"no-known-names"}};
   }
+  internal static bool HasWebView(){
+   try{return !String.IsNullOrWhiteSpace(CoreWebView2Environment.GetAvailableBrowserVersionString());}catch{return false;}
+  }
   public static Map Inspect(){return Inspect(true);}
   static Map Inspect(bool includeSystemFiles){
    var failures=new List<string>();int checkedFiles=0,matches=0,imports=0;
@@ -179,11 +193,9 @@ namespace LocalPerformance {
     }
    }catch(InvalidDataException ex){failures.Add(ex.Message);}
     catch(Exception ex){failures.Add("Cannot validate runtime: "+ex.GetType().Name);}
-   bool? boardMatch=null;string webview=null;
-   try{using(var query=new ManagementObjectSearcher("SELECT Product FROM Win32_BaseBoard"))
-    using(var results=query.Get())foreach(ManagementObject item in results){
-     string board=Convert.ToString(item["Product"]);if(board.Length>0)boardMatch=IgnoreCase.Equals(board,"TM2409");break;
-    }}catch{}
+   var device=NotebookGate.Inspect();
+   bool? boardMatch=device.Reference;string webview=null;
+   report["notebook"]=device.Describe();
    try{webview=CoreWebView2Environment.GetAvailableBrowserVersionString();}catch{}
    report["webView2Version"]=webview;report["webView2Detected"]=!string.IsNullOrEmpty(webview);
    report["host"]=host;report["packageIntegrity"]=failures.Count==0?"verified":"failed";
@@ -202,9 +214,9 @@ namespace LocalPerformance {
   public static string RequireNativeRuntime(){
    // The full system file inventory belongs to setup and explicit diagnostics. Avoid repeating it at every login.
    var result=Inspect(DeploymentValidated);
-   if(!Directory.Exists(Root))throw new Exception("此副本缺少原厂运行组件，仅可测试界面。");
+   if(!Directory.Exists(Root))throw new Exception("此副本缺少受管原厂组件，原生控制不可用。");
    if((string)result["packageIntegrity"]!="verified")throw new Exception("组件缺失或校验失败，请查看 --dependency-report 报告。");
-   if(!object.Equals(result["boardMatchesTarget"],true))throw new Exception("当前设备不受支持或型号未知，仅可检查应用界面和文件。");
+   if(!object.Equals(result["boardMatchesTarget"],true))throw new Exception("当前机型尚未完成独立硬件适配，仅可检查应用界面和文件。");
    if(!DeploymentValidated || !object.Equals(result["readyForNativeFunctions"],true))
     throw new Exception("原厂服务、驱动和通信路径尚未完成独立部署验证，性能、充电与 AI 暂不可用。");
    return Path.Combine(Root,"vendor","pcmanager");

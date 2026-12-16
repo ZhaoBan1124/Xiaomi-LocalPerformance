@@ -27,7 +27,11 @@ Expand-Archive -LiteralPath $archive -DestinationPath $sdk -Force
 if($LASTEXITCODE -ne 0){throw 'Native bridge build failed.'}
 $references=@('System.dll','System.Core.dll','System.Management.dll','System.Xaml.dll','System.Web.Extensions.dll','System.Drawing.dll','System.Windows.Forms.dll','WPF\WindowsBase.dll','WPF\PresentationCore.dll','WPF\PresentationFramework.dll')|ForEach-Object {'/r:'+(Join-Path $framework $_)}
 $references+=@(('/r:'+(Join-Path $sdk 'lib\net462\Microsoft.Web.WebView2.Core.dll')),('/r:'+(Join-Path $sdk 'lib\net462\Microsoft.Web.WebView2.Wpf.dll')))
-& $compiler /nologo /target:winexe /platform:x64 /optimize+ /deterministic /utf8output ('/out:'+(Join-Path $root 'build\LocalPerformance.exe')) ('/win32icon:'+(Join-Path $root 'assets\App.ico')) @references (Get-ChildItem (Join-Path $root 'src\*.cs')|ForEach-Object FullName)
+$kit=Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Windows Kits\10\UnionMetadata\10.*\Windows.winmd'
+$winmd=Get-ChildItem -Path $kit -ErrorAction SilentlyContinue|Sort-Object {[version]$_.Directory.Name} -Descending|Select-Object -First 1 -ExpandProperty FullName
+if(!$winmd){throw 'Install Windows 10 or 11 SDK with Windows.winmd.'}
+$winrt=@(('/r:'+$winmd),('/r:'+(Join-Path $framework 'System.Runtime.WindowsRuntime.dll')),('/r:'+(Join-Path $framework 'System.Runtime.InteropServices.WindowsRuntime.dll')),('/r:'+(Join-Path $framework 'System.Runtime.dll')))
+& $compiler /nologo @winrt /target:winexe /platform:x64 ('/resource:'+(Join-Path $root 'catalog\notebooks.json')+',NotebookCatalog') /optimize+ /deterministic /utf8output ('/out:'+(Join-Path $root 'build\LocalPerformance.exe')) ('/win32icon:'+(Join-Path $root 'assets\App.ico')) @references (Get-ChildItem (Join-Path $root 'src\*.cs')|ForEach-Object FullName)
 if($LASTEXITCODE -ne 0){throw 'Managed application build failed.'}
 foreach($file in @('lib\net462\Microsoft.Web.WebView2.Core.dll','lib\net462\Microsoft.Web.WebView2.Wpf.dll','runtimes\win-x64\native\WebView2Loader.dll')){Copy-Item -LiteralPath (Join-Path $sdk $file) -Destination (Join-Path $root 'build') -Force}
 Copy-Item -LiteralPath (Join-Path $root 'assets\App.ico') -Destination (Join-Path $root 'build\App.ico') -Force

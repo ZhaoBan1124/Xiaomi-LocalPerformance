@@ -166,11 +166,11 @@
     "AppData, ProgramData and registry backups"
   ],
   "blockingReasons": [
-    "No active service or driver qualification is included in this build. The V2.0.0.2 VM observations are specific to that older setup and a separate temporary tool.",
-    "An InstallPath readback does not show which path an OEM process actually used. A service object, a pending service and a verified IPC reply have different meanings.",
-    "The application cannot own existing system services or load privileged components from its per-user directory.",
-    "Driver package completeness, policy, binding and hardware qualification are separate. This build installs no drivers.",
-    "Independent control, model use, inference and actual hardware effects remain unverified."
+    "V2.0.0.4 resolves the OEM default-ID route to observers only. The read-only client has not observed authenticated, paired native command responses.",
+    "A matching InstallPath or AppID in an isolated hive does not establish which registration the OEM process opened.",
+    "Global service ownership, post-install update and rollback of privileged binaries remain unverified. Per-user files must never be registered for LocalSystem.",
+    "File identity, a catalog signature, driver store presence, a running driver and an actual device binding are separate observations.",
+    "No supported laptop without a pre-existing OEM installation was available for independent sensor, service, model and hardware qualification."
   ],
   "diagnosticPolicy": {
     "supportedBoard": "TM2409",
@@ -199,7 +199,50 @@
       "reuseExisting": false
     },
     "serviceAccess": "query-status-only",
-    "pipeConnection": "never"
+    "pipeConnection": "never",
+    "notebookGate": {
+      "catalog": "catalog/notebooks.json",
+      "sha256": "6B303396350138A8FB7004DB791E70075CD2C3BAE1ACFE9ACC9A7C8E1B2F43BD",
+      "requiredFor": [
+        "install",
+        "upgrade",
+        "quiet",
+        "check"
+      ],
+      "recoveryRequiresBrand": false,
+      "testOverrides": false
+    },
+    "communication": {
+      "defaultQueryId": -1,
+      "defaultDelivery": "listener-observation-only",
+      "directedReply": "exact-method-and-signed-int64",
+      "commandRequiresNativeReadback": true,
+      "allowBroadcastAck": false,
+      "moduleTypes": [
+        3,
+        0,
+        17,
+        18,
+        21
+      ],
+      "factoryConfiguration": [
+        3,
+        18
+      ],
+      "privateDeploymentVerified": false
+    },
+    "passiveBattery": {
+      "source": "Windows battery report, power line and OS-provided remaining discharge time",
+      "referenceBoard": "TM2409",
+      "activeWhen": "visible window only",
+      "canGrantHardwareMode": false,
+      "canInferHealthGrade": false
+    },
+    "brightness": {
+      "implementation": "original-MiAIBrightness-only",
+      "replacementAlgorithm": false,
+      "profileImport": false
+    }
   },
   "conditionalDependencies": [
     {

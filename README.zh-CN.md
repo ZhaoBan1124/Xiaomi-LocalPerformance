@@ -1,40 +1,29 @@
 <div align="center">
   <img src="assets/App.png" width="112" height="112" alt="Xiaomi-LocalPerformance" />
-  <h1>Xiaomi-LocalPerformance · V2.0.0.3 Demo</h1>
-  <p>第三版 · 测试分支 · Windows x64 · 内部构建 2.0.4.0</p>
+  <h1>Xiaomi-LocalPerformance · V2.0.0.4 Demo</h1>
+  <p>第四版 · 测试分支 · Windows x64 · 内部构建 2.0.5.0</p>
   <p>
     <a href="README.md"><img src="assets/language-en.svg" height="32" alt="English" /></a>
     <a href="README.zh-CN.md"><img src="assets/language-zh-CN.svg" height="32" alt="简体中文" /></a>
   </p>
 </div>
 
-**Demo 测试分支只提供源码。** 请按[构建说明](docs/BUILD.zh-CN.md)编译。无需完整管家即可检查缺失提示和界面。含原厂文件的安装器仅供本地验证。查看[软件验收、实机对照和通信限制](docs/CANDIDATE_TEST_REPORT.zh-CN.md)。
 
-本项目提取并复用了小米电脑管家的关键功能与原厂组件，沿用现有的本地窗口、原生滚动性能页、托盘和快捷键设置。**本轮可独立检查组件和试用界面，原生性能、电池控制与 AI 仍待独立部署验收。** 日用硬件控制请继续使用 [V1.1.1 正式版](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases/latest)及匹配的小米环境。
+本项目提取并复用了小米电脑管家的关键功能与原厂组件，保留原有窗口、WebView2 原生滚动、托盘和快捷键设置。本分支提供 **V2.0.0.4 Demo 测试源码**。只有在有权使用匹配原件的本地环境中，才能生成含原厂组件的单个安装包。仓库不分发这些文件。
 
-## 本版的使用范围
+## 本版能做什么
 
-- 在性能页下方打开 **组件与运行说明**，点击 **检查本地组件**。可看到实际匹配的原件数量、提示资源、系统依赖、现有原厂环境和后端状态。新版还列出服务和 AppID 数量、同名管道与驱动文件组。检查不会连接原厂管道或启动服务。
-- 升级流程沿用 V2_Demo 产品标识，覆盖 V2.0.0.2、V2.0.0.1 和旧版 2.0.1.0、2.0.0.0 的安装记录。原位更新会保留设置和原备份。V1.1.1 及 1.2.0-candidate.1 使用独立目录，首次安装 V2 可选迁移主题与 Insert 偏好。
-- 使用浅色、深色和跟随系统。左键切换托盘窗口，右键打开菜单。关闭窗口后驻留后台。原生功能未就绪时不接管快捷键，电池与可用档位保持未知。
+- 安装器在解包前核对小米或 Redmi 笔记本身份。识别明确但未完成适配的机型会收到提示。查看[机型清单](docs/COMPATIBILITY.zh-CN.md)。
+- 在已核验的 TM2409 上，不带原厂运行目录的应用也能显示来自 Windows 的电量、充放电状态和可用容量比。离电时间仅在系统提供估计时显示，健康等级仍需原厂接口。
+- 继续使用现有深浅色主题、原生滚动和单实例托盘。关闭窗口留在后台。可保存 Insert 偏好，硬件控制未开放时不注册切档快捷键。
+- 在“组件与运行说明”中可核对文件、系统依赖、服务、AppID、管道名称和驱动文件。检查程序不会接管现有小米服务。
 
-## 本地试用
+**原生性能切换、养护写入、AI 调度和原厂 AI 亮度尚未通过独立验收。** 新版按原厂机制分发状态消息，仍要求可归属的指令应答与独立读回。不会把共享广播算成操作成功。日常硬件控制可继续使用 [V1.1.1](https://github.com/ZhaoBan1124/Xiaomi-LocalPerformance/releases/tag/v1.1.1) 和匹配的原厂环境。
 
-运行环境为 Windows x64、.NET Framework 4.8、Windows PowerShell 5.1 和 WebView2 Runtime。安装器使用当前用户权限，标准安装默认创建独立桌面快捷方式和登录后台项。没有原厂运行目录的源码版也能检查界面与缺失提示。
+## 使用与更新
 
-如需先核验本地安装包，可在其所在目录执行下列 PowerShell 命令。请使用新的报告文件名。
+Windows x64，.NET Framework 4.8，Windows PowerShell 5.1 和 WebView2。从[源码构建](docs/BUILD.zh-CN.md)可直接测试界面。已在本地取得集成包的用户运行 `Xiaomi-LocalPerformance-V2.0.0.4-Demo-Setup.exe`。安装器使用普通用户权限，显示设备检查结果，支持安装、升级和完成后启动。默认添加桌面图标与后台登录项。缺少 WebView2 时才使用微软引导程序，需要网络。
 
-~~~powershell
-$setup = (Resolve-Path '.\Xiaomi-LocalPerformance-V2.0.0.3-Demo-Setup.exe').Path
-$report = Join-Path $env:TEMP ('LP-review-' + [guid]::NewGuid() + '.json')
-Start-Process -FilePath $setup -ArgumentList @('/inspect',('"'+$report+'"')) -Wait -PassThru
-Get-Content -LiteralPath $report -Raw -Encoding UTF8
-~~~
+版本号的第四位是测试轮次，0 为正式版。当前内部构建为 `2.0.5.0`，产品标识仍为 `V2_Demo`。支持从旧版升级、保留设置、备份与回滚。不要用 Demo 覆盖日用版。
 
-`/inspect` 校验包和本机依赖，`/check` 只判断目标安装及升级状态。报告中的文件匹配不表示硬件可用。缺少组件、权限不够或依赖不完整时应按报告分项判断。
-
-## 交付边界
-
-第四位 3 表示第三版 Demo，安装器按内部构建号递增。一个安装包内同时含中英文说明。源码 ZIP 不含 145 个原厂文件、模型、个人配置或日志。原厂文件公开分发条件未确认，集成 EXE 仅留本地。应用安装器不注册系统服务或安装驱动，不借用已有服务，不改原厂版本、供电、温控或固件保护。
-
-[本轮说明](docs/RELEASE_NOTES.zh-CN.md) · [安装、升级与回滚](docs/CANDIDATE_INSTALL.zh-CN.md) · [逐功能依赖](docs/CANDIDATE_DEPENDENCIES.zh-CN.md) · [验收范围](docs/CANDIDATE_TEST_REPORT.zh-CN.md) · [构建](docs/BUILD.zh-CN.md) · [更新说明](CHANGELOG.zh-CN.md) · [组件清单](docs/COMPONENTS.csv) · [第三方说明](THIRD_PARTY_NOTICES.zh-CN.md)
+[安装与回滚](docs/CANDIDATE_INSTALL.zh-CN.md) · [发布说明](docs/RELEASE_NOTES.zh-CN.md) · [调用链](docs/CALL_CHAIN.zh-CN.md) · [依赖](docs/CANDIDATE_DEPENDENCIES.zh-CN.md) · [清单](docs/COMPONENTS.csv) · [测试报告](docs/CANDIDATE_TEST_REPORT.zh-CN.md) · [更新记录](CHANGELOG.zh-CN.md) · [第三方说明](THIRD_PARTY_NOTICES.zh-CN.md)

@@ -9,3 +9,5 @@ WPF manages the shell, tray, theme and lifecycle. WebView2 maps the local page w
 The adapter retains five modules, original resource initialization, duplicate suppression and power safeguards. Queries match IDs and method names. Notifications are handled separately. Failed readings, stale power checks and pre-resume state are invalidated. Native callbacks, factory settings and real hardware require separate observations.
 
 [Dependencies](CANDIDATE_DEPENDENCIES.md) · [Validation](VALIDATION.md)
+
+[Host and native call chain](CALL_CHAIN.md) · [Setup policy](COMPATIBILITY.md)

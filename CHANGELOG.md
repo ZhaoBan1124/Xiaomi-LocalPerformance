@@ -1,6 +1,14 @@
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
-# V2.0.0.3 Demo · 16 December 2026
+# V2.0.0.4 Demo · 2026-12-16
+
+Fourth test revision · 2.0.5.0
+
+Added notebook eligibility, a consolidated setup UI and EXE maintenance. Added read-only Windows battery data on TM2409. Implemented OEM callback routing and failure delivery while keeping strict write and activation checks.
+
+[Release notes](docs/RELEASE_NOTES.md)
+
+## V2.0.0.3 Demo · 16 December 2026
 
 - Kept the `V2_Demo` identity and advanced the internal build to `2.0.4.0`. Retained legacy receipt handling and added the previous `2.0.3.0` build to upgrade coverage.
 - Added service state, AppID, pipe-name and driver file-set information to the existing component panel. Startup in progress and unavailable status are separate from a running service.

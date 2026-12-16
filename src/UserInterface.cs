@@ -16,6 +16,7 @@ using System.Windows.Threading;
 using Forms=System.Windows.Forms;
 namespace LocalPerformance {
  public sealed partial class MainWindow:Window {
+  readonly SystemBattery systemBattery;
   readonly DispatcherTimer timer=new DispatcherTimer(DispatcherPriority.Background);
   readonly Button performanceNav=new Button(),fanNav=new Button();readonly BrowserPanel browser;ContextMenu openMenu;Window infoDialog;
   static readonly Brush Ink=B("#282C35"),Muted=B("#9399A5"),Blue=B("#4D7CFE");
@@ -45,7 +46,9 @@ namespace LocalPerformance {
    Appearance.Changed+=AppearanceChanged;Appearance.Start();SourceInitialized+=(s,e)=>{Appearance.ApplyFrame(this);HwndSource.FromHwnd(new WindowInteropHelper(this).Handle).AddHook(ThemeWindowMessage);};InstallToolTipStyle();ApplyAppearance();
    Closing+=(s,e)=>{if(!Program.exiting){e.Cancel=true;Hide();}};
    Program.Control.Hw.Changed+=QueueUpdate;Program.Control.Hw.NativePowerChanged+=PowerChanged;Program.Control.Hw.NativePromptClosed+=CloseNativePrompt;
-   IsVisibleChanged+=async(s,e)=>{visibleFlag=IsVisible;SetMonitorInterval();await browser.SetVisible(IsVisible);if(IsVisible){UpdateState();await Refresh();}};
+   systemBattery=new SystemBattery(Dispatcher,QueueUpdate);
+   StateChanged+=(s,e)=>systemBattery.Visible(IsVisible&&WindowState!=WindowState.Minimized&&!Program.Control.Hw.NativeActive);
+   IsVisibleChanged+=async(s,e)=>{visibleFlag=IsVisible;systemBattery.Visible(IsVisible&&WindowState!=WindowState.Minimized&&!Program.Control.Hw.NativeActive);SetMonitorInterval();await browser.SetVisible(IsVisible);if(IsVisible){UpdateState();await Refresh();}};
    timer.Tick+=async(s,e)=>{await Refresh();};SetMonitorInterval();ShowPerformance();UpdateState();
   }
   void SetupNav(Button nav,string label,string geometry,Action action){var content=new StackPanel();if(geometry!=null)content.Children.Add(new System.Windows.Shapes.Path{Data=Geometry.Parse(geometry),Fill=Blue,Width=24,Height=24,Stretch=Stretch.Uniform,HorizontalAlignment=HorizontalAlignment.Center});else {var fanIcon=new Grid{Width=26,Height=26};for(int a=0;a<3;a++)fanIcon.Children.Add(new System.Windows.Shapes.Path{Data=Geometry.Parse("M13 12 C6 12 4 8 6 5 C8 1 13 3 14 7 C14 9 14 11 13 12 Z"),Fill=Blue,RenderTransform=new RotateTransform(a*120,13,13)});fanIcon.Children.Add(new System.Windows.Shapes.Ellipse{Width=5,Height=5,Fill=Blue,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center});content.Children.Add(fanIcon);}var name=T(label,12,Blue);name.TextAlignment=TextAlignment.Center;name.Margin=new Thickness(0,10,0,0);content.Children.Add(name);ApplyAccent(content);nav.Content=content;nav.Margin=new Thickness(7,6,7,6);nav.Height=92;nav.Background=Brushes.Transparent;nav.BorderThickness=new Thickness(0);nav.BorderBrush=Brushes.Transparent;nav.Template=NavigationButton();nav.Cursor=Cursors.Hand;nav.Click+=(s,e)=>action();}
@@ -68,7 +71,7 @@ namespace LocalPerformance {
   void CloseNativePrompt(){if(!Dispatcher.HasShutdownStarted)Dispatcher.BeginInvoke(new Action(()=>{promptKind="";UpdateState();}));}
   void SetMonitorInterval(){timer.Interval=TimeSpan.FromSeconds(IsVisible?15:60);}
   public void StartMonitoring(){if(Program.Control.Hw.NativeActive)timer.Start();}
-  public void StopMonitoring(){Appearance.Changed-=AppearanceChanged;Appearance.Stop();timer.Stop();Program.Control.Hw.NativePowerChanged-=PowerChanged;Program.Control.Hw.NativePromptClosed-=CloseNativePrompt;browser.Dispose();}
+  public void StopMonitoring(){systemBattery.Dispose();Appearance.Changed-=AppearanceChanged;Appearance.Stop();timer.Stop();Program.Control.Hw.NativePowerChanged-=PowerChanged;Program.Control.Hw.NativePromptClosed-=CloseNativePrompt;browser.Dispose();}
   public async Task ApplyBrowserAction(string action,int value){
    BrowserActionCount++;
    if(action=="theme"){try{Appearance.Set(value);}catch(Exception ex){ShowMessage("外观设置保存失败："+ex.Message,true);}return;}
@@ -139,6 +142,10 @@ namespace LocalPerformance {
   static void ApplyAccent(UIElement element){var shape=element as System.Windows.Shapes.Shape;if(shape!=null)Appearance.Link(shape,System.Windows.Shapes.Shape.FillProperty,"Accent");var panel=element as Panel;if(panel!=null)foreach(UIElement child in panel.Children)ApplyAccent(child);}
   void InstallToolTipStyle(){Resources[typeof(ToolTip)]=(Style)Parse("<Style"+Ns+" TargetType='ToolTip'><Setter Property='Background' Value='{DynamicResource ThemeSurface}'/><Setter Property='Foreground' Value='{DynamicResource ThemeInk}'/><Setter Property='BorderBrush' Value='{DynamicResource ThemeBorder}'/><Setter Property='Padding' Value='11,7'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='ToolTip'><Border Background='{TemplateBinding Background}' BorderBrush='{TemplateBinding BorderBrush}' BorderThickness='1' CornerRadius='7' Padding='{TemplateBinding Padding}'><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter></Style>");}
   IntPtr ThemeWindowMessage(IntPtr handle,int message,IntPtr wParam,IntPtr lParam,ref bool handled){if(message==0x1A||message==0x31A)Appearance.RefreshSystem();
+   if(message==0x218&&!Program.Control.Hw.NativeActive&&systemBattery!=null){
+    if(wParam.ToInt32()==18||wParam.ToInt32()==7)systemBattery.Resume();
+    else if(wParam.ToInt32()==10)systemBattery.Sample();
+   }
    if(message==0x218&&wParam.ToInt32()==10&&Program.Control.Hw.NativeActive){
     var line=Forms.SystemInformation.PowerStatus.PowerLineStatus;
     if(line!=Forms.PowerLineStatus.Unknown)Program.Control.Hw.ObservePowerEdge(line==Forms.PowerLineStatus.Online);

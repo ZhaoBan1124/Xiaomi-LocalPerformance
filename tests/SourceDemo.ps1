@@ -13,8 +13,8 @@ function Confirm-Source([bool]$condition,[string]$label) {
 if(!(Test-Path -LiteralPath $app)){throw 'Run build.ps1 first.'}
 if(Test-Path -LiteralPath (Join-Path $root 'runtime')){throw 'This test requires a source build with no runtime directory.'}
 $meta=(Get-Item -LiteralPath $app).VersionInfo
-Confirm-Source ($public -ceq 'V2.0.0.3' -and $meta.ProductVersion -ceq "$public Demo") 'public name and application resource'
-Confirm-Source ($meta.FileVersion -ceq '2.0.4.0' -and [version]$meta.FileVersion -gt [version]'2.0.2.0') 'internal update ordering'
+Confirm-Source ($public -ceq 'V2.0.0.4' -and $meta.ProductVersion -ceq "$public Demo") 'public name and application resource'
+Confirm-Source ($meta.FileVersion -ceq '2.0.5.0' -and [version]$meta.FileVersion -gt [version]'2.0.2.0') 'internal update ordering'
 Confirm-Source ($meta.ProductName -ceq 'Xiaomi-LocalPerformance V2_Demo') 'stable product identity'
 $dir=Join-Path $project ('artifacts\source-check-'+[Guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($dir)|Out-Null

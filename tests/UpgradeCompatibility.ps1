@@ -74,8 +74,8 @@ try{
  $files=@(Get-ChildItem -LiteralPath $v2Prefs -Force -File|ForEach-Object Name)
  Confirm-Upgrade ($prefs.mode -ceq 'system' -and $hk.insertEnabled -eq 1 -and $prefs.schema -eq 1 -and $hk.schema -eq 1 -and !$prefs.ignored -and !$hk.other -and $files.Count -eq 3 -and 'install-location.json' -in $files) 'rewrite only the two approved fields, excluding logs, prior states, preferences and unknown keys'
  $second=Get-Snapshot 'remembered' ''
- Confirm-Upgrade ($second.releaseVersion -ceq 'V2.0.0.3' -and $second.installedRelease -ceq $second.releaseVersion -and $second.channel -ceq 'Demo') 'read-only report distinguishes current release and installed build'
- Confirm-Upgrade ($second.installed -and $second.installedBuild -eq '2.0.4.0' -and $second.action -eq 'current' -and !$second.explicitTarget -and $second.location -eq 'custom' -and $second.installReceiptChecked) 'custom install rediscovered without an explicit directory'
+ Confirm-Upgrade ($second.releaseVersion -ceq 'V2.0.0.4' -and $second.installedRelease -ceq $second.releaseVersion -and $second.channel -ceq 'Demo') 'read-only report distinguishes current release and installed build'
+ Confirm-Upgrade ($second.installed -and $second.installedBuild -eq '2.0.5.0' -and $second.action -eq 'current' -and !$second.explicitTarget -and $second.location -eq 'custom' -and $second.installReceiptChecked) 'custom install rediscovered without an explicit directory'
  $prefHash=(Get-PreferencesHash $v2Prefs) -join '/'
  $prior=(Get-FileHash "$target\.candidate-install.json").Hash
  Confirm-Upgrade ((Invoke-Trial @('/upgrade','/noshortcut','/nostartup')) -eq 0 -and $prior -eq (Get-FileHash "$target\.candidate-install.json").Hash -and ((Get-PreferencesHash $v2Prefs) -join '/') -eq $prefHash) 'current installation left intact by auto-discovered quiet upgrade'
@@ -84,13 +84,13 @@ try{
   $bad=Get-Content "$target\.candidate-install.json" -Encoding UTF8 -Raw |ConvertFrom-Json
   $bad.buildVersion='3.0.0.0'
   $bad|ConvertTo-Json -Depth 9|Set-Content "$target\.candidate-install.json" -Encoding UTF8
-  Confirm-Upgrade ((Start-InstallFixture $target @('/upgrade')) -ne 0 -and (Get-Item "$target\LocalPerformance.exe").VersionInfo.FileVersion -eq '2.0.4.0') 'version mismatch between receipt and real PE is rejected'
+  Confirm-Upgrade ((Start-InstallFixture $target @('/upgrade')) -ne 0 -and (Get-Item "$target\LocalPerformance.exe").VersionInfo.FileVersion -eq '2.0.5.0') 'version mismatch between receipt and real PE is rejected'
  }finally{[IO.File]::WriteAllBytes("$target\.candidate-install.json",$metadata)}
  try{
   $wrong=Get-Content "$target\.candidate-install.json" -Encoding UTF8 -Raw |ConvertFrom-Json
   $wrong.releaseVersion='V2.0.0.0'
   $wrong|ConvertTo-Json -Depth 9|Set-Content "$target\.candidate-install.json" -Encoding UTF8
-  Confirm-Upgrade ((Start-InstallFixture $target @('/upgrade')) -ne 0 -and (Get-Item "$target\LocalPerformance.exe").VersionInfo.ProductVersion -ceq 'V2.0.0.3 Demo') 'changed release name cannot bypass receipt verification'
+  Confirm-Upgrade ((Start-InstallFixture $target @('/upgrade')) -ne 0 -and (Get-Item "$target\LocalPerformance.exe").VersionInfo.ProductVersion -ceq 'V2.0.0.4 Demo') 'changed release name cannot bypass receipt verification'
  }finally{[IO.File]::WriteAllBytes("$target\.candidate-install.json",$metadata)}
  Confirm-Upgrade ((Start-InstallFixture $target @('/importcandidate')) -ne 0 -and ((Get-PreferencesHash $v2Prefs) -join '/') -eq $prefHash) 'existing V2 cannot be overwritten by a legacy import'
  Remove-TestInstallation $target

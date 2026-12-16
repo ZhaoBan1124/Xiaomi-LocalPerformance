@@ -61,8 +61,15 @@ namespace LocalPerformance {
     default:return "unavailable";
    }
   }
+  internal static string DriverState(string name){
+   if(!DriverInventory.KnownName(name))throw new InvalidDataException("Unexpected driver.");
+   return QueryState(name);
+  }
   static string InspectScm(string name){
    if(!Ids.ContainsKey(name))throw new InvalidDataException("Unexpected service.");
+   return QueryState(name);
+  }
+  static string QueryState(string name){
    IntPtr scm=IntPtr.Zero,svc=IntPtr.Zero;
    try{
     scm=OpenSCManagerW(null,null,Connect);

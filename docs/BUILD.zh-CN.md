@@ -1,6 +1,6 @@
 [English](BUILD.md) · **简体中文**
 
-# 重新构建 V2.0.0.3 Demo
+# 重新构建 V2.0.0.4 Demo
 
 需要 Windows x64、Visual Studio C++ 桌面工具、Windows SDK、.NET Framework 4.8 编译工具、Windows PowerShell 5.1 和 WebView2 Runtime。独立复核另用 Python 3.12 以上及 Node.js。WebView2 SDK 归档由 SHA-256 固定，可预先放在 `packages`。
 
@@ -14,6 +14,10 @@
 ~~~
 
 仅在有权使用且版本匹配的开发机上，使用原厂文件准备受管运行目录和本地安装器。
+
+准备集成包时，先核对[微软官方 WebView2 部署说明](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution)。将审核通过的 Evergreen Bootstrapper 放在 packages\MicrosoftEdgeWebview2Setup.exe。构建要求 Microsoft Corporation 有效签名及固定摘要。只有版本一致时才可用。上游更新后须重新审查依赖和安装逻辑，不要取消校验。源码应用单独构建不需要此 EXE。
+
+SHA-256 · AA0D34BC63AE42C4F6164C2EE6ECFDF573004A2D073234EF23394A8D8ADA2577
 
 ~~~powershell
 .\tools\Prepare-LocalRuntime.ps1

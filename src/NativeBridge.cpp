@@ -14,8 +14,18 @@
 #pragma comment(lib,"user32.lib")
 
 // ABI verified against SvrCModuleClrWrapper.Execute: destructor at slot 0,
-// Execute(const std::string&, int64) at slot 1. This adapter only creates the
-// core, performance, OsTurbo, AI brightness and display modules (0,18,17,21,3).
+// Execute(const std::string&, int64) at slot 1. The relative order below is
+// the five selected entries of ModuleController.CreateSvrCModule in 5.8.1.140.
+// That wrapper passes stack configurations for type 3 and type 18. It writes
+// a zero at byte 8 after construction of the original x64 IConfig subobject.
+// The byte is opaque. It is fixed at the value supplied by the OEM host.
+namespace sc {
+    class IConfig { public: virtual ~IConfig() = default; };
+    struct DisplaySettingModuleConfig : IConfig { unsigned char hostValue = 0; };
+    struct PerformanceModuleConfig : IConfig { unsigned char hostValue = 0; };
+}
+static_assert(sizeof(sc::IConfig)==8 && sizeof(sc::DisplaySettingModuleConfig)==16 &&
+              sizeof(sc::PerformanceModuleConfig)==16, "Unexpected factory configuration ABI");
 typedef void (__stdcall *Reply)(const char*,const char*,long long);
 static Reply reply=nullptr;
 class Callback {
@@ -24,8 +34,19 @@ public:
     virtual void Success(const std::string& name,const std::string& json,long long id) {
         if(reply) reply(name.c_str(),json.c_str(),id);
     }
-    // Non-query notifications are deliberately ignored by this adapter.
-    virtual void Ignore2() {}
+    // The verified wrapper vftable maps slot 2 to OnFailureCallback(method,
+    // error_code,error_msg,query_id). Preserve the ID and code only. A message
+    // may carry private content and must never be treated as a success envelope.
+    virtual void Failure(const std::string& name,int code,const std::string&,long long id) {
+        try {
+            if (!reply || name.empty() || name.size()>120 ||
+                name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")!=std::string::npos) return;
+            const std::string tag="bridge_failure:"+name;
+            const std::string number=std::to_string(code);
+            reply(tag.c_str(),number.c_str(),id);
+        } catch(...) {}
+    }
+    // Cookie and unrelated popup notifications stay outside this feature set.
     virtual void Ignore3() {}
     virtual void Ignore4() {}
     virtual void Ignore5() {}
@@ -128,9 +149,15 @@ extern "C" __declspec(dllexport) int __stdcall BridgeStart(const wchar_t* path,R
     typedef void (__cdecl *InitLog)(std::wstring&,bool,unsigned,unsigned,unsigned);
     auto initLog=(InitLog)GetProcAddress(vendor,"?InitLog@ModuleFactory@sc@@SAXAEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_NKKK@Z");
     if(initLog) { wchar_t local[MAX_PATH];GetEnvironmentVariableW(L"LOCALAPPDATA",local,MAX_PATH);std::wstring folder=std::wstring(local)+L"\\LocalPerformance-V2_Demo";CreateDirectoryW(folder.c_str(),nullptr);folder+=L"\\logs";CreateDirectoryW(folder.c_str(),nullptr);std::wstring file=folder+L"\\hardware.log";initLog(file,false,1048576,2,8); }
-    for(int type : {0,18,17,21,3}) {
+    sc::DisplaySettingModuleConfig display;
+    sc::PerformanceModuleConfig performance;
+    if(reinterpret_cast<const unsigned char*>(&display.hostValue)-reinterpret_cast<const unsigned char*>(&display)!=8 ||
+       reinterpret_cast<const unsigned char*>(&performance.hostValue)-reinterpret_cast<const unsigned char*>(&performance)!=8) return -10003;
+    for(int type : {3,0,17,18,21}) {
         try {
-            void* m=create(type,&callback,nullptr);
+            sc::IConfig* config = type==3 ? static_cast<sc::IConfig*>(&display) :
+                                    type==18 ? static_cast<sc::IConfig*>(&performance) : nullptr;
+            void* m=create(type,&callback,config);
             if(m) modules.push_back(m);
         } catch(const std::exception& e) {
             if(reply) reply("bridge_error",e.what(),type);

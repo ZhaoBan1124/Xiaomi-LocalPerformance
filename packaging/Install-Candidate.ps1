@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()]
 param(
  [string]$InstallRoot,[switch]$NoShortcut,[switch]$NoStartup,[switch]$UpgradeOnly,
- [switch]$Restart,[switch]$Interactive,[switch]$Remember,
+ [switch]$Restart,[switch]$Remember,[ValidatePattern('^[0-9A-F]{64}$')][string]$ExpectedPlan,
  [ValidateSet('ask','none','v1','candidate')][string]$ImportSettings='ask',
  [string]$CheckOnly
 )
@@ -9,8 +9,39 @@ $ErrorActionPreference='Stop'
 if([Console]::IsOutputRedirected){[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)}
 . (Join-Path $PSScriptRoot 'Ownership.ps1')
 . (Join-Path $PSScriptRoot 'Upgrade.ps1')
-$lock=Enter-DemoMaintenance
+function Assert-Notebook {
+ # Only the application packaged with this exact build evaluates the machine.
+ # No model strings, test providers or overrides are accepted by the installer.
+ $exe=Join-Path $PSScriptRoot 'LocalPerformance.exe'
+ Assert-PlainPath $exe
+ $row=@(Read-Catalog $PSScriptRoot|Where-Object {$_.path -ceq 'LocalPerformance.exe'})
+ if($row.Count -ne 1 -or (Get-OwnedHash $exe) -cne $row[0].sha256){throw 'Application identity mismatch.'}
+ $child=Start-Process -FilePath $exe -WorkingDirectory $PSScriptRoot -ArgumentList '--check-notebook' -PassThru -WindowStyle Hidden -Wait
+ if($child.ExitCode -ne 0){throw '当前设备不受支持，本应用仅适用于小米及 Redmi 笔记本电脑。'}
+}
+function Assert-Browser {
+ $app=Join-Path $PSScriptRoot 'LocalPerformance.exe'
+ $probe=Start-Process -FilePath $app -WorkingDirectory $PSScriptRoot -ArgumentList '--check-webview' -PassThru -WindowStyle Hidden -Wait
+ if($probe.ExitCode -eq 0){return}
+ if($probe.ExitCode -ne 51){throw '无法检查 WebView2。'}
+ $boot=Join-Path $PSScriptRoot 'WebView2Bootstrapper.exe'
+ Assert-PlainPath $boot
+ if(![IO.File]::Exists($boot) -or (Get-OwnedHash $boot) -cne 'AA0D34BC63AE42C4F6164C2EE6ECFDF573004A2D073234EF23394A8D8ADA2577'){throw '请安装 Microsoft Edge WebView2 运行时，或使用完整安装程序。'}
+ $sig=Get-AuthenticodeSignature -FilePath $boot
+ if($sig.Status -ne 'Valid' -or $sig.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName,$false) -cne 'Microsoft Corporation'){throw 'WebView2 安装程序签名未通过验证。'}
+ if(([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){throw '请用普通用户权限重新运行，以安装 WebView2。'}
+ $helper=Start-Process -FilePath $boot -WorkingDirectory $PSScriptRoot -ArgumentList @('/silent','/install') -PassThru -WindowStyle Hidden -Wait
+ $probe=Start-Process -FilePath $app -WorkingDirectory $PSScriptRoot -ArgumentList '--check-webview' -PassThru -WindowStyle Hidden -Wait
+ if($probe.ExitCode -ne 0){throw '未能安装 WebView2，请连接网络或先安装微软离线运行时。'}
+}
+function Get-SetupSnapshot([string]$Text){
+ $sha=[Security.Cryptography.SHA256]::Create()
+ try{[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($Text))).Replace('-','')}finally{$sha.Dispose()}
+}
+$lock=$null
 try{
+ Assert-Notebook
+ $lock=Enter-DemoMaintenance
  $target=Resolve-DemoTarget $InstallRoot
  if($target -match '\.(?:backup|failed|stage)-[0-9a-f]{32}(?:\\|$)'){throw 'Do not install into a recovery or staging directory.'}
  $parent=Split-Path $target -Parent
@@ -41,11 +72,16 @@ try{
   location=if($target -eq $defaultRoot){'default'}else{'custom'};explicitTarget=[bool]$InstallRoot;legacyV111Present=$v1;candidatePresent=$candidate
   installReceiptChecked=[bool]$existing;nativeActivationAllowed=$false;wouldReplaceLegacy=$false
   scope='Default folder, managed location hint, owned Run command or shortcut, or explicit /dir. Does not search unrelated folders. No action taken in check mode.'}
+ $plan['planHash']=Get-SetupSnapshot (@($target,$oldHash,$action,$plan.running,$v1,$candidate,$digest) -join '|')
+ if($ExpectedPlan -and $ExpectedPlan -cne $plan.planHash){throw '安装状态已改变，请重新打开安装器确认。'}
  if($CheckOnly){Write-CheckResult $CheckOnly $plan;Write-Output 'V2_DEMO_RESULT=CHECK';return}
  if($UpgradeOnly -and !$existing){throw 'No owned V2_Demo installation at the selected location. No installation was made.'}
  if($existing -and $ImportSettings -in @('v1','candidate')){throw 'Import is available only on first V2 installation. Existing settings are preserved.'}
+ Write-Output 'V2_PROGRESS=59'
  $manifest=@(Read-Catalog $PSScriptRoot -CheckBytes)
- if($action -eq 'current'){Write-Output 'V2_DEMO_RESULT=CURRENT';return}
+ Write-Output 'V2_PROGRESS=65'
+ Write-Output ('V2_DEMO_PATH='+(Join-Path $target 'LocalPerformance.exe'))
+ if($action -eq 'current'){Assert-Browser;Write-Output 'V2_DEMO_RESULT=CURRENT';return}
  $run=Get-RunValue
  $expected=Get-StartupCommand $target
  $createRun=!$existing -and !$NoStartup -and $target -eq $defaultRoot
@@ -61,7 +97,7 @@ try{
    if(!$old -or !$old.desktopShortcut -or $old.shortcutHash -ne (Get-OwnedHash $shortcutPath) -or $link.TargetPath -ne (Join-Path $target 'LocalPerformance.exe')){throw 'Unowned or edited shortcut. No changes made.'}
   }elseif($existing){$shortcutPath=$null}else{$createLink=$true}
  }
- $register=(!$InstallRoot -or $Interactive -or $Remember -or [bool]$old.locationHash)
+ $register=(!$InstallRoot -or $Remember -or [bool]$old.locationHash)
  $locationHash=$null;$createLocation=$false
  if($register){
   $saved=Get-DemoLocation
@@ -69,24 +105,11 @@ try{
   if($saved){$locationHash=Get-OwnedHash $locationFile}else{$createLocation=$true}
   if($old.locationHash -and $saved -and $locationHash -ne $old.locationHash){throw 'Install location record changed.'}
  }
- if($Interactive){
-  $text=if($existing){"升级至 $demoDisplay  /  Upgrade"+[Environment]::NewLine+"内部构建 / Build  $previous  →  $incoming"+[Environment]::NewLine+"保留设置、启动选择和旧版备份。Keep preferences, startup choice and the previous version."}
-    else{"安装 $demoDisplay  /  Install"+[Environment]::NewLine+"内部构建 / Build  $incoming"+[Environment]::NewLine+"旧版保持原样。Earlier applications stay installed."}
-  if($createRun){$text+=[Environment]::NewLine+'添加 V2 后台登录项。Add V2 background startup.'}
-  if($createLink){$text+=[Environment]::NewLine+'添加独立桌面快捷方式。Add a separate desktop shortcut.'}
-  if($instance){$text+=[Environment]::NewLine+'将正常退出并重新打开此 V2。Close and reopen this V2 session.';$Restart=$true}
-  $text+=[Environment]::NewLine+'原生性能、充电和 AI 暂不可用。Native controls and AI remain blocked.'+[Environment]::NewLine+[Environment]::NewLine+$target
-  if((Confirm-DemoChange $text) -ne 'OK'){Write-Output 'V2_DEMO_RESULT=CANCEL';return}
-  if(!$existing -and $ImportSettings -eq 'ask' -and ($v1 -or $candidate)){
-   $origin=if($v1){'V1.1.1'}else{'1.2.0-candidate.1'}
-   $answer=Confirm-DemoChange ("从 $origin 导入主题和 Insert 偏好？只补齐缺少的设置，保留原版和已有 V2 设置。"+[Environment]::NewLine+"Import missing theme and Insert preferences from $origin without changing the old app?") 'YesNoCancel'
-   if($answer -eq 'Cancel'){Write-Output 'V2_DEMO_RESULT=CANCEL';return}
-   if($answer -eq 'Yes'){$ImportSettings=if($v1){'v1'}else{'candidate'}}
-  }
- }
  $preferences=@()
  if($ImportSettings -in @('v1','candidate')){$preferences=@(Get-PreferencePlan $ImportSettings)}
  if($instance -and !$Restart){throw 'Exit V2_Demo or explicitly allow a graceful restart with /restart.'}
+ Assert-Browser
+ Write-Output 'V2_PROGRESS=70'
  $resume=$null;$stopped=$false
  [IO.Directory]::CreateDirectory($parent)|Out-Null
  $stage=$target+'.stage-'+[Guid]::NewGuid().ToString('N')
@@ -100,9 +123,15 @@ try{
   }
   [IO.File]::Copy((Join-Path $PSScriptRoot 'SHA256.json'),(Join-Path $stage 'SHA256.json'))
   if((Get-OwnedHash (Join-Path $stage 'SHA256.json')) -ne $digest){throw 'Stage inventory changed.'}
+  Write-Output 'V2_PROGRESS=78'
   $null=Read-Catalog $stage -CheckBytes
   $report=Join-Path $stage 'dependency-report.json'
   Test-Launch $stage $report
+  $stagedInfo=Get-Content -LiteralPath $report -Raw -Encoding UTF8|ConvertFrom-Json
+  if($stagedInfo.notebook.eligible -isnot [bool] -or !$stagedInfo.notebook.eligible -or
+     $stagedInfo.notebook.nativeWritesPermitted -isnot [bool] -or $stagedInfo.notebook.nativeWritesPermitted -or
+     $stagedInfo.webView2Detected -isnot [bool] -or !$stagedInfo.webView2Detected){throw '设备身份或运行依赖复核未通过。'}
+  Write-Output 'V2_PROGRESS=87'
   if($existing){$backup=$target+'.backup-'+[Guid]::NewGuid().ToString('N')}
   $record=[ordered]@{
    schema=3;owner=$owner;channel='V2_Demo';version='V2_Demo';releaseVersion=$demoRelease;releaseChannel=$demoChannel;buildVersion=$incoming.ToString();root=$target;backup=$backup;createdUtc=[DateTime]::UtcNow.ToString('o')
@@ -151,6 +180,7 @@ try{
    $createdProfileItems+=$location
    $record.locationHash=$location.sha256
   }
+  Write-Output 'V2_PROGRESS=94'
   $recordFile=Join-Path $target '.candidate-install.json'
   $next=$recordFile+'.next-'+[Guid]::NewGuid().ToString('N')
   [IO.File]::WriteAllText($next,($record|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($true))
@@ -180,6 +210,9 @@ try{
   try{Restore-DemoSession $target $resume}catch{Write-Output 'V2_DEMO_RESULT=REOPEN';return}
  }
  Write-Output ('V2_DEMO_RESULT='+$action.ToUpperInvariant())
+ }catch{
+ Write-Output ('V2_DEMO_ERROR='+($_.Exception.Message -split '[\r\n]')[0])
+ throw
 }finally{
- $lock.ReleaseMutex();$lock.Dispose()
+ if($lock){$lock.ReleaseMutex();$lock.Dispose()}
 }

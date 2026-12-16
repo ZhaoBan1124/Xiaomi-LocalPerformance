@@ -2,8 +2,9 @@
 from pathlib import Path
 from collections import Counter
 import os,sys,json,re,zipfile,io,struct,hashlib,posixpath,subprocess
-base=Path(sys.argv[1]).resolve()
-out=base/'deliverables';src=base/'source'
+base=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1]
+out=base if (base/'Payload-SHA256.json').is_file() else base/'deliverables'
+src=out.parent/'source'
 def read(path):return json.loads(path.read_text('utf-8-sig'))
 def sha(b):return hashlib.sha256(b).hexdigest()
 def require(ok,why):
@@ -38,144 +39,141 @@ def links(files):
     require('language-en-active.svg' in files['README.md'].decode() and 'language-zh-CN-inactive.svg' in files['README.md'].decode(),'English button')
     require('language-en.svg' in files['README.zh-CN.md'].decode() and 'language-zh-CN.svg' in files['README.zh-CN.md'].decode(),'Chinese button')
     return total
-exe=next(out.glob('*Setup.exe'));blob=exe.read_bytes()
-off=blob.index(b'PK\x03\x04');length=struct.unpack_from('<I',blob,off-4)[0]
+# Offline audit. Do not import code from the package, run applications or contact a service.
+release='V2.0.0.4';build='2.0.5.0';stem='Xiaomi-LocalPerformance-'+release+'-Demo-'
+def evidence(name):return read(out/'evidence'/(name+'.json'))
+def member_set(z):
+    names=inventory(z)
+    require(all('..' not in k.split('/') and not k.startswith('/') and posixpath.normpath(k)==k for k in names),'archive paths')
+    return names
+def checksum_index():
+    actual={p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()}
+    names=set()
+    for line in (out/'SHA256SUMS.txt').read_text('ascii').splitlines():
+        h,rel=line.split('  ',1);n=normalized(rel);f=out/n
+        require(re.fullmatch('[A-Fa-f0-9]{64}',h) and n not in names and f.is_file() and f.resolve()==f and f.resolve().is_relative_to(out),'inventory '+n)
+        with f.open('rb') as u: require(hashlib.file_digest(u,'sha256').hexdigest()==h.lower(),'digest '+n)
+        names.add(n)
+    require(actual==names|{'SHA256SUMS.txt'},'unlisted or missing files')
+    return len(names)
+count=checksum_index()
+exe=out/(stem+'Setup.exe');archive=out/(stem+'Source.zip')
+blob=exe.read_bytes();setup=sha(blob)
 pe=struct.unpack_from('<I',blob,60)[0]
 require(blob[pe:pe+6]==b'PE\0\0d\x86' and struct.unpack_from('<H',blob,pe+92)[0]==2,'x64 GUI')
-zf=zipfile.ZipFile(io.BytesIO(blob[off:off+length]));names=inventory(zf)
-payload=read(out/'Payload-SHA256.json')
-require(zf.read(names['SHA256.json'])==(out/'Payload-SHA256.json').read_bytes(),'payload copy')
-require(set(names)=={'SHA256.json'}|{f['path'] for f in payload} and len(names)==len(payload)+1,'payload list')
+for path in [exe,archive]:
+    require((out/(path.name+'.sha256')).read_text('ascii').strip().lower().split()==[sha(path.read_bytes()),path.name.lower()],'sidecar')
 manifest=read(out/'Vendor-Manifest.json')
-vendor={'runtime/'+f['destination']:f for f in manifest['files']}
-require(len(vendor)==len(set(n.casefold() for n in vendor))==len(manifest['files'])==145,'vendor uniqueness')
-require(set(n for n in names if n.startswith('runtime/vendor/'))==set(vendor),'vendor file set')
-require(manifest['runtimeApproved'] is False,'invalid approval')
-for n in ('Vendor-Manifest.json','Deployment-Plan.json'):
-    original=(out/n).read_bytes()
-    require(original==(src/'catalog'/n.lower()).read_bytes()==(src/'runtime'/n.lower()).read_bytes()==zf.read(names['runtime/'+n.lower()]),'metadata '+n)
-    require(sha(original).upper() in (src/'src'/'CandidateRuntime.cs').read_text('utf-8'),'compiled pin '+n)
-files={}
-for row in payload:
-    n=row['path'];b=zf.read(names[n]);inspect(n,b)
-    require(sha(b)==row['sha256'].lower(),'payload '+n)
-    if n in vendor:
-        f=vendor[n];source=Path(manifest['sourceRoots'][f['sourceRoot']])/f['sourceRelativePath']
-        require(sha(b)==f['sha256'].lower()==sha((src/n).read_bytes())==sha(source.read_bytes()),'vendor '+n)
-    else:
-        if n.startswith('runtime/'):continue
-        files[n]=b
-        path=src/('packaging' if n.endswith('.ps1') else 'build' if n.endswith(('.exe','.dll')) or n=='App.ico' else '')/n
-        require(path.read_bytes()==b,'source or built file '+n)
-        if n.endswith('.md') or n.startswith('assets/') or n=='docs/COMPONENTS.csv':
-            require(b==(out/n).read_bytes(),'external copy '+n)
-setupLinks=links(files)
-archive=next(out.glob('*Source.zip'))
-zs=zipfile.ZipFile(archive);sourceNames=inventory(zs)
-from source_files import listed
-tracked=set(listed(src))
-require(set(sourceNames)==tracked,'source archive completeness')
-sourceFiles={}
-for n,actual in sourceNames.items():
-    b=zs.read(actual);inspect(n,b)
-    require(not n.lower().endswith(('.dll','.exe','.sys','.cat','.inf','.bin','.7z','.zip')) and not n.startswith('runtime/'),'source contains payload')
-    require(b==(src/n).read_bytes(),'source mismatch '+n);sourceFiles[n]=b
-sourceLinks=links(sourceFiles)
-for n in ['Host-Installer','Host-Shell','Entry-Fixture','Layout','OriginalContracts','ReplyPolicyChecks','ShortcutPolicyChecks','MutationCheck','Protected-State','Previous-Candidate','HostImportChecks','Upgrade-Compatibility']:
-    r=read(out/'evidence'/(n+'.json'));require(r['passed'] is True,n+' did not pass')
-    if n=='Host-Installer':
-        require(r['setupSha256'].lower()==sha(blob) and r['predecessorSha256']!=r['setupSha256'] and r['inventoryCount']==len(payload),'tested setup identity')
-    if n=='Host-Shell':require(len(r['assertions'])==31,'shell assertions')
-    if n=='OriginalContracts':require(r['modeCasesComparedToExtractedOriginal']==296,'mode assertions')
-    if n=='Protected-State':require(len(r['checks'])>=22,'protection checks')
-    if n=='Host-Installer':
-        require(len(r['assertions'])==34,'installer assertion count')
-        require(r['fromBuild']=='2.0.0.0' and r['toBuild']==r['liveVersion']=='2.0.4.0' and r['restartedInBackground'],'running upgrade')
-        require(r['predecessorSha256'].lower()=='39060d2f40f1b2a7c1c121cd1a9224d6860be86c92842ca1f180b7ca49c38a5c','published local predecessor identity')
-    if n=='Upgrade-Compatibility':
-        require(r['setupSha256'].lower()==sha(blob) and len(r['assertions'])==18,'earlier version migration')
-    if n=='Entry-Fixture':require(len(r['assertions'])==10,'entry fixture tests')
-    if n=='HostImportChecks':require(len(r['assertions'])==r['checks']==18,'system header and API contract tests')
-second=read(out/'evidence/Upgrade-2.0.1.0.json')
-first_demo=read(out/'evidence/Upgrade-2.0.2.0.json')
-second_demo=read(out/'evidence/Upgrade-2.0.3.0.json')
-require(second_demo['passed'] and second_demo['fromBuild']=='2.0.3.0' and second_demo['toBuild']==second_demo['liveVersion']=='2.0.4.0','upgrade from second Demo')
-require(first_demo['passed'] and first_demo['fromBuild']=='2.0.2.0' and first_demo['toBuild']==first_demo['liveVersion']=='2.0.4.0','upgrade from first Demo')
-require(first_demo['restartedInBackground'] and first_demo['setupSha256'].lower()==sha(blob) and len(first_demo['assertions'])==34 and first_demo['predecessorSha256'].lower()=='8a85745b4fd191287bfa896aeba16cf32a04e9cd96a6155fa90a18bd18985ed4','first Demo identity and recovery')
-require(second['passed'] and len(second['assertions'])==34 and second['setupSha256'].lower()==sha(blob),'second real upgrade')
-require(second['fromBuild']=='2.0.1.0' and second['toBuild']==second['liveVersion']=='2.0.4.0' and second['restartedInBackground'],'second live upgrade')
-require(second['predecessorSha256'].lower()=='1609cbb76cd02ec21f21b7da9ee00ffcb63d5f2d7202b0587e5c76b3d1e0f792','interim installer')
-for record in [first_demo,second,read(out/'evidence/Host-Installer.json'),read(out/'evidence/Installed-Preflight.json')]:
-    require(record['releaseVersion']=='V2.0.0.3' and record['channel']=='Demo','release identity')
-require(files['version.txt'].decode('utf-8-sig').strip()=='V2.0.0.3','public version file')
+plan=read(out/'Deployment-Plan.json')
+require(len(manifest['files'])==145 and not manifest['runtimeApproved'] and not manifest['originalBytesModified'],'vendor contract')
+require(all(plan[k] is False for k in ('approved','automaticServiceRegistration','automaticDriverInstallation','reuseExistingVendorServices','writeVendorRegistry')),'unauthorized operation')
+require(plan['diagnosticPolicy']['communication']['allowBroadcastAck'] is False and plan['diagnosticPolicy']['communication']['moduleTypes']==[3,0,17,18,21],'protocol')
+off=blob.index(b'PK\x03\x04');length=struct.unpack_from('<I',blob,off-4)[0]
+payloadBytes=blob[off:off+length];payload=read(out/'Payload-SHA256.json')
+vendor={'runtime/'+r['destination']:r for r in manifest['files']}
+require(len(vendor)==145,'inventory collision')
+with zipfile.ZipFile(io.BytesIO(payloadBytes)) as z:
+    paths=member_set(z)
+    require(z.read(paths['SHA256.json'])==(out/'Payload-SHA256.json').read_bytes(),'packaged inventory')
+    require(len(paths)==len(payload)+1 and set(paths)=={'SHA256.json'}|{f['path'] for f in payload},'payload identity')
+    require(set(n for n in paths if n.startswith('runtime/vendor/'))==set(vendor),'unexpected vendor material')
+    files={}
+    for row in payload:
+        name=row['path'];data=z.read(paths[name]);inspect(name,data)
+        require(sha(data)==row['sha256'].lower(),name)
+        if name in vendor:
+            require(vendor[name]['sha256'].lower()==sha(data) and len(data)==vendor[name]['bytes'],name)
+        else:files[name]=data
+    require(files['version.txt'].decode('utf-8-sig').strip()==release,'version')
+    exeLinks=links(files)
+    for k in ['Vendor-Manifest.json','Deployment-Plan.json']:
+        require((out/k).read_bytes()==files['runtime/'+k.lower()],k)
+    for k in files:
+        if k.endswith('.md') or k.startswith(('assets/','docs/','ui/','catalog/','licenses/')):
+            require((out/k).read_bytes()==files[k],'external copy '+k)
+with zipfile.ZipFile(archive) as z:
+    paths=member_set(z)
+    sources={n:z.read(path) for n,path in paths.items()}
+    allowed=sources['catalog/source-files.txt'].decode('utf-8-sig').splitlines()
+    require(sorted(paths)==allowed and len(set(n.casefold() for n in paths))==len(paths),'source allowlist')
+    vendorHashes={k['sha256'].lower() for k in vendor.values()}
+    for n,b in sources.items():
+        inspect(n,b)
+        require(not n.lower().endswith(('.dll','.exe','.sys','.cat','.inf','.bin','.onnx','.dat','.7z','.zip','.pfx')) and not n.startswith(('runtime/','work/','evidence/')),'excluded '+n)
+        require(sha(b) not in vendorHashes and not b.startswith((b'MZ',b'PK\x03\x04')),'binary in source')
+        if (src/'catalog/source-files.txt').is_file():
+            require((src/n).read_bytes()==b,'source differs '+n)
+    sourceLinks=links(sources)
+    for n,b in files.items():
+        if n.startswith('runtime/'):key='catalog/'+n.split('/')[-1]
+        elif n.endswith('.ps1'):key='packaging/'+n
+        elif n=='App.ico':key='assets/App.ico'
+        elif n.endswith(('.exe','.dll')):continue
+        else:key=n
+        require(b==sources[key],'source or payload difference '+key)
+    pins=sources['src/CandidateRuntime.cs'].decode('utf-8-sig')
+    require('DeploymentValidated=false' in pins and all(sha(files['runtime/'+n]).upper() in pins for n in ('vendor-manifest.json','deployment-plan.json')),'compiled product policy')
+    require(sha(sources['catalog/notebooks.json']).upper()==plan['diagnosticPolicy']['notebookGate']['sha256'],'model profiles')
+    require(b'allowBroadcastAck' in sources['src/CandidateRuntime.cs'],'broadcast protection')
+    require(b'--check-notebook' in sources['packaging/Install-Candidate.ps1'],'inner gate')
+    require(b'NotebookGate.Inspect()' in sources['packaging/SetupBootstrap.cs'],'outer gate')
+    require(b'NotebookGate' not in sources['packaging/Uninstall-Candidate.ps1']+sources['packaging/Rollback-Candidate.ps1'],'recovery')
 app_hash=sha(files['LocalPerformance.exe'])
-expectedV2=read(out/'evidence/Power-Replay.json')
-require(expectedV2['passed'] and expectedV2['assemblySha256'].lower()==app_hash and expectedV2['capturedInputs']==23 and expectedV2['transitionRows']==204 and expectedV2['observedOSEdges']==8 and not expectedV2['nativeBridgeLoaded'],'recorded power replay')
-review=read(out/'evidence/Offline-Review.json')
-trial=read(out/'evidence/Inspection-Tests.json')
-require(trial['passed'] and trial['setupSha256'].lower()==sha(blob) and trial['reportSha256'].lower()==sha((out/'evidence/Offline-Review.json').read_bytes()) and len(trial['checks'])>=20,'offline preflight workflow')
-require(review['offlineInspection']=='passed' and not review['executableVendorImagesObserved'] and review['matchedFiles']==145 and review['resourceInspection']['mapping']=='data-file-only','no executable mapping')
-require(review['deployment']['nativeWritesPermitted'] is False and review['deployment']['pipeOwnersVerified'] is False and len(review['deployment']['registry'])==4,'offline policy')
-require(review['resourceInspection']['sha256'].lower()==read(out/'evidence/Layout.json')['duiLib']['sha256'].lower(),'matches independent resource digest')
-profiles=read(out/'evidence/Private-Hive-Current.json')
-require(profiles['passed'] and profiles['liveClientValuesUnchanged'] and not profiles['OEMCodeExecuted'] and len(profiles['cases'])==8 and all(t['case']==t['explicit64'] for t in profiles['cases']),'private client keys')
-contract=read(out/'evidence/ApiSets.json')
-require(contract['passed'] and {r['arch'] for r in contract['results']}=={'x86','x64'} and sum(r['imports'] for r in contract['results'])==2923 and all(r['unique']==r['matched'] for r in contract['results']),'platform contract symbols')
-lookup=read(out/'evidence/Stock-File-Users-Current.json')
-require(lookup['manifest'].lower()==sha((out/'Vendor-Manifest.json').read_bytes()) and all(f['sessionClosed'] and not f['status'] for f in lookup['files']),'read-only file usage sessions')
-newfile=read(out/'evidence/Additional-File.json')
-require(newfile['sha256'].lower()==vendor['runtime/vendor/service/SSO_dat.dll']['sha256'] and newfile['status']=='Valid' and newfile['sdkLiteralCount']>0 and any(a['file']==newfile['file'] and 'MiService' in a['serviceNames'] for a in lookup['files']),'matched conditional service dependency')
-require(read(out/'evidence/Trace-Session.json')['rawETLSaved'] is False and read(out/'evidence/Trace-Elevated.json')['stopStatus']==0,'bounded trace closed')
-require(not read(out/'evidence/Trace-Elevated.json')['valid'],'missing value-query control preserved')
-require(read(out/'evidence/Isolated-Recovery.json')['passed'],'isolated app recovery')
-interactive=read(out/'evidence/Interactive-Upgrade.json')
-require(interactive['passed'] and interactive['setupSha256'].lower()==sha(blob) and len(interactive['assertions'])==10 and len(interactive['dialogs'])==13,'interactive setup')
-require([x['button'] for x in interactive['dialogs']]==['Cancel','OK','Cancel','OK','No','OK','OK','Yes','OK','Cancel','OK','OK','OK'],'interactive decisions')
-for origin in ['light','dark']:
-    check=read(out/('evidence/Source-Shell-'+origin+'.json'))
-    require(check['passed'] and len(check['assertions'])==31 and check['initialTheme']==origin and check['applicationSha256'].lower()==app_hash,'shell start '+origin)
-    require(all(r['inspection']['status']=='failed' and not r['inspection']['native'] for r in check['surfaces']),'source review must report missing files')
-require(all(r['inspection']['status']=='passed' and r['inspection']['matched']==145 and not r['inspection']['native'] for r in read(out/'evidence/Host-Shell.json')['surfaces']),'packaged UI checks actual managed files')
-check=read(out/'evidence/SourceDemo.json')
-require(check['passed'] and check['checks']==15 and check['applicationSha256'].lower()==app_hash,'no-runtime checks')
-require(read(out/'evidence/Host-Shell.json')['applicationSha256'].lower()==app_hash,'installed program identity')
-require(read(out/'evidence/Host-State.json')['passed'] and read(out/'evidence/Host-Installation-Check.json')==read(out/'evidence/After-Installation-Check.json'),'host state')
-require(read(out/'evidence/Source-Audit.json')['files']==len(sourceFiles),'source audit')
-private_symbols=read(out/'evidence/Private-Symbols.json')
-require(private_symbols['allPrivateSymbolsPresent'] and not private_symbols['missing'] and private_symbols['privateSymbols']==private_symbols['matchedPrivateSymbols']==17023,'private imports')
-require(private_symbols['catalogSha256']==sha((out/'Vendor-Manifest.json').read_bytes()),'symbols catalog')
-host=read(out/'evidence/Windows-Symbols.json')
-require(host['allRequestedEntriesFound'] and not host['missing'] and sum(host['totalSymbolsByKind'].values())==10172,'host exports')
-calls=read(out/'evidence/Call-Sites.json')
-require(len(calls['images'])==11 and calls['catalogSha256']==private_symbols['catalogSha256'],'inspection scope')
-for img in calls['images']:require(img['sha256']==sha((src/'runtime'/img['image']).read_bytes()),'code reference digest')
-byName={Path(img['image']).name:img for img in calls['images']}
-for name,methods in {'MiAIBrightness.exe':['RegisterLuxNotify','SetInferenceTensor','RequestInference'],'MiAISceneRecognition.dll':['Init','SetInferenceTensor','RequestInference'],'MiDeviceService.exe':['LoadLibraryW','GetProcAddress'],'MiScenarioRecognition.exe':['StartSceneRecognition','StopSceneRecognition'],'OpenvinoWrapper.dll':['read_model','compile_model','create_infer_request','start_async','wait']}.items():
-    for method in methods:require(any(k.split('!')[-1]==method and n>0 for k,n in byName[name]['selectedImportSiteCounts'].items()),'missing reference '+method)
-for model in calls['models']:require(model['graphAndWeightsValidated'] is False,'model claim')
-binding=read(out/'evidence/Driver-Bindings.json')
-require(len(binding['drivers'])==5,'driver inventory')
-require(sum(f['matchesDemoCatalog'] is True for item in binding['drivers'] for f in item['files'])==10,'driver digests')
-require(all(f['inDemoCatalog'] is False for item in binding['drivers'] if item['service']=='VirtualControlHID' for f in item['files']),'unapproved HID packaging')
-require((out/'verification/Check-Vendor-Links.py').read_bytes()==(src/'tools/Check-Vendor-Links.py').read_bytes(),'supplement source')
-preflight=read(out/'evidence/Installed-Preflight.json')
-require(preflight['buildVersion']=='2.0.4.0','version in installed preflight')
-scan=preflight['systemImports']
-require(scan['checkedEdges']==479 and scan['apiSetEdges']==scan['apiSetEdgesPresent']==440 and scan['apiSetEdgesNotChecked']==0 and scan['matchingHeaderEdges']+len(scan['issues'])==479,'Windows header coverage')
-require(preflight['matchedFiles']==145 and preflight['readyForNativeFunctions'] is False and preflight['nativeModulesStarted'] is False,'preflight')
-# Confirm the final privacy pass still uses profile fragments after all other reports were read.
-inspect('neutral.md',b'scope checks: missing imports, edges and model hashes')
+for label,num in [('NotebookChecks',40),('RouteChecks',33),('ReplyPolicyChecks',41),('ShortcutPolicyChecks',28),('SystemBatteryChecks',16),('HostImportChecks',18),('SourceDemo',15)]:
+    rec=evidence(label);require(rec['passed'] and rec['checks']==num,label)
+require(evidence('SourceDemo')['applicationSha256'].lower()==app_hash,'source build')
+require(evidence('MutationCheck')['passed'],'negative mode control')
+o=evidence('Original-Checks')
+require(o['passed'] and o['modeCasesComparedToExtractedOriginal']==296 and o['modeMetadataFieldsCompared']==24 and o['apiNamesCrossReferenced']==18 and o['boundaryAssertions']==9,'factory contracts')
+require(evidence('Layout')['passed'] and evidence('Layout')['duiLib']['crcVerified'] and evidence('Layout')['duiLib']['members']==135,'resource check')
+require(len(evidence('Private-Routes-Final')['cases'])==14 and evidence('Private-Routes-Final')['liveClientValuesUnchanged'],'private paths')
+require(evidence('ApiSets')['passed'] and sum(r['imports'] for r in evidence('ApiSets')['results'])==2923,'API imports')
+require(evidence('Imports-private')['allPrivateSymbolsPresent'] and evidence('Imports-private')['matchedPrivateSymbols']==17023 and not evidence('Imports-private')['missing'],'private imports')
+require(evidence('Imports-windows')['allRequestedEntriesFound'] and not evidence('Imports-windows')['missing'],'system exports')
+views=evidence('Imports-instructions')
+require(all(row['sha256'].lower()==vendor['runtime/'+row['image']]['sha256'].lower() for row in views['images']),'mapped files')
+routes=evidence('Callback-Final')
+require(routes['app'].lower()==app_hash and not routes['nativeDispatch'],'router assembly')
+require(sum(r['defaultsCompared'] for r in routes['streams'])==2259 and all(not r['differences'] and not r['exactReadIds'] and r['reads']==r['observedReadDestinations'] for r in routes['streams']),'callback comparison')
+require(sum(r['reads'] for r in routes['streams'] if r['series'].startswith('history-'))==234,'historic reads')
+require(sum(r['reads'] for r in routes['streams'] if r['series'].startswith('live-'))==78,'new reads')
+require(len(evidence('Oem-Callback-Original')['fixtures'])==10 and len(evidence('WebView-Contract')['tested'])==9,'interface tests')
+for area in ('Standalone-Observation','Stock-Observation'):
+    item=evidence(area);require(item['passed'] and item['productNativeActive'] is False,area)
+hive=evidence('Protected-Final')
+require(hive['passed'] and len(hive['checks'])==22 and all(c['unchanged'] for c in hive['checks']),'host protection')
+for tag in ['2000','2010','2020','2030','2040']:
+    trial=evidence('upgrade-'+tag)
+    require(trial['passed'] and trial['setupSha256'].lower()==setup and trial['fromBuild']=='.'.join(tag) and trial['toBuild']==trial['liveVersion']==build and trial['releaseVersion']==release and trial['restartedInBackground'],'upgrade '+tag)
+    require(len(trial['assertions'])==34 and trial['vendorMatched']==145 and trial['inventoryCount']==len(payload) and not trial['readyForNativeFunctions'],'protected setup '+tag)
+    require(all(trial[x]==0 for x in ('initialExit','updateExit','rollbackExit','uninstallExit')) and len(trial['negativeIntegrity'])==5,'recovery '+tag)
+inspection=evidence('Inspection-Tests');review=evidence('Offline-Review')
+require(inspection['passed'] and len(inspection['checks'])==20 and inspection['setupSha256'].lower()==setup and inspection['reportSha256'].lower()==sha((out/'evidence/Offline-Review.json').read_bytes()),'inspection')
+require(review['offlineInspection']=='passed' and review['packageIntegrity']=='verified' and review['matchedFiles']==145 and review['notebook']['eligible'] and not review['notebook']['nativeWritesPermitted'],'model')
+require(not review['executableVendorImagesObserved'] and not review['nativeModulesStarted'] and not review['existingVendorServicesReused'] and not review['deploymentValidated'],'no OEM execution')
+require(not review['deployment']['nativeWritesPermitted'] and not review['deployment']['pipeOwnersVerified'] and len(review['deployment']['drivers'])==4,'scope')
+require(review['resourceInspection']['sha256'].lower()==evidence('Layout')['duiLib']['sha256'].lower(),'Duilib')
+for label in ('Managed-Shell','Source-Shell'):
+    sh=evidence(label)
+    require(sh['passed'] and sh['releaseVersion']==release and sh['applicationSha256'].lower()==app_hash and len(sh['assertions'])==33,label)
+    require(all(x['web']['disabledHardware'] and not x['web']['connected'] for x in sh['surfaces']),'unavailable controls')
+require(evidence('Restart')['passed'] and evidence('Restart')['image'].lower()==app_hash,'restart')
+idle=evidence('Idle')
+require(idle['passed'] and idle['applicationSha256'].lower()==app_hash and idle['elapsedSeconds']>=120 and len(idle['samples'])==13 and not idle['windowCreatedAtEnd'] and not idle['webViewAtEnd'],'background')
+g=evidence('Interactive')
+require(g['passed'] and g['sha'].lower()==setup and g['exeRollback'] and g['exeUninstallCount']==2,'window')
+for n in ('cancel','current','install','upgrade'):
+    k=evidence('ui-'+n)
+    require(k['verified'] and k['setupHash'].lower()==setup and k['rc']==(2 if n in ('cancel','current') else 0) and k['progress']==sorted(k['progress']),'UI '+n)
+require(evidence('Upgrade-Compatibility')['passed'] and len(evidence('Upgrade-Compatibility')['assertions'])==18 and evidence('Upgrade-Compatibility')['setupSha256'].lower()==setup,'settings')
+require(evidence('Entry-Final')['passed'] and len(evidence('Entry-Final')['assertions'])==10,'startup fixture')
+rebuilt=evidence('Rebuild')
+require(rebuilt['passed'] and rebuilt['source'].lower()==sha(archive.read_bytes()) and rebuilt['setup'].lower()==setup==rebuilt['rebuilt'].lower(),'reproducibility')
+for p in out.rglob('*'):
+    if p.is_file() and p!=exe:inspect(normalized(p.relative_to(out).as_posix()),p.read_bytes())
 if identity:
     for enc in ('utf-8','utf-16le'):
         try:inspect('fixture.md',('C:'+profile_fragments[0]+'\\fixture').encode(enc))
-        except ValueError as ex:require('local profile in fixture.md' in str(ex),'unexpected privacy rejection')
-        else:raise ValueError('profile canary was not detected')
-idle=read(out/'evidence/Idle-120s.json')
-require(idle['passed'] and len(idle['samples'])==13 and idle['elapsedSeconds']>=120 and idle['applicationSha256'].lower()==sha(files['LocalPerformance.exe']),'idle measurement')
-require((out/'verification/Measure-Idle.ps1').read_bytes()==(src/'tests/Measure-Idle.ps1').read_bytes(),'idle test source')
-rebuilt=read(out/'evidence/Source-Rebuild.json')
-require(rebuilt['passed'] and rebuilt['sourceZipSha256'].lower()==sha(archive.read_bytes()) and rebuilt['rebuiltInstallerSha256'].lower()==sha(blob) and rebuilt['releasedInstallerSha256'].lower()==sha(blob),'rebuild provenance')
-for p in out.rglob('*'):
-    if p.is_file() and p!=exe:inspect(normalized(p.relative_to(out).as_posix()),p.read_bytes())
-result=dict(version='V2.0.0.3',channel='Demo',product='V2_Demo',build='2.0.4.0',testedPredecessors=['2.0.0.0','2.0.1.0','2.0.2.0','2.0.3.0'],setupSha256=sha(blob),setupBytes=len(blob),sourceSha256=sha(archive.read_bytes()),setupX64Gui=True,privateSymbolsMatched=private_symbols['matchedPrivateSymbols'],windowsHeadersChecked=scan['uniqueFiles'],windowsHeaderIssues=len(scan['issues']),staticCallSiteImages=len(calls['images']),embeddedInventory=len(payload),originalStageSetupByteMatches=len(vendor),stockEvidenceLevels=dict(Counter(row['evidenceStatus'] for row in vendor.values())),sourceArchiveExactByteMatches=len(sourceFiles),sourceRelativeLinks=sourceLinks,embeddedRelativeLinks=setupLinks,privacyCanariesChecked=2 if identity else 0,knownPersonalPathsAndExcludedNamesDetected=False,privacyScope='Filename checks, known local profile path byte checks, selected-file allowlist. No assertion about arbitrary opaque content.',nativeDeploymentValidated=False,hardwareTested=False,guestTested=False,passed=True)
-print(json.dumps(result,indent=2))
+        except ValueError as problem:require('local profile in fixture.md' in str(problem),'unexpected privacy rejection')
+        else:raise ValueError('privacy guard')
+print(json.dumps(dict(version=release,build=build,files=count,sourceFiles=len(sources),payload=len(payload),vendorFiles=len(vendor),sourceLinks=sourceLinks,setupLinks=exeLinks,upgrades=5,hostProfiles=14,standaloneNative=False,virtualMachineTested=False,passed=True),indent=2))

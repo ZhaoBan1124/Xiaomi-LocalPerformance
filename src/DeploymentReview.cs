@@ -107,9 +107,11 @@ namespace LocalPerformance {
     drivers.Add(new Map{{"name",d["name"]},{"files",parts},{"hasInfCatalogAndSys",new[]{".inf",".cat",".sys"}.All(x=>parts.Any(p=>CI.Equals(Path.GetExtension(p),x)))},
      {"installation","not-authorized"},{"binding","unverified"}});
    }
+   DriverInventory.Describe(drivers,files);
    var roots=ObserveData();
    var running=RunningNames();
-   return new Map{{"registry",paths},{"services",services},{"drivers",drivers},{"observedProcessNames",running},{"machineData",roots},
+   var policy=(Map)plan["diagnosticPolicy"];
+   return new Map{{"callbackPolicy",policy["communication"]},{"brightnessPolicy",policy["brightness"]},{"systemBattery",policy["passiveBattery"]},{"registry",paths},{"services",services},{"drivers",drivers},{"observedProcessNames",running},{"machineData",roots},
     {"knownDataAbsent",roots.All(x=>Equals(x["state"],"absent"))},{"groups",features},
     {"pipeNames",plan["pipeNames"]},{"pipeOwnersVerified",false},{"scope","Read-only planning. Includes overlapping import closures, not proof of necessity or actual binding."},
     {"nativeWritesPermitted",false},{"machineStateChanged",false}};
@@ -186,9 +188,14 @@ namespace LocalPerformance {
    lines.Add("进程通信    "+(((List<Map>)service["endpoints"]).Any(p=>Equals(p["state"],"unavailable"))?"无法核对管道名称":
     (int)service["observedPipeNames"]==0?"未发现同名管道":"发现 "+service["observedPipeNames"]+" 条同名管道，未连接"));
    int complete=((List<Map>)d["drivers"]).Count(item=>Equals(item["hasInfCatalogAndSys"],true));
-   lines.Add("驱动文件    "+complete+" / "+((List<Map>)d["drivers"]).Count+" 组含 INF、CAT 和 SYS，未安装");
+   var groups=(List<Map>)d["drivers"];
+   int linked=groups.Count(r=>r["healthyDevices"]!=null&&Convert.ToInt32(r["healthyDevices"])>0);
+   string pnp=groups.Any(r=>r["presentDevices"]==null)?"设备绑定未知":linked+" 组关联在用设备";
+   lines.Add("驱动文件    "+complete+" / "+groups.Count+" 组齐全，"+pnp+"，未安装");
    lines.Add("现有环境    "+(conflict?"检测到已有组件或注册项，未接入":!Equals(host["state"],"no-known-names")||Equals(service["inventoryIncomplete"],true)?"检测范围不完整":!Equals(d["knownDataAbsent"],true)?"有原厂数据目录或无法确认":"未发现已知冲突"));
-   lines.Add("原生功能    "+(Equals(report["boardMatchesTarget"],true)?"独立部署待验证":"设备型号不支持或未知"));
+   var machine=(Map)report["notebook"];
+   lines.Add("设备识别    "+(Equals(machine["eligible"],true)?machine["family"]+" · "+machine["board"]:"设备不支持或身份未知"));
+   lines.Add("原生功能    "+(Equals(report["boardMatchesTarget"],true)?"独立部署待验证":Equals(machine["eligible"],true)?"机型仅支持有限试用":"设备型号不支持或未知"));
    return lines.ToArray();
   }
   internal static int Save(string destination,bool review){

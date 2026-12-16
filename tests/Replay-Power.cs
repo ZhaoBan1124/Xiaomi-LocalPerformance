@@ -19,13 +19,13 @@ class ReplayPower {
  static Hardware Empty(){return new Hardware(Dispatcher.CurrentDispatcher);}
  static readonly MethodInfo receive=typeof(Hardware).GetMethod("Receive",BindingFlags.Instance|BindingFlags.NonPublic);
  static void Push(Hardware h,string method,object data){
-  receive.Invoke(h,new object[]{method,Json.Write(new{data=data}),0L});
+  receive.Invoke(h,new object[]{method,Json.Write(new{data=data}),-1L});
  }
  [STAThread]static int Main(string[] a){
   try{
    Need(a.Length==4&&!File.Exists(a[3]),"Expected two input files, application hash and new output");
    var image=typeof(Hardware).Assembly.Location;
-   Need(!CandidateRuntime.DeploymentValidated&&NoBridge()&&Hash(image)==a[2]&&CandidateRuntime.BuildVersion=="2.0.4.0","Unapproved image");
+   Need(!CandidateRuntime.DeploymentValidated&&NoBridge()&&Hash(image)==a[2]&&CandidateRuntime.BuildVersion=="2.0.5.0","Unapproved image");
    int offline=0,qualified=0,insufficient=0;
    foreach(var s in File.ReadLines(a[0])){
     var sample=Json.Read(s);var data=(Map)sample["observations"];var hw=Empty();
@@ -41,7 +41,10 @@ class ReplayPower {
     if(!ac)offline++;else if(hw.Value("get_workLoad_mode_decepticon_enable","enable")==1)qualified++;else insufficient++;
    }
    // Treat host samples as an ordered event stream. The probes below exercise the managed callback handlers only.
-   var live=Empty();live.Latest["get_home_info"]=new Map{{"pc_model","TM2409"}};
+   var live=Empty();
+   var routes=(OemCallbackRouter)typeof(Hardware).GetField("routes",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(live);
+   routes.Register("register_battery_notify",1,true);routes.Register("register_workLoad_mode_change",2,true);
+   live.Latest["get_home_info"]=new Map{{"pc_model","TM2409"}};
    int total=0,disagreements=0,reconnects=0,powerEdges=0,incompatible=0;
    bool? previous=null,lastNative=null;
    foreach(string s in File.ReadLines(a[1])){

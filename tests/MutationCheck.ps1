@@ -13,7 +13,11 @@ $fx=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 $refs=@('System.dll','System.Core.dll','System.Management.dll','System.Xaml.dll','System.Web.Extensions.dll','System.Drawing.dll','System.Windows.Forms.dll','WPF\WindowsBase.dll','WPF\PresentationCore.dll','WPF\PresentationFramework.dll')|ForEach-Object {'/r:'+(Join-Path $fx $_)}
 foreach($name in 'Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.Wpf.dll'){Copy-Item (Join-Path $root "build\$name") $box;$refs+=('/r:'+(Join-Path $box $name))}
 $files=@(Get-ChildItem "$root\src\*.cs"|Where-Object Name -ne 'OriginalDetection.cs'|ForEach-Object FullName)
-& $csc /nologo /target:winexe /platform:x64 /optimize+ ('/out:'+(Join-Path $box 'LocalPerformance.exe')) @refs @files (Join-Path $box 'OriginalDetection.cs')
+$kit=Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Windows Kits\10\UnionMetadata\10.*\Windows.winmd'
+$winmd=Get-ChildItem -Path $kit -ErrorAction SilentlyContinue|Sort-Object {[version]$_.Directory.Name} -Descending|Select-Object -First 1 -ExpandProperty FullName
+if(!$winmd){throw 'Install Windows 10 or 11 SDK with Windows.winmd.'}
+$winrt=@(('/r:'+$winmd),('/r:'+(Join-Path $fx 'System.Runtime.WindowsRuntime.dll')),('/r:'+(Join-Path $fx 'System.Runtime.InteropServices.WindowsRuntime.dll')),('/r:'+(Join-Path $fx 'System.Runtime.dll')))
+& $csc /nologo @winrt ('/resource:'+(Join-Path $root 'catalog\notebooks.json')+',NotebookCatalog') /target:winexe /platform:x64 /optimize+ ('/out:'+(Join-Path $box 'LocalPerformance.exe')) @refs @files (Join-Path $box 'OriginalDetection.cs')
 if($LASTEXITCODE){throw 'Mutation build failed'}
 # Catch the assertion in this throwaway harness to avoid Windows crash reporting.
 $test=[IO.File]::ReadAllText((Join-Path $root 'tests\NativePolicyChecks.cs')).Replace('static void Main(string[] args){','static int Main(string[] args){try{Run(args);return 0;}catch(Exception ex){Console.WriteLine(ex.Message);return 8;}} static void Run(string[] args){')

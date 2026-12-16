@@ -41,6 +41,16 @@ namespace LocalPerformance {
    public readonly TaskCompletionSource<Dictionary<string,object>> Completion=new TaskCompletionSource<Dictionary<string,object>>(TaskCreationOptions.RunContinuationsAsynchronously);
    public Pending(string method,long id,long power,long mode,long session){Method=method;Id=id;PowerRevision=power;ModeRevision=mode;SessionRevision=session;}
   }
+  readonly OemCallbackRouter routes=new OemCallbackRouter();
+  long observedReads,observedNotices,unattributedWrites,unattributedFailures,foreignCallbacks,directedFailures,readPairs;
+  public object CallbackDiagnostics(){lock(replies)return new{
+   activeRegistrations=routes.Count,observedReads,observedNotices,unattributedWrites,unattributedFailures,foreignCallbacks,directedFailures,readPairs};}
+  // Keep registration and session updates under the same lock as the pending operation.
+  Pending BeginRequest(string method,long id){
+   if(current!=null)throw new InvalidOperationException("设备请求尚未完成。");
+   routes.Register(method,id,false);
+   return current=new Pending(method,id,powerRevision,modeRevision,sessionRevision);
+  }
   readonly object replies=new object();Pending current;bool bridgeAttempted;
   public readonly ConcurrentDictionary<string,Dictionary<string,object>> Latest=new ConcurrentDictionary<string,Dictionary<string,object>>();
   int suppressedPowerNotices;public int SuppressedPowerNotices {get{return Volatile.Read(ref suppressedPowerNotices);}} public bool UiResourcesReady {get;private set;} public string VendorPath {get;private set;} public int Modules {get;private set;} string coreError="";public readonly ConcurrentDictionary<string,string> Errors=new ConcurrentDictionary<string,string>();public string Error{get{return coreError.Length>0?coreError:string.Join("；",Errors.Values);}set{coreError=value;}} public DateTime LastReply=DateTime.MinValue; public DateTime LastCheck=DateTime.MinValue;DateTime lastCapacity=DateTime.MinValue; bool initialized;
@@ -118,7 +128,7 @@ namespace LocalPerformance {
   }
   public void InvalidateAfterResume(){
    lock(replies){
-    Interlocked.Increment(ref sessionRevision);PowerEdge();Latest.Clear();Errors.Clear();initialized=false;lastCapacity=DateTime.MinValue;
+    Interlocked.Increment(ref sessionRevision);routes.Clear();PowerEdge();Latest.Clear();Errors.Clear();initialized=false;lastCapacity=DateTime.MinValue;
     if(current!=null){current.Completion.TrySetException(new Exception("从睡眠恢复，设备状态需重新读取。"));current=null;}
    }
   }
@@ -128,17 +138,46 @@ namespace LocalPerformance {
   void Receive(string name,string raw,long id){
    if(name=="bridge_power_notice_suppressed")Interlocked.Increment(ref suppressedPowerNotices);
    if(name=="bridge_ui_resources")UiResourcesReady=Json.Int(Json.Read(raw),"ready",0)==1;
-   if(name.StartsWith("bridge_")||name.StartsWith("native_"))return;
+   const string failurePrefix="bridge_failure:";
+   bool failure=name.StartsWith(failurePrefix,StringComparison.Ordinal);
+   if(failure)name=name.Substring(failurePrefix.Length);
+   else if(name.StartsWith("bridge_")||name.StartsWith("native_"))return;
    bool powerChanged=false,closed=false;
    lock(replies){
     var request=current;
-    bool matched=request!=null&&name==request.Method&&request.Id==id;
-    if(!matched&&!Notifications.Contains(name))return;
+    var route=routes.Resolve(name,id,failure);
+    bool matched=route.Directed&&id>0&&request!=null&&name==request.Method&&request.Id==id;
+    if(!matched){
+     switch(route.Delivery){
+      case OemDelivery.Notice:observedNotices++;break;
+      case OemDelivery.Observation:
+       // Logical destinations can reflect another client. Do not grant a native
+       // read result, populate the authority cache, or reconcile a setter.
+       if(request!=null&&request.Method==name&&!SupersededRead(request)&&route.Destinations.Contains(request.Id))observedReads++;
+       return;
+      case OemDelivery.UnownedWrite:unattributedWrites++;return;
+      case OemDelivery.UnownedFailure:
+       unattributedFailures++;
+       if(OemCallbackRouter.IsSubscription(name)){Fail(name,"原厂通知通道返回错误："+name);}
+       return;
+      default:foreignCallbacks++;return;
+     }
+    }
     if(matched)current=null;
     try{
      // A late error must not invalidate a more recent firmware notification either.
      if(matched&&SupersededRead(request)){request.Completion.TrySetException(new Superseded());return;}
+     if(failure){
+      directedFailures++;
+      int error;
+      if(!Int32.TryParse(raw,NumberStyles.Integer,CultureInfo.InvariantCulture,out error))throw new Exception("原厂失败回调格式错误："+name);
+      throw new Exception("原厂调用失败："+name+" ("+error.ToString(CultureInfo.InvariantCulture)+")");
+     }
      var envelope=Json.Read(raw);
+     object code;
+     if(!envelope.TryGetValue("code",out code)){
+      if(matched)throw new Exception("原组件应答缺少状态码："+name);
+     }else if(!(code is int)&&!(code is long))throw new Exception("原组件状态码类型错误："+name);
      if(envelope.ContainsKey("code")&&Json.Int(envelope,"code")!=0)throw new Exception("原组件返回错误："+name);
      object data;
      if(!envelope.TryGetValue("data",out data)||data==null)throw new Exception("原组件未返回数据："+name);
@@ -157,13 +196,13 @@ namespace LocalPerformance {
         name=="get_workLoad_mode_decepticon_enable"&&Value(name,"enable")!=Json.Int(d,"enable"))
       Interlocked.Increment(ref modeRevision);
      string priorError;Latest[name]=d;Errors.TryRemove(name,out priorError);LastReply=DateTime.Now;
-     ClearReconciledChange(name,d);
+     if(matched&&OemCallbackRouter.IsRead(name))ClearReconciledChange(name,d);
      if(name=="register_workLoad_mode_change"){
       Latest["get_workLoad_mode"]=d;Errors.TryRemove("get_workLoad_mode",out priorError);
      }
      if(name=="register_turbo_engine_changed")Interlocked.Increment(ref turboRevision);
      closed=name=="register_close_powersave"&&Json.Int(d,"result")==1;
-     if(matched)request.Completion.TrySetResult(d);
+     if(matched){if(OemCallbackRouter.IsRead(name))readPairs++;request.Completion.TrySetResult(d);}
     }catch(Exception ex){
      Fail(name,ex.Message);
      if(matched)request.Completion.TrySetException(ex);
@@ -188,7 +227,7 @@ namespace LocalPerformance {
    try{
     lock(replies){
      if(session!=sessionRevision||(revision.HasValue&&!ModeStillAllowed(revision.Value,target)))throw new Superseded();
-     request=current=new Pending(method,Interlocked.Increment(ref sequence),powerRevision,modeRevision,session);
+     request=BeginRequest(method,Interlocked.Increment(ref sequence));
     }
     string json=Json.Write(new Dictionary<string,object>{{"method",method},{"params",args}});
     var bytes=Encoding.UTF8.GetBytes(json+"\0");
@@ -213,7 +252,7 @@ namespace LocalPerformance {
      if(request!=null && !(ex is Superseded) && !request.Completion.Task.IsFaulted && !SupersededRead(request))Fail(method,ex.Message);
     }
     Changed?.Invoke();throw;
-   }finally{lock(replies){if(current==request)current=null;}serial.Release();}
+   }finally{lock(replies){if(current==request)current=null;if(request!=null)routes.Cancel(request.Id);}serial.Release();}
   }
   public bool TryFresh(string method,out Dictionary<string,object> d){
    d=null;return !Errors.ContainsKey(method)&&Latest.TryGetValue(method,out d);
@@ -221,7 +260,20 @@ namespace LocalPerformance {
   public int Value(string method,string field,int fallback=-1){Dictionary<string,object> d;return TryFresh(method,out d)?Json.Int(d,field,fallback):fallback;}
   public bool Has(string method){return Latest.ContainsKey(method)&&!Errors.ContainsKey(method);}
   public string Text(string method,string field){Dictionary<string,object> data;object value;return TryFresh(method,out data)&&data.TryGetValue(field,out value)?Convert.ToString(value):"";}
-  public async Task Subscribe(string method){RequireActive();string request=Json.Write(new{method=method,@params=(object)null});int accepted=await dispatcher.InvokeAsync(()=>BridgeSend(Encoding.UTF8.GetBytes(request+"\0"),Interlocked.Increment(ref sequence)));if(accepted!=1)Errors[method]="原组件未接受通知订阅："+method;}
+  public async Task Subscribe(string method){
+   RequireActive();
+   long id=Interlocked.Increment(ref sequence),session=Interlocked.Read(ref sessionRevision);
+   string json=Json.Write(new{method=method,@params=(object)null});
+   int accepted=await dispatcher.InvokeAsync(()=>{
+    lock(replies){
+     if(session!=sessionRevision)throw new Superseded();
+     routes.Register(method,id,true);
+    }
+    try{return BridgeSend(Encoding.UTF8.GetBytes(json+"\0"),id);}
+    catch{routes.Cancel(id);throw;}
+   });
+   if(accepted!=1){routes.Cancel(id);lock(replies)if(session==sessionRevision)Fail(method,"原组件未接受通知订阅："+method);}
+  }
   async Task ReadMethod(string method){try{await Query(method);}catch(Exception ex){Program.Log(ex.Message);}}
   public async Task Refresh(){
    RequireActive();await refreshSerial.WaitAsync();try{
@@ -239,9 +291,10 @@ namespace LocalPerformance {
    LastCheck=DateTime.Now;var handler=Changed;if(handler!=null)handler();
    }finally{refreshSerial.Release();}
   }
-  public void Dispose(){if(!bridgeAttempted)return;try{BridgeStop();}catch(Exception ex){Program.Log("stop "+ex.Message);}GC.KeepAlive(callback);}
+  public void Dispose(){InvalidateAfterResume();if(!bridgeAttempted)return;try{BridgeStop();}catch(Exception ex){Program.Log("stop "+ex.Message);}GC.KeepAlive(callback);}
  }
  public sealed class Controller {
+  internal volatile SystemReading WindowsReading;
   public readonly Hardware Hw; public string LastAction=""; public string LastActionError="";
   public Controller(Hardware h){Hw=h;}
   public async Task Change(string action,int value,bool confirmed=false){
@@ -289,7 +342,7 @@ namespace LocalPerformance {
   }
   static void Ensure(Dictionary<string,object> d){if(Json.Int(d,"result")!=1)throw new Exception("设备拒绝了此操作。");}
   public Dictionary<string,object> Status(){return new Dictionary<string,object>{
-   {"appVersion",CandidateRuntime.Version},{"releaseVersion",ReleaseIdentity.Release},{"channel",ReleaseIdentity.Channel},{"buildVersion",CandidateRuntime.BuildVersion},{"deploymentValidated",CandidateRuntime.DeploymentValidated},{"nativeActive",Hw.NativeActive},{"coreReady",Hw.CoreReady},{"readyForNativeFunctions",Hw.CoreReady&&Program.Shortcuts!=null},{"nativeUiResourcesReady",Hw.UiResourcesReady},{"suppressedPowerNotices",Hw.SuppressedPowerNotices},{"theme",Appearance.Mode},{"effectiveTheme",Appearance.Dark?"dark":"light"},{"modules",Hw.Modules},{"mode",Hw.Value("get_workLoad_mode","mode")},{"ac",OriginalDetection.Charging(Hw)},{"batteryPercent",Hw.Value("register_battery_notify","battery_percentage")},{"beastEnabled",Hw.Value("get_workLoad_mode_decepticon_enable","enable")},{"allowedModes",OriginalDetection.AllowedModes(Hw)},
+   {"systemBattery",Hw.NativeActive?null:WindowsReading},{"callbackDiagnostics",Hw.CallbackDiagnostics()},{"appVersion",CandidateRuntime.Version},{"releaseVersion",ReleaseIdentity.Release},{"channel",ReleaseIdentity.Channel},{"buildVersion",CandidateRuntime.BuildVersion},{"deploymentValidated",CandidateRuntime.DeploymentValidated},{"nativeActive",Hw.NativeActive},{"coreReady",Hw.CoreReady},{"readyForNativeFunctions",Hw.CoreReady&&Program.Shortcuts!=null},{"nativeUiResourcesReady",Hw.UiResourcesReady},{"suppressedPowerNotices",Hw.SuppressedPowerNotices},{"theme",Appearance.Mode},{"effectiveTheme",Appearance.Dark?"dark":"light"},{"modules",Hw.Modules},{"mode",Hw.Value("get_workLoad_mode","mode")},{"ac",OriginalDetection.Charging(Hw)},{"batteryPercent",Hw.Value("register_battery_notify","battery_percentage")},{"beastEnabled",Hw.Value("get_workLoad_mode_decepticon_enable","enable")},{"allowedModes",OriginalDetection.AllowedModes(Hw)},
    {"aiSchedulingText",NativeModelText.Scheduling(Hw)},{"aiScheduling",Hw.Value("register_turbo_engine_changed","on_off")},{"aiSchedulingSupport",Hw.Value("get_turbo_engine_enable","enable")},{"aiBrightness",Hw.Value("get_aibrightness_state","state")},{"aiBrightnessSupport",Hw.Value("is_support_ai_brightness","enable")},{"chargingDescription",NativeModelText.Charging(Hw)},{"chargingProtect",Hw.Value("get_charging_protect","mode")},{"chargingThreshold",Hw.Value("get_charging_threshold","mode")},{"chargingThresholdSupport",Hw.Value("is_support_hyper_charging","support")},
    {"lastReply",Hw.LastReply.ToString("o")},{"error",Hw.Error},{"nativeErrors",new Dictionary<string,string>(Hw.Errors)},{"lastAction",LastAction},{"actionError",LastActionError},{"startup",Program.AutoStart},{"isolatedData",Program.IsolatedData},{"windowCreated",Program.Window!=null},{"visible",Program.Window!=null&&Program.Window.IsVisible},{"vendorPath",Hw.VendorPath},{"uiEngine","WebView2 native scrolling"},{"browserCreated",Program.Window!=null&&Program.Window.BrowserCreated},{"browserSuspended",Program.Window!=null&&Program.Window.BrowserSuspended},
    {"batteryHealthStatus",Hw.Value("get_battery_health_status","status")},{"batteryOriginalInfo",Hw.Value("get_battery_original_info","mode")},{"healthRatio",OriginalDetection.CapacityRatio(Hw)},{"fanControlSupported",null},{"nativeDetection",OriginalDetection.Evidence(Hw)},{"aiBrightnessEffective",null},{"shortcuts",Program.Shortcuts==null?Hotkeys.InactiveState():Program.Shortcuts.State()},{"backend",Hw.NativeActive?"原生组件":"独立部署未验证"}};}
@@ -306,6 +359,7 @@ namespace LocalPerformance {
   public static bool AutoStart {get{if(IsolatedData)return false;using(var k=Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))return k!=null&&string.Equals(Convert.ToString(k.GetValue(StartupName)),RunCommand,StringComparison.OrdinalIgnoreCase);}}
   public static void SetAutoStart(bool on){
    if(IsolatedData)throw new InvalidOperationException("隔离测试不会更改开机启动设置。");
+   if(on&&!NotebookGate.Inspect().Eligible)throw new InvalidOperationException(NotebookDecision.Unsupported);
    using(var k=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run")){
     var old=Convert.ToString(k.GetValue(StartupName));
     if(!string.IsNullOrEmpty(old)&&!string.Equals(old,RunCommand,StringComparison.OrdinalIgnoreCase))throw new Exception("其他副本占用演示版启动项，未修改。");
@@ -313,6 +367,8 @@ namespace LocalPerformance {
    }
   }
   [STAThread] public static int Main(string[] args){
+   if(args.Length==1&&args[0]=="--check-notebook")return NotebookGate.Inspect().Eligible?0:NotebookDecision.Refused;
+   if(args.Length==1&&args[0]=="--check-webview")return CandidateRuntime.HasWebView()?0:51;
    IsolatedData=args.Contains("--isolated-data");
    if(IsolatedData&&(args.Contains("--startup-on")||args.Contains("--startup-off")))return 2;
    if(IsolatedData)Data=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"test-data");

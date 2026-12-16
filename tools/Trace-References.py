@@ -16,7 +16,7 @@ pc+'OSDUtility.exe':[client,'InstallPath','MiOSD.MiOSDEventInfo','MTX_OSDUtility
 svc+'MiService.exe':['miservice.properties','mi_oobe_cfg.ini'],
 dev+'MiDeviceService.exe':['MiDeviceServiceEntry.dll'],
 dev+'MiDeviceServiceEntry.dll':[client,'InstallPath',pipe,'OSDLauncher.exe','OSDUtility.exe','MiAIBrightness.exe','MiScenarioRecognitioncfg.ini','MiSmartSceneConfig.ini','meeting_apps.json','sys_perf_amd_tab.data'],
-dev+'MiAIBrightness.exe':[pipe,'bright3.xml','userMemory.bin','OpenvinoWrapper.dll','AmbientLightSensor.dll'],
+dev+'MiAIBrightness.exe':[pipe,'bright3.xml','OpenvinoWrapper.dll','AmbientLightSensor.dll'],
 dev+'MiScenarioRecognition.exe':[pipe,helper,'MiAISceneRecognition.dll','IPFWrapper.dll','Platform.dll','PerfWndHelper.exe','app_info.data','public_configuration_parameters.data','scene_configuration_parameters.data','sys_perf_tab.data','sys_ret_levels_tab.data'],
 dev+'MiAISceneRecognition.dll':['ScenariRecognition.xml','ScenariRecognition.bin','OpenvinoWrapper.dll'],
 dev+'PerfWndHelper.exe':[helper],dev+'OpenvinoWrapper.dll':['openvino.dll'],

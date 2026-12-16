@@ -1,6 +1,6 @@
 **English** · [简体中文](CANDIDATE_DEPENDENCIES.zh-CN.md)
 
-# V2.0.0.3 Demo · Component evidence
+# V2.0.0.4 Demo · Component evidence
 
 The local package reuses original Xiaomi PC Manager 5.8.1.140 and MiService 4.1.1.778 files from an installed reference system. The [per-file table](COMPONENTS.csv) lists source, versions, feature, SHA-256, import names, evidence, reason for retention and distribution status.
 
@@ -19,7 +19,7 @@ These labels are exclusive. File usage overlaps module observations. Of 502 unli
 
 | Feature | Preserved chain | Remaining question |
 |---|---|---|
-| Modes, battery, care | `SvrCModule.dll` modules 0, 18, 17, 21, 3. Native mode query, change notification, battery notification, protection getters, `get_charging_threshold`, `get_battery_health_status` | Real callbacks and actuation without installed PC Manager. Health grade comes from the native code, independently of capacity ratio. |
+| Modes, battery, care | `SvrCModule.dll` modules 3, 0, 17, 18, 21. Native mode query, change notification, battery notification, protection getters, `get_charging_threshold`, `get_battery_health_status` | Real callbacks and actuation without installed PC Manager. Health grade comes from the native code, independently of capacity ratio. |
 | Power and shortcuts | OEM `if_battery`, model, support flags and `get_workLoad_mode_decepticon_enable`. Fn+K and optional Insert share cycling logic. | Test fresh callbacks on rapid reconnection and sleep. Windows power changes can invalidate stale data but cannot authorize Beast mode. |
 | Mode notifications | OSDLauncher, OSDUtility, OSD_resource.7z and the embedded Duilib ZIPRES 109 | A 241,884-byte resource with 135 archive members is retained. Verify process launch, resource use and duplicate suppression on the standalone laptop. |
 | AI scheduling | MiDeviceServiceEntry, MiScenarioRecognition, MiAISceneRecognition, PerfWndHelper, ScenariRecognition.xml/bin, scene and performance configuration | TM2409 appears in both AI groups. A stock classification does not prove V2 can reach a model or apply the result. |
@@ -47,3 +47,10 @@ The `deployment.serviceInventory` section records the two service states and reg
 Setup only queries status and registration. It changes no AppID or product paths and does not read service memory. The VM experiment used a separate protected folder, signed vendor files and demand-start services. It cannot authorize the application. See Microsoft's [LocalService registration](https://learn.microsoft.com/en-us/windows/win32/com/localservice) and [service status documentation](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryservicestatusex) for the limits of process IDs while a service is starting.
 
 [Installation](CANDIDATE_INSTALL.md) · [Acceptance](CANDIDATE_TEST_REPORT.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
+
+## Additional checks in this revision
+
+- See the [host call chain](CALL_CHAIN.md) and [brand rules](COMPATIBILITY.md). The original UI and CLR wrapper were references for inspection. The application does not start them.
+- The Windows read-only battery path unsubscribes when the UI is hidden. Native performance, charging control, AI scheduling and AI brightness still require an independent factory backend.
+- Separate x86 and x64 processes checked product paths, versions and both LocalService mappings in a file-backed private registry. The VM service trials belong to an earlier build. Recorded values cannot establish actual service use of a path.
+- All three driver groups with catalogs passed their INF and SYS membership checks using the specified CAT. Kernel policy verification on each SYS alone returned a nonzero code for all four. The matched MiServiceDaemon INF/CAT pair is missing. The XiaomiEcIo INF has no AddService directive. Its observed service uses a direct path. No driver installation is approved.
