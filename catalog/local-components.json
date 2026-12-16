@@ -1,0 +1,729 @@
+{
+  "schema": 1,
+  "pcVersion": "5.8.1.140",
+  "serviceVersion": "4.1.1.778",
+  "board": "TM2409",
+  "files": [
+    {
+      "area": "pcmanager",
+      "name": "7z.dll",
+      "length": 1518808,
+      "sha256": "CF7B7AD44E6D3D2C52C9F645AEA3B7D446D3A187C4E34B7ADAFAA5A1674853B4",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-conio-l1-1-0.dll",
+      "length": 20944,
+      "sha256": "966DDBF59E1D6C2A80B8ABBF4A30D37475DE097BF13FB72BA78684D65975CD97",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "length": 25056,
+      "sha256": "14694879F9C3C52FBD7DDE96BF5D67B9768B067C80D5567BE55B37262E9DBD54",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-environment-l1-1-0.dll",
+      "length": 20944,
+      "sha256": "00F84C438AAB40500A2F2DF22C7A4EC147A50509C8D0CDAC6A83E4269E387478",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "length": 20944,
+      "sha256": "30BCF934CBCC9ED72FF364B6E352A70A9E2AFA46ECEADEA5C47183CB46CFD16E",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "length": 20944,
+      "sha256": "6C0E0D22B65329F4948FCF36C8048A54CCCCBF6C05B330B2C1A686F3E686EED0",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-locale-l1-1-0.dll",
+      "length": 20944,
+      "sha256": "C048A3D7AB951DCE1D6D3F5F497B50353F640A1787C6C65677A13C55C8E99983",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "length": 29144,
+      "sha256": "F7C5D7394643C95FE14C07773A8A206E74A28DB125F9B3976F9E1C8C599F2AF1",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "length": 25040,
+      "sha256": "315DED39D9E157CEC05D83711C09858C23602857C9D8C88BEEF121C24C43BE84",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "length": 25040,
+      "sha256": "3B59A50457F6B6EAA6D35E42722D4562E88BCD716BAE113BE1271EAD0FEB7AF3",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "length": 25040,
+      "sha256": "44DDAB31C182235AC5405D31C1CBA048316CC230698E392A732AC941EC683BAD",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-time-l1-1-0.dll",
+      "length": 20944,
+      "sha256": "A409E25A9D3C252CC0A5AF9DF85D3733E946087B06CD1FB2CF1BF640EB0D49BA",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "api-ms-win-crt-utility-l1-1-0.dll",
+      "length": 20944,
+      "sha256": "CFB2EE4E426BB00B76163C1A66CF8CFEF8D7450CBF9BBCE3BC9EB2053F51E0E5",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "cares.dll",
+      "length": 89816,
+      "sha256": "78DD607C57FF138BB5E2E246C721706507E6CB2254CBE192A2E074C8221B629A",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "color_style.data",
+      "length": 20985,
+      "sha256": "A401BB76B3F84E87C2C667FA49FA1296C9396339867EB59F6A502D798C1FBF3C",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "Color_Verification.dll",
+      "length": 103128,
+      "sha256": "B2525D7013E894FB96BC2A30EBFD5D5D1B76CC208C0CADA9FB8FD4FB2DC2D970",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "curlpp.dll",
+      "length": 176344,
+      "sha256": "A41F2A97F370C79F37BD8001CF77662557327474F6446178DAF311B4C7E181D1",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "DriverManagementPopup.dll",
+      "length": 1669848,
+      "sha256": "00EBFA5C4422F4BBB10990E39A322DAF1B78DCC1C6B2994FC24954D92CE2D848",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "libcurl.dll",
+      "length": 397016,
+      "sha256": "882F0F8BF85CFE3D40FC0F444522DD47F4A33AF2200575D57568C8C7E700DC6B",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "libcurl_wrapper.dll",
+      "length": 99032,
+      "sha256": "680AC16C69BB78A618DC0E7D7CFC3AFCE0F806DCC32E020349AFAA83EAFE2693",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "LIBEAY32.dll",
+      "length": 2135256,
+      "sha256": "63E06DE8E21FF0F1CCBB18C8D290F3D8C7BD9B1103AD74074719A7F0014270F6",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "libssh2.dll",
+      "length": 239320,
+      "sha256": "93952D63506C98EBA86A354DDB4A34FEB87295ED550AA6A679D6ECC6F9663C5C",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "log4cplusU.dll",
+      "length": 1096408,
+      "sha256": "1C2FC75F64E88E2F6900F338628096C5B2CC09223AD7C2F8117FF4E077474DE4",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "micfg.ini",
+      "length": 1033,
+      "sha256": "5C09DAA34DB40895F9747CDE925E1CE8ECE60D6E4CEAABE5D1D5505A8964B615",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "MiMigrateCPlus.dll",
+      "length": 65752,
+      "sha256": "DC431139029890FE3999CF865830845330CC638B675981D6372ED272E1819C60",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "MIPrivacyAgreement.dll",
+      "length": 5062360,
+      "sha256": "C209B3DC78B1B4B29F9C1FB07464F8D80A1EA372DAADF47488C2D25EA51ABDBC",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "MiSceneClient.dll",
+      "length": 947928,
+      "sha256": "69215EB637E5976661A35540F8B19A90BA2284E7960D98E54C5C1F0C8AC2CF62",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "msvcp140.dll",
+      "length": 575056,
+      "sha256": "A4C2229BDC2A2A630ACDC095B4D86008E5C3E3BC7773174354F3DA4F5BEB9CDE",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "OneTrackDll.dll",
+      "length": 962264,
+      "sha256": "FC231B8F5C3601F01C297FAFF6D596F4413099B11EEA4AA8FEC43C1944665992",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "OSD_resource.7z",
+      "length": 14252722,
+      "sha256": "7B35A08FD94AE7B0B8CC43C1654097EC670BBA5321D08629CA7E48F6613FB0F3",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "OSDLauncher.exe",
+      "length": 435416,
+      "sha256": "07FF846A8D02F5CF3D5D1E1AE9E6290EE70F41BA6D24369242D63B51D7091D61",
+      "signature": true
+    },
+    {
+      "area": "pcmanager",
+      "name": "OSDUtility.exe",
+      "length": 1525976,
+      "sha256": "2709808BDE9A0694DA8E97A870FFFEE13FFB3C9D5BA089863E797ADBC4305108",
+      "signature": true
+    },
+    {
+      "area": "pcmanager",
+      "name": "PrivacyAuthorization.dll",
+      "length": 487640,
+      "sha256": "557682D612FD4AE6148891A83C6D2E8B90FC85F4FB5F52BC9FC327BFF1036D37",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "sqlite3_x64.dll",
+      "length": 1600728,
+      "sha256": "48D237CEF7D51ED53507A58A4616198E4F253905A0D6112CAF679B7EA7EECF74",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "ssleay32.dll",
+      "length": 372440,
+      "sha256": "3E6BBBDC58E2EB99F350251C22C94C14ABAF7F0D2ECA0110D85DA8CEEFD9BFC6",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "StorePlugs.dll",
+      "length": 66264,
+      "sha256": "69B3AF37EB36E10D2691F295A993E891BE07CDDD30B1A6E8EBDA31563A003808",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "SvrCModule.dll",
+      "length": 22306008,
+      "sha256": "178B026363C186871E36DFF7DC28232DE621319C03D6BE1844732C51CBC1C489",
+      "signature": true
+    },
+    {
+      "area": "pcmanager",
+      "name": "vcruntime140.dll",
+      "length": 119888,
+      "sha256": "02C6AA0E6E624411A9F19B0360A7865AB15908E26024510E5C38A9C08362C35A",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "vcruntime140_1.dll",
+      "length": 49640,
+      "sha256": "7DD9AA02E271C68CA6D5F18D651D23A15D7259715AF43326578F7DDE27F37637",
+      "signature": false
+    },
+    {
+      "area": "pcmanager",
+      "name": "zlib1.dll",
+      "length": 96984,
+      "sha256": "1AFBD38BBD616D3B4AE8A46ECD69763A2AA8ACC450E157D0F17AE18F396DCAC6",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "AmbientLightSensor.dll",
+      "length": 41176,
+      "sha256": "D7CBC77C0CD54F3480402F7ADA4A8E6C4616062DBDCB06C0F052348625A716F0",
+      "signature": true
+    },
+    {
+      "area": "device",
+      "name": "app_info.data",
+      "length": 7232,
+      "sha256": "5911E261E5CE772DEF1CE3AFBC4BE1F63518B5C562D0786EB849DBD9EA35B8FE",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "bright3.bin",
+      "length": 22334252,
+      "sha256": "8EDBE658B502CF67581449FFDC8E2C5AD6FFB1B0CFC314A2BD02FC26A80A8B94",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "bright3.xml",
+      "length": 92272,
+      "sha256": "70251B3BD7CD7CE753885468CD09D2C242C305C110EF96248EF5300B7A9F3DD8",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "cares.dll",
+      "length": 89816,
+      "sha256": "A2F663421327BE096C48A301AC0C1A0680FCBBA12AE91D221C90F6FC44732A89",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "clDNNPlugin.dll",
+      "length": 7558000,
+      "sha256": "7E2F8059B3CB0D5C691F07374795CCF915CBBF763D9255AA2241E8EFACF739CA",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "concrt140.dll",
+      "length": 333592,
+      "sha256": "DABDB0732B2FC14040CEDBBFD369D9EB3C7A2E66B38A79892E1C05E6D6A8526D",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "curlpp.dll",
+      "length": 176344,
+      "sha256": "95A6282F41FE0DFAC834976A3B90DDA1DC8C4D5B5D55CCA28A0EA2017CC0638A",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "Device.dll",
+      "length": 591056,
+      "sha256": "7D52CB03C7072E4DE70638DCAB32F9B4CEF6C1C1FED7EAAD412CFCF191B1763D",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "endurance_info.data",
+      "length": 17964,
+      "sha256": "90F20093A3DB67181A77B4E382508B70AE87F10D5430ABCF8EF3BD57FE33E680",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "HIDDll.dll",
+      "length": 24280,
+      "sha256": "8F7DCF1E11484D6F437AD11A91EEC0E3B55650EE6497F4A985CC047047BB7436",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "inference_engine.dll",
+      "length": 706416,
+      "sha256": "FCA40DFFE2021A2BC03D06E51B88D8D9B240108D784FDC642D3AEDCA5667DA0F",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "inference_engine_legacy.dll",
+      "length": 1914224,
+      "sha256": "26B29371B5B50641A035EC1209547546ADE54588B6D4D9786E56B22A7343A9FF",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "inference_engine_lp_transformations.dll",
+      "length": 1039728,
+      "sha256": "95A96363152B74E5D21E4DE1F55B2C010FABA5277D246DAD5075F8726A029559",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "inference_engine_transformations.dll",
+      "length": 1891184,
+      "sha256": "177BC95B3513D1FE9B266B518B1F9CC67561AB38C5F082B7C8141AB0134E39CD",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "IPFWrapper.dll",
+      "length": 141016,
+      "sha256": "8BA598782C33E89439EDE14721032A5A3D6779320E362C4A73CB57A481534ECB",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "libcurl.dll",
+      "length": 397016,
+      "sha256": "5D7D160A94D3575110E9CCAB1799837BC16040FC571EB9BBEF6BEE291A241527",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "libcurl_wrapper.dll",
+      "length": 99032,
+      "sha256": "03A652A1C084D520CFAC4DDF50A428F9022E1B073A63B2B9D5A6F68F9DF826DC",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "libeay32.dll",
+      "length": 1670360,
+      "sha256": "C750B05B2AEEC28FC313B18777EB5C56DE3A6EE0B459DAAB24C32EE798E37E67",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "libssh2.dll",
+      "length": 239320,
+      "sha256": "56F428F5244DF82566E14229CFEB4C3565295EF48187CA0EDD5D1B0DFA9B0CEE",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "meeting_apps.json",
+      "length": 2432,
+      "sha256": "803B29CD80251B04D5DA934F2E367A4F26B97AB0B6B0B2CED2304C11CD4028D7",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "MiAIBrightness.exe",
+      "length": 419544,
+      "sha256": "6FCFD9BB2CD1F18ECD16D9CB3D6F3C31BE4840862C8A99AD28246B2CFCE817B4",
+      "signature": true
+    },
+    {
+      "area": "device",
+      "name": "MiAISceneRecognition.dll",
+      "length": 212696,
+      "sha256": "3D1EFD9C4E5329D5BCDC3FBB1C2D5FE489E0489DD3741CF82B54A427284971DC",
+      "signature": true
+    },
+    {
+      "area": "device",
+      "name": "MiDeviceService.exe",
+      "length": 536792,
+      "sha256": "AD9CFC5F0DD268FBE6CE0A18935410DDB14C48470D54B8EB180D907BA1EF55DE",
+      "signature": true
+    },
+    {
+      "area": "device",
+      "name": "MiDeviceServiceEntry.dll",
+      "length": 21617368,
+      "sha256": "D8BBEBD03993FB8D189A057F81FCC75C1F67B2946D56910B6561CE3C9B49481F",
+      "signature": true
+    },
+    {
+      "area": "device",
+      "name": "MiScenarioRecognition.exe",
+      "length": 869080,
+      "sha256": "3AB61DBA03B2413E6513B0DCBECD1AA88589FBE6885FE4580ADCFD4CA6DD033A",
+      "signature": true
+    },
+    {
+      "area": "device",
+      "name": "MiScenarioRecognitioncfg.ini",
+      "length": 588,
+      "sha256": "03A5419AB09D6D98D4D9A48846C931EF314D55B64BB45AD53210106BAE35E228",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "MiSmartSceneConfig.ini",
+      "length": 121,
+      "sha256": "A751A35F71214F3A044A115F86194500A1AD194F3E3C7B33A1B54C8FEB90014C",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "MKLDNNPlugin.dll",
+      "length": 24819568,
+      "sha256": "AF4D62F6D1C53B146DFBC43DF2B6FA503F9E2A3C39CB64EF255F77EB5E9FE919",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "msvcp140.dll",
+      "length": 632976,
+      "sha256": "B2BC00D48CF8E0A81DF9C61AF9C9ACF3104F9D918A6AF7463936CBB18F329532",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "ngraph.dll",
+      "length": 4440944,
+      "sha256": "07DFD6A15DDB88F8031CDC696CF9251262B3F4F54B90C40D15856015A49F545F",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "opencv_world4100.dll",
+      "length": 64663768,
+      "sha256": "2747BC551DBCF3F65B13B2A4B583613F781A6F9DE9B5C8280ECA0254373847D3",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "openvino.dll",
+      "length": 12370440,
+      "sha256": "BC747A13542F3992F72FAD62BED1DF3BC8B5988EA10C320D4973E4AD4BB22637",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "openvino_auto_batch_plugin.dll",
+      "length": 195080,
+      "sha256": "579A314B9A1B80E47F88744AABE26AC6A3AE54EC292F3B06897FC02E99B21540",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "openvino_auto_plugin.dll",
+      "length": 457224,
+      "sha256": "63BC1B1FEF0953BBF957DCCA880DBFF3AA90A03332AC2643E78F1E4D87A92FAA",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "openvino_hetero_plugin.dll",
+      "length": 434696,
+      "sha256": "4C061A2C68039FDA1741BB862337193AF459FE8C423A92E8E32CBCBB0FD1FBD3",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "openvino_intel_cpu_plugin.dll",
+      "length": 37277704,
+      "sha256": "FE16E33202E211B4C3BED7083A6DBB5EB053C27591E47AE7BB2B640EE0B071ED",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "openvino_intel_gpu_plugin.dll",
+      "length": 24597000,
+      "sha256": "84798E2AD12CF805E9FF7D7670B80C436529A26FAB5DA161B075D83DFC5C1777",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "openvino_intel_npu_plugin.dll",
+      "length": 679432,
+      "sha256": "D7307F5B573CE7D7D4151591BB2CEFD96AF93DC25DDAC82D33FD43A15AD5A746",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "openvino_ir_frontend.dll",
+      "length": 435208,
+      "sha256": "2EC752212AD039D59DE306E937D8C6AAE52A0DBA63ED43A14CD7A2F18D626699",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "OpenvinoWrapper.dll",
+      "length": 62168,
+      "sha256": "C37A96764C30ED9D14AA690C87E9667570CF2ED7BC78AAFBBE6A5FBF057E33A2",
+      "signature": true
+    },
+    {
+      "area": "device",
+      "name": "performance_info.data",
+      "length": 5292,
+      "sha256": "C146AF65CA101670D33D32FB9E3AD8E16911586C399A3825A46D610402064093",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "PerfWndHelper.exe",
+      "length": 203480,
+      "sha256": "9115A8C832E352B86DCB8A22B24218C8AF81B4E23A423BB6EB8B42B7C612CB5B",
+      "signature": true
+    },
+    {
+      "area": "device",
+      "name": "Platform.dll",
+      "length": 29392,
+      "sha256": "EC052BFCEB3DBA74168B7FFEC7A3BEE548D3ADF157628720B3D887FFA79533BB",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "plugins.xml",
+      "length": 193,
+      "sha256": "0490A314C7312B769D715CB68C49E11B656CF74CB9C542A0F6B3950B18CD702D",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "PrivacyAuthorization.dll",
+      "length": 487640,
+      "sha256": "C748312DDBE048F6037E1B38DBCD8F319CAFE5C1857FE1716CED5E16CFA287C2",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "public_configuration_parameters.data",
+      "length": 408,
+      "sha256": "4A28BAE10A51612092DECBD457665C80B7F8B1E27A3428B17BAD03371931CA9C",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "ScenariRecognition.bin",
+      "length": 42544970,
+      "sha256": "0F9EFCAC485447CD763110979C6BF6ED10B519219E1D444FAEF5330802DFC600",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "ScenariRecognition.xml",
+      "length": 157216,
+      "sha256": "D427C21FB6C859E71A69996E98E30E241FC63DBB7F07EB5485B8D056DF84F080",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "scene_configuration_parameters.data",
+      "length": 2220,
+      "sha256": "090686B6283D7084BA0F1C632595E5EA3D74C82AE7584627D19D627D2956201E",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "scene_info.data",
+      "length": 24768,
+      "sha256": "D4A6E2C81A3BF6FCE434AB16F275232AEC9C013AE5034DAC8F430177945F8305",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "ssleay32.dll",
+      "length": 391384,
+      "sha256": "4D30B808D2D602D4F3D279BDC5E5A95724AD72DDE83A6A9A12B951DA9B0DC3AC",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "sys_perf_amd_tab.data",
+      "length": 6296,
+      "sha256": "8199B8B0612185F9538AE84AE84B5760B176F1416402C901E4A3724B9C4B79D9",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "sys_perf_tab.data",
+      "length": 38616,
+      "sha256": "250221E6C6F87B47620432DE74C903C780A899095967DF9BC5A78FB1F65F30C2",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "sys_ret_levels_tab.data",
+      "length": 174336,
+      "sha256": "82E3DA41C18764B140926F6EDE8C54B5EEC26E7CB6DDA59C88F96614BC6A811A",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "tbb.dll",
+      "length": 400752,
+      "sha256": "C2B19A076F2CE100B136B2788ADB9AC425AA4D4EC58625E510FDE5F2C6E9AA5F",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "tbb12.dll",
+      "length": 186888,
+      "sha256": "E1C528CFF40C6CCCF67FDD42D8A4F0A1CAB03891D68158C584D3B2F01A94F32C",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "tbbbind_2_5.dll",
+      "length": 199176,
+      "sha256": "6E446DDFF746E42BD43A7F012B527783867FDB42236A948C10454ADC8FE0374F",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "tbbmalloc.dll",
+      "length": 108040,
+      "sha256": "B0904344BD8D6466D989A9FCE21CBE00E519F3836203B62EDEE4C3739902A8E9",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "vcruntime140.dll",
+      "length": 87696,
+      "sha256": "146327FB1877EB3663B8F54C4284C39009A64957BBFE98B618FB1581A2CB06A4",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "vcruntime140_1.dll",
+      "length": 38304,
+      "sha256": "7E947A7EE896CA7F0C93BC64FD59637FDCB826E79682BA8DEED36D00B2D8FC17",
+      "signature": false
+    },
+    {
+      "area": "device",
+      "name": "zlib1.dll",
+      "length": 92888,
+      "sha256": "E8B5BF2469935F2BEC7B4D00C4A131BF62D7F1D75ED341E131AB4A559AF400DD",
+      "signature": false
+    },
+    {
+      "area": "service",
+      "name": "MiService.exe",
+      "length": 748248,
+      "sha256": "BDCFC96874199CEDAB1A7E73CB595849D515DE2899C7941D261F7263DFEB05EB",
+      "signature": true
+    }
+  ]
+}

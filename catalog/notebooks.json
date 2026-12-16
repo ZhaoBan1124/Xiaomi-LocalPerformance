@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "source": "SMBIOS product and board profiles. Only explicit profiles may qualify for a tested model. No profile can enable native writes.",
+  "manufacturers": [
+    "XIAOMI",
+    "REDMI",
+    "TIMI"
+  ],
+  "families": [
+    "MI LAPTOP",
+    "TIMIBOOK",
+    "XIAOMI LAPTOP",
+    "REDMI LAPTOP",
+    "XIAOMI BOOK",
+    "REDMI BOOK",
+    "REDMIBOOK",
+    "MI NOTEBOOK"
+  ],
+  "types": [
+    8,
+    9,
+    10,
+    14,
+    31,
+    32
+  ],
+  "profiles": [
+    {
+      "board": "TM2409",
+      "product": "REDMI BOOK PRO 16 2025",
+      "manufacturer": "XIAOMI",
+      "biosPrefix": "RMAA",
+      "line": "Redmi",
+      "tier": "reference",
+      "evidence": "Physical SMBIOS, WMI, OEM get_home_info.pc_model and installed factory behavior. Independent hardware pending."
+    },
+    {
+      "board": "TM2121",
+      "product": "XIAOMI BOOK PRO 16 2022",
+      "manufacturer": "TIMI",
+      "biosPrefix": "XMAA",
+      "line": "Xiaomi",
+      "tier": "limited",
+      "evidence": "Reported DMI tuple, PC Manager model literals. Other fields still checked. No physical qualification."
+    },
+    {
+      "board": "TM1701",
+      "product": "TM1701",
+      "manufacturer": "TIMI",
+      "biosPrefix": "XMAK",
+      "line": "Xiaomi",
+      "tier": "limited",
+      "evidence": "Reported legacy DMI tuple, PC Manager model literal. Other fields still checked. No physical qualification."
+    },
+    {
+      "board": "TM1612",
+      "product": "TM1612",
+      "manufacturer": "TIMI",
+      "family": "TIMIBOOK",
+      "line": "Xiaomi",
+      "tier": "limited",
+      "evidence": "Legacy DMI report with matching system, family, board and enclosure. PC Manager model literal. No physical qualification."
+    }
+  ],
+  "unknown": "A coherent branded laptop with a TM board and matching Xiaomi or Redmi firmware markers may install with Windows battery information only. Conflicting and incomplete evidence is refused.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows-hardware/drivers/bringup/smbios",
+    "https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemfirmwaretable",
+    "https://gist.github.com/TripleCamera/8882d3a3eedd6082e449b9f816564e44",
+    "https://bbs.archlinux.org/viewtopic.php?pid=1797954",
+    "https://mail-archive.com/debian-bugs-dist%40lists.debian.org/msg1814749.html"
+  ]
+}

@@ -1,15 +1,18 @@
 [English](BUILD.md) · [简体中文](BUILD.zh-CN.md)
 
-# 构建与发布
+# 构建 Windows x64 正式版
 
-安装 Visual Studio 2022 或 Build Tools，勾选 C++ 桌面生成工具及 Windows SDK，并具备 .NET Framework 4.8。
+使用 Windows PowerShell 5.1、带 MSVC x64 和 Roslyn 的 Visual Studio 2022、带 UnionMetadata 的 Windows SDK、.NET Framework 4.8 和 Python 3.10 或更高版本。请使用完整源码树。构建和默认策略测试无需安装小米软件、提取原厂文件或注册服务。
 
-1. 运行 `build.ps1`。脚本通过 vswhere 查找工具，恢复并校验固定版本 NuGet 包，构建 x64 原生桥接及 WPF 程序。
-2. 运行 `test.ps1`，只做不接触设备的规则检查。
-3. 运行 `package.ps1`，在 dist 中生成便于安装的 zip 及 SHA-256。
+```powershell
+.\build.ps1
+.\test.ps1
+.\package.ps1 -SkipBuild
+python -B .\tools\Check-Release.py
+```
 
-可传 `-VisualStudioPath` 指定工具路径。仅在首次恢复 SDK 时需要网络；packages 缓存保留后可以重复构建。
+`build.ps1` 对 NuGet 的 Microsoft.Web.WebView2 1.0.4370.26 校验固定哈希。`Build-Setup.ps1` 优先读取 `packages\MicrosoftEdgeWebview2Setup.exe`，缺少时从微软链接下载。已核验的 Evergreen 引导程序版本为 1.3.327.25。打包同时要求 SHA-256 与微软发布者签名通过。若微软更新下载内容，请用 `-WebViewBootstrapper` 指向已核验文件，或重新审查新版本和固定哈希。
 
-发布包包含自建程序、桥接、界面和 WebView2 分发文件/许可；不包含原 SvrCModule、模型、固件、个人日志或启动项备份。安装器只管理本应用，不卸载原厂服务。
+应用和桥接文件输出至 `build`。`dist` 包含一个中英双语安装包、源码 ZIP 及对应校验文件。安装器只包含应用和选定的微软可分发组件，不含本机原始证据或小米运行文件。打包审查核对内嵌资源、源文件白名单和每个载荷文件的内容。
 
-不要在普通 CI 任务中运行 `--ui-check` 或实际硬件操作。需要实机测试时，先确认匹配组件与供电条件，并在结束后恢复原设置。
+从 Git 工作目录构建时，索引与 `catalog/source-files.txt` 须一致。复现构建请保持换行、SDK 和工具链版本一致。工具链变化可能改变 EXE 哈希。公开版本第四位为 0 表示正式版，大于 0 表示测试版。本次 Windows 文件版本为 2.0.6.0，高于 Demo 的 2.0.5.0。

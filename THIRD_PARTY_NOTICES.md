@@ -1,10 +1,7 @@
 [English](THIRD_PARTY_NOTICES.md) · [简体中文](THIRD_PARTY_NOTICES.zh-CN.md)
 
-# Third-party components and provenance
+# Third-party notices
 
-- Microsoft.Web.WebView2 SDK **1.0.4370.26** is restored from a pinned NuGet version. See `licenses/WebView2-LICENSE.txt` and `licenses/WebView2-NOTICE.txt`; release archives retain both files.
-- Mode names, descriptions, primary colors and gauge icons reference the locally installed Xiaomi PC Manager. Source comments retain provenance of relevant resources and rules. This project does not claim ownership of vendor brands or components.
-- Vendor device-control DLLs, local models, firmware and embedded notification resources are not redistributed in this repository or release archives. Runtime uses the existing, version-matched installation.
-- `assets/App.png` is extracted from this application's existing `App.ico` without changing the image. Language buttons are local documentation assets. Header arrangement references common project layouts such as LibrePods and NextChat; their logos, banners and application assets are not included.
+Xiaomi-LocalPerformance is an independent project. Xiaomi, Redmi, Windows and other names identify compatible products and their owners. The public installation package includes the project's application, adapter, existing project interface and documentation. No license to Xiaomi binaries, resources, models, firmware or drivers is granted here. Compatibility metadata and file hashes are provided for local integrity checks only. Do not add private vendor directories or evidence to a public package.
 
-No single project-wide open-source license has been selected. Public availability does not change the licenses governing third-party components. Upstream license and notice files are retained verbatim.
+Microsoft WebView2 components retain their [SDK license](licenses/WebView2-LICENSE.txt) and [notices](licenses/WebView2-NOTICE.txt). The Microsoft Evergreen Bootstrapper and the runtime it obtains remain subject to Microsoft terms. Project release checksums cover the project package. They do not constitute a Xiaomi or Microsoft endorsement or publisher signature for the application.

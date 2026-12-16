@@ -9,3 +9,17 @@
 *.cmd text eol=crlf
 *.ico binary
 *.zip binary
+catalog/*.json -text whitespace=cr-at-eol
+tests/FactoryModes.txt text eol=lf
+*.py text eol=lf
+# Hold payload bytes steady for a Windows checkout and for source archives.
+version.txt text eol=lf
+*.yml text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.png binary
+assets/*.svg -text whitespace=cr-at-eol
+docs/COMPONENTS.csv -text whitespace=cr-at-eol
+licenses/*.txt -text whitespace=cr-at-eol
+packaging/*.ps1 -text whitespace=cr-at-eol
+catalog/source-files.txt text eol=lf
